@@ -1,0 +1,75 @@
+{
+  "users": [
+    {
+      "id": "usr_demo_101",
+      "email": "shopper@barhiselect.in",
+      "name": "Aditi Rao (Curator Member)",
+      "passwordHash": "df798dcb10d42dec5973db1ef0a50f5fcd2a9b62cb52aaca4cae2be7ea2157469240b61f55190ec59cfc8743c5d1f467ab95606a34e170373f3fc3e19cc799f0",
+      "passwordSalt": "6040d3168954ba23f88b4f28a1830847",
+      "role": "vip",
+      "avatarColor": "#f59e0b",
+      "createdAt": "2026-10-21T17:56:02.076Z",
+      "lastLoginAt": "2026-10-21T17:56:04.987Z",
+      "preferences": {
+        "currency": "USD",
+        "region": "all",
+        "emailNotifications": true,
+        "compactCards": false
+      },
+      "wishlistProductIds": [
+        "ayur-shilajit-upakarma",
+        "ayur-ashwagandha-organicindia"
+      ],
+      "priceAlerts": [
+        {
+          "productId": "ayur-shilajit-upakarma",
+          "targetPrice": 39,
+          "currency": "USD",
+          "createdAt": "2026-10-21T17:56:02.076Z"
+        }
+      ],
+      "dealClickHistory": [
+        {
+          "productId": "ayur-shilajit-upakarma",
+          "productTitle": "Upakarma Pure Himalayan Shilajit Resin (Gold Grade, 50g)",
+          "merchantName": "Amazon",
+          "clickedAt": "2026-10-21T16:56:02.076Z"
+        }
+      ]
+    },
+    {
+      "id": "usr_1792605378122_85dd48bf",
+      "email": "karan.mehta@example.com",
+      "name": "Karan V. Mehta",
+      "passwordHash": "119d8582dd43a4d1f4df8cd33a2e314e232cb5bd46fc99a128115b4e2b8760fa276a361a165789f5046fba0ec912b0546aa85baf6fffd758df564af1c98ebd7f",
+      "passwordSalt": "ff0dc92db55b723e1c13780f520e1a5f",
+      "role": "member",
+      "avatarColor": "#ec4899",
+      "createdAt": "2026-10-21T17:56:18.123Z",
+      "lastLoginAt": "2026-10-21T17:56:34.118Z",
+      "preferences": {
+        "currency": "EUR",
+        "region": "eu",
+        "emailNotifications": true,
+        "compactCards": false
+      },
+      "wishlistProductIds": [],
+      "priceAlerts": [],
+      "dealClickHistory": []
+    }
+  ],
+  "sessions": [
+    {
+      "token": "c982f121d9ef0dd849ed564f6959e410e17a1b08525a35fe0600edc965bf269c",
+      "userId": "usr_demo_101",
+      "createdAt": "2026-10-21T17:56:04.987Z",
+      "expiresAt": "2026-11-20T17:56:04.987Z"
+    },
+    {
+      "token": "c5dfc4e22f8088f5c89079eb7be9722870552c37d56957571ab909bbcbaaf1fc",
+      "userId": "usr_1792605378122_85dd48bf",
+      "createdAt": "2026-10-21T17:56:18.123Z",
+      "expiresAt": "2026-11-20T17:56:18.123Z"
+    }
+  ]
+}

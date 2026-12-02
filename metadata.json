@@ -1,0 +1,8 @@
+{
+  "name": "Barhi Select - Authentic Ayurvedic Botanicals",
+  "description": "Curated directory of authentic Ayurvedic formulations, Himalayan Shilajit resin, and traditional botanical wellness with verified purity metrics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

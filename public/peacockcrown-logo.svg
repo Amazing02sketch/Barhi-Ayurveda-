@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" fill="none">
+  <defs>
+    <!-- Authentic Peacock Crown Color Gradient matching brand mark -->
+    <linearGradient id="peacockCrownGrad" x1="100" y1="130" x2="500" y2="130" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stopColor="#C49A44" />
+      <stop offset="22%" stopColor="#D5AC4F" />
+      <stop offset="48%" stopColor="#1EA19D" />
+      <stop offset="76%" stopColor="#1E6E9E" />
+      <stop offset="100%" stopColor="#143A6B" />
+    </linearGradient>
+
+    <!-- Wordmark Gradient: Deep Midnight Navy to Shimmering Royal Sapphire -->
+    <linearGradient id="peacockTextGrad" x1="100" y1="0" x2="500" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stopColor="#0B2144" />
+      <stop offset="55%" stopColor="#143D75" />
+      <stop offset="85%" stopColor="#1C5FA8" />
+      <stop offset="100%" stopColor="#2575C8" />
+    </linearGradient>
+  </defs>
+
+  <!-- ================= EMBLEM ================= -->
+  <g id="peacock-emblem">
+    <!-- Radial Feather Plume Stems connecting body to circles -->
+    <!-- Plume 1 (Leftmost horizontal) -->
+    <line x1="285" y1="188" x2="160" y2="188" stroke="url(#peacockCrownGrad)" stroke-width="5" stroke-linecap="round" />
+    <!-- Plume 2 (Lower Left, ~58deg) -->
+    <line x1="290" y1="182" x2="195" y2="132" stroke="url(#peacockCrownGrad)" stroke-width="5" stroke-linecap="round" />
+    <!-- Plume 3 (Upper Left, ~28deg) -->
+    <line x1="295" y1="175" x2="238" y2="85" stroke="url(#peacockCrownGrad)" stroke-width="5" stroke-linecap="round" />
+    <!-- Plume 4 (Center Top, 0deg) -->
+    <line x1="300" y1="150" x2="300" y2="68" stroke="url(#peacockCrownGrad)" stroke-width="5.5" stroke-linecap="round" />
+    <!-- Plume 5 (Upper Right, ~28deg) -->
+    <line x1="305" y1="175" x2="362" y2="85" stroke="url(#peacockCrownGrad)" stroke-width="5" stroke-linecap="round" />
+    <!-- Plume 6 (Lower Right, ~58deg) -->
+    <line x1="310" y1="182" x2="405" y2="132" stroke="url(#peacockCrownGrad)" stroke-width="5" stroke-linecap="round" />
+    <!-- Plume 7 (Rightmost horizontal) -->
+    <line x1="315" y1="188" x2="440" y2="188" stroke="url(#peacockCrownGrad)" stroke-width="5" stroke-linecap="round" />
+
+    <!-- 7 Concentric Plume Rings (Ocelli Eyes) -->
+    <!-- Plume 1 (Leftmost) -->
+    <g transform="translate(150, 188)">
+      <circle cx="0" cy="0" r="28" stroke="url(#peacockCrownGrad)" stroke-width="5.5" fill="none" />
+      <circle cx="0" cy="0" r="15" stroke="url(#peacockCrownGrad)" stroke-width="4.5" fill="none" />
+      <!-- Left-facing inner eye crescent -->
+      <path d="M -7 -4 A 8 8 0 0 0 -7 8 A 12 12 0 0 1 -7 -4 Z" fill="url(#peacockCrownGrad)" />
+    </g>
+
+    <!-- Plume 2 (Lower Left) -->
+    <g transform="translate(185, 126)">
+      <circle cx="0" cy="0" r="30" stroke="url(#peacockCrownGrad)" stroke-width="5.5" fill="none" />
+      <circle cx="0" cy="0" r="16" stroke="url(#peacockCrownGrad)" stroke-width="4.5" fill="none" />
+      <path d="M -7 -5 A 9 9 0 0 0 -7 9 A 13 13 0 0 1 -7 -5 Z" fill="url(#peacockCrownGrad)" />
+    </g>
+
+    <!-- Plume 3 (Upper Left) -->
+    <g transform="translate(236, 78)">
+      <circle cx="0" cy="0" r="32" stroke="url(#peacockCrownGrad)" stroke-width="5.5" fill="none" />
+      <circle cx="0" cy="0" r="17" stroke="url(#peacockCrownGrad)" stroke-width="4.5" fill="none" />
+      <path d="M -8 -5 A 9 9 0 0 0 -8 9 A 13 13 0 0 1 -8 -5 Z" fill="url(#peacockCrownGrad)" />
+    </g>
+
+    <!-- Plume 4 (Center Top Crest) -->
+    <g transform="translate(300, 60)">
+      <circle cx="0" cy="0" r="34" stroke="url(#peacockCrownGrad)" stroke-width="6" fill="none" />
+      <circle cx="0" cy="0" r="18" stroke="url(#peacockCrownGrad)" stroke-width="4.5" fill="none" />
+      <!-- Center bottom crescent -->
+      <path d="M -7 5 A 8 8 0 0 0 7 5 A 11 11 0 0 1 -7 5 Z" fill="url(#peacockCrownGrad)" />
+    </g>
+
+    <!-- Plume 5 (Upper Right) -->
+    <g transform="translate(364, 78)">
+      <circle cx="0" cy="0" r="32" stroke="url(#peacockCrownGrad)" stroke-width="5.5" fill="none" />
+      <circle cx="0" cy="0" r="17" stroke="url(#peacockCrownGrad)" stroke-width="4.5" fill="none" />
+      <path d="M 8 -5 A 9 9 0 0 1 8 9 A 13 13 0 0 0 8 -5 Z" fill="url(#peacockCrownGrad)" />
+    </g>
+
+    <!-- Plume 6 (Lower Right) -->
+    <g transform="translate(415, 126)">
+      <circle cx="0" cy="0" r="30" stroke="url(#peacockCrownGrad)" stroke-width="5.5" fill="none" />
+      <circle cx="0" cy="0" r="16" stroke="url(#peacockCrownGrad)" stroke-width="4.5" fill="none" />
+      <path d="M 7 -5 A 9 9 0 0 1 7 9 A 13 13 0 0 0 7 -5 Z" fill="url(#peacockCrownGrad)" />
+    </g>
+
+    <!-- Plume 7 (Rightmost) -->
+    <g transform="translate(450, 188)">
+      <circle cx="0" cy="0" r="28" stroke="url(#peacockCrownGrad)" stroke-width="5.5" fill="none" />
+      <circle cx="0" cy="0" r="15" stroke="url(#peacockCrownGrad)" stroke-width="4.5" fill="none" />
+      <!-- Right-facing inner eye crescent -->
+      <path d="M 7 -4 A 8 8 0 0 1 7 8 A 12 12 0 0 0 7 -4 Z" fill="url(#peacockCrownGrad)" />
+    </g>
+
+    <!-- Peacock Crest Aigrette (3 dots on head stems) -->
+    <line x1="294" y1="108" x2="288" y2="92" stroke="url(#peacockCrownGrad)" stroke-width="3" stroke-linecap="round" />
+    <circle cx="286" cy="88" r="4" fill="url(#peacockCrownGrad)" />
+
+    <line x1="300" y1="104" x2="300" y2="86" stroke="url(#peacockCrownGrad)" stroke-width="3.5" stroke-linecap="round" />
+    <circle cx="300" cy="82" r="4.5" fill="url(#peacockCrownGrad)" />
+
+    <line x1="306" y1="108" x2="312" y2="92" stroke="url(#peacockCrownGrad)" stroke-width="3" stroke-linecap="round" />
+    <circle cx="314" cy="88" r="4" fill="url(#peacockCrownGrad)" />
+
+    <!-- Center Peacock Body Silhouette with Teardrop Negative Cutout -->
+    <!-- Left outer neck outline -->
+    <path
+      d="M 283 200 C 283 170 293 135 294 118 C 295 110 297 106 300 106 C 303 106 305 110 306 118 C 307 135 317 170 317 200 C 317 204 309 207 300 207 C 291 207 283 204 283 200 Z"
+      stroke="url(#peacockCrownGrad)"
+      stroke-width="5"
+      fill="none"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+
+    <!-- Inner Teardrop Negative Cutout on Peacock Breast -->
+    <path
+      d="M 300 126 C 296 126 293 131 293 137 C 293 147 300 155 300 155 C 300 155 307 147 307 137 C 307 131 304 126 300 126 Z"
+      fill="url(#peacockCrownGrad)"
+    />
+
+    <!-- Grounding Outward Feet Flourishes -->
+    <path
+      d="M 276 200 C 283 200 286 195 289 190"
+      stroke="url(#peacockCrownGrad)"
+      stroke-width="5"
+      stroke-linecap="round"
+    />
+    <path
+      d="M 324 200 C 317 200 314 195 311 190"
+      stroke="url(#peacockCrownGrad)"
+      stroke-width="5"
+      stroke-linecap="round"
+    />
+  </g>
+
+  <!-- ================= TYPOGRAPHY ================= -->
+  <!-- "PeacockCrown.in" Serif Wordmark with exact font styling -->
+  <text
+    x="300"
+    y="288"
+    text-anchor="middle"
+    font-family="'Cinzel', 'Playfair Display', 'Times New Roman', serif"
+    font-size="46"
+    font-weight="700"
+    letter-spacing="-0.5"
+    fill="url(#peacockTextGrad)"
+  >PeacockCrown.in</text>
+</svg>

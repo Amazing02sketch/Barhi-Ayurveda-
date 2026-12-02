@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Ignore benign Vite HMR / WebSocket connection rejections in preview iframes
+      window.addEventListener('unhandledrejection', function(event) {
+        try {
+          var reason = event && event.reason;
+          var msg = reason ? (reason.message || String(reason)) : '';
+          if (
+            msg.indexOf('WebSocket') !== -1 ||
+            msg.indexOf('vite') !== -1 ||
+            msg.indexOf('closed without opened') !== -1
+          ) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+          }
+        } catch (e) {}
+      });
+      window.addEventListener('error', function(event) {
+        try {
+          if (
+            (event.filename && event.filename.indexOf('@vite/client') !== -1) ||
+            (event.message && event.message.indexOf('WebSocket') !== -1)
+          ) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+          }
+        } catch (e) {}
+      });
+    </script>
+    <title>Barhi Select - Authentic Ayurvedic Botanicals</title>
+    <meta name="description" content="Curated directory of authentic Ayurvedic formulations, Himalayan Shilajit resin, and traditional botanical wellness with verified purity metrics." />
+    <meta name="keywords" content="Barhi Select, authentic ayurvedic products, himalayan shilajit resin, organic ashwagandha ksm-66, triphala churna, brahmi bacopa, pure neem, organic turmeric curcumin, chyawanprash vedic, shatavari, moringa, tulsi holy basil, giloy guduchi, traditional botanicals, pure herbs" />
+    <link rel="canonical" href="https://barhiselect.in/" />
+    <link rel="alternate" hreflang="en" href="https://barhiselect.in/" />
+    <link rel="alternate" hreflang="x-default" href="https://barhiselect.in/" />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+
+    <!-- OpenGraph & Social Media Meta Tags -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://barhiselect.in/" />
+    <meta property="og:title" content="Barhi Select - Authentic Ayurvedic Botanicals" />
+    <meta property="og:description" content="Curated directory of authentic Ayurvedic formulations, Himalayan Shilajit resin, and traditional botanical wellness with verified purity metrics." />
+    <meta property="og:site_name" content="Barhi Select" />
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://barhiselect.in/" />
+    <meta name="twitter:title" content="Barhi Select - Authentic Ayurvedic Botanicals" />
+    <meta name="twitter:description" content="Curated directory of authentic Ayurvedic formulations, Himalayan Shilajit resin, and traditional botanical wellness with verified purity metrics." />
+
+    <link rel="icon" type="image/svg+xml" href="/barhiselect-logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=JetBrains+Mono:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600;1,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://barhiselect.in/#website",
+            "name": "Barhi Select",
+            "url": "https://barhiselect.in/",
+            "description": "Curated directory of authentic Ayurvedic formulations and traditional botanicals for global wellness.",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "https://barhiselect.in/?q={search_term_string}",
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "CollectionPage",
+            "@id": "https://barhiselect.in/#categories",
+            "name": "Authentic Ayurvedic Products Catalog",
+            "url": "https://barhiselect.in/",
+            "description": "Lab-tested comparison of authentic Himalayan Shilajit Resin, Ashwagandha, Triphala, Brahmi, Neem, Turmeric, Chyawanprash, Shatavari, Moringa, Tulsi, and Giloy.",
+            "mainEntity": {
+              "@type": "ItemList",
+              "name": "Allowed Ayurvedic Categories",
+              "itemListElement": [
+                {
+                  "@type": "SiteNavigationElement",
+                  "position": 1,
+                  "name": "Shilajit Resin",
+                  "description": "Pure Himalayan Gold Grade Shilajit resin with 75%+ fulvic acid and lab purity certification.",
+                  "url": "https://barhiselect.in/?category=shilajit"
+                },
+                {
+                  "@type": "SiteNavigationElement",
+                  "position": 2,
+                  "name": "Ashwagandha",
+                  "description": "Full-spectrum KSM-66 & organic Ashwagandha root extract for stress resilience and vitality.",
+                  "url": "https://barhiselect.in/?category=ashwagandha"
+                },
+                {
+                  "@type": "SiteNavigationElement",
+                  "position": 3,
+                  "name": "Triphala",
+                  "description": "Vedic organic Triphala blend (Amla, Haritaki, Bibhitaki) for digestion and gut detox.",
+                  "url": "https://barhiselect.in/?category=triphala"
+                },
+                {
+                  "@type": "SiteNavigationElement",
+                  "position": 4,
+                  "name": "Brahmi",
+                  "description": "Standardized Bacopa Monnieri for cognitive clarity, memory, and nervous system support.",
+                  "url": "https://barhiselect.in/?category=brahmi"
+                },
+                {
+                  "@type": "SiteNavigationElement",
+                  "position": 5,
+                  "name": "Neem",
+                  "description": "Wildcrafted organic Neem leaf extract for blood purification and cellular wellness.",
+                  "url": "https://barhiselect.in/?category=neem"
+                },
+                {
+                  "@type": "SiteNavigationElement",
+                  "position": 6,
+                  "name": "Turmeric / Curcumin",
+                  "description": "95% standardized Curcuminoids with BioPerine for joint comfort and anti-inflammatory support.",
+                  "url": "https://barhiselect.in/?category=turmeric"
+                },
+                {
+                  "@type": "SiteNavigationElement",
+                  "position": 7,
+                  "name": "Chyawanprash",
+                  "description": "Authentic Vedic Amla & 40+ herb Rasayana jam for deep immunity and longevity.",
+                  "url": "https://barhiselect.in/?category=chyawanprash"
+                },
+                {
+                  "@type": "SiteNavigationElement",
+                  "position": 8,
+                  "name": "Shatavari",
+                  "description": "Certified organic Shatavari root adaptogen for hormonal balance and cellular vitality.",
+                  "url": "https://barhiselect.in/?category=shatavari"
+                },
+                {
+                  "@type": "SiteNavigationElement",
+                  "position": 9,
+                  "name": "Moringa",
+                  "description": "Nutrient-dense organic Moringa Oleifera leaf powder rich in chlorophyll and antioxidants.",
+                  "url": "https://barhiselect.in/?category=moringa"
+                },
+                {
+                  "@type": "SiteNavigationElement",
+                  "position": 10,
+                  "name": "Tulsi",
+                  "description": "Holy Basil three-leaf blend (Krishna, Rama, Vana Tulsi) for respiratory calm and cortisol balance.",
+                  "url": "https://barhiselect.in/?category=tulsi"
+                },
+                {
+                  "@type": "SiteNavigationElement",
+                  "position": 11,
+                  "name": "Giloy",
+                  "description": "Pure Tinospora Cordifolia (Guduchi) extract for immune defense and platelet vitality.",
+                  "url": "https://barhiselect.in/?category=giloy"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-[#050912] text-white selection:bg-teal-500 selection:text-white antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      (function() {
+        function autoFixAmazonInLinks() {
+          document.querySelectorAll('a[href*="amazon.in"]').forEach(function(a) {
+            try {
+              var u = new URL(a.href);
+              u.searchParams.set('tag', 'barhiselect02-21');
+              a.href = u.toString();
+            } catch (e) {}
+          });
+        }
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', autoFixAmazonInLinks);
+        } else {
+          autoFixAmazonInLinks();
+        }
+        window.addEventListener('load', autoFixAmazonInLinks);
+        var observer = new MutationObserver(autoFixAmazonInLinks);
+        observer.observe(document.documentElement, { childList: true, subtree: true });
+      })();
+    </script>
+  </body>
+</html>

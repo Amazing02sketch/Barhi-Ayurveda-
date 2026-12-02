@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Automated Dynamic Sitemaps
+Sitemap: https://barhiselect.in/sitemap.xml

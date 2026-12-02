@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" fill="none">
+  <defs>
+    <linearGradient id="peacockBrandGradFavicon" x1="10%" y1="90%" x2="90%" y2="10%">
+      <stop offset="0%" stopColor="#0284C7" />
+      <stop offset="20%" stopColor="#0369A1" />
+      <stop offset="40%" stopColor="#0284C7" />
+      <stop offset="60%" stopColor="#06B6D4" />
+      <stop offset="80%" stopColor="#059669" />
+      <stop offset="100%" stopColor="#10B981" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background circular luxury backing for favicon legibility -->
+  <rect width="320" height="280" rx="60" fill="#040914" />
+
+  <!-- 1. Crown Feathers (3 Crest Plumes) -->
+  <g stroke="url(#peacockBrandGradFavicon)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M 98 64 C 94 54 84 46 76 43" />
+    <path d="M 103 62 C 103 48 98 38 90 32" />
+    <path d="M 108 63 C 112 50 114 42 108 36" />
+  </g>
+  <g fill="url(#peacockBrandGradFavicon)">
+    <circle cx="74" cy="42" r="4.5" />
+    <circle cx="88" cy="31" r="5" />
+    <circle cx="108" cy="35" r="4.5" />
+  </g>
+
+  <!-- 2. Head, Beak & Neck Contour -->
+  <g stroke="url(#peacockBrandGradFavicon)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M 108 63 C 117 76 122 102 118 126 C 114 146 108 162 104 174" />
+    <path d="M 96 65 C 86 73 78 81 72 88" />
+    <path d="M 72 88 L 52 96 L 70 102" />
+    <path d="M 70 102 C 80 118 84 136 78 158 C 72 176 64 196 74 218 C 86 242 110 256 142 258 C 182 260 216 250 240 236 C 248 231 254 224 250 214 C 246 204 234 200 220 206 C 200 215 174 220 148 218 C 118 216 96 200 92 174 C 88 152 98 132 106 120" />
+  </g>
+
+  <!-- 3. Almond Eye with Inner Dot -->
+  <g>
+    <path d="M 80 87 C 84 83 91 83 95 87 C 91 91 84 91 80 87 Z" fill="none" stroke="url(#peacockBrandGradFavicon)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="87.5" cy="87" r="2.5" fill="url(#peacockBrandGradFavicon)" />
+  </g>
+
+  <!-- 4. Concentric Body & Wing Swirling Ribbon Loops -->
+  <g stroke="url(#peacockBrandGradFavicon)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M 86 166 C 88 190 105 214 135 220 C 166 226 195 212 216 194 C 224 186 226 178 220 172 C 212 166 200 170 188 178 C 166 192 142 195 122 188 C 108 183 100 170 102 156" />
+    <path d="M 104 180 C 114 200 134 206 158 202 C 182 198 202 184 212 170 C 216 164 214 158 206 156 C 196 154 185 160 172 168 C 154 178 136 178 124 170" />
+    <path d="M 120 238 C 145 244 176 244 206 236 C 224 230 238 222 242 212" />
+  </g>
+
+  <!-- 5. Fanned Peacock Tail Plumes -->
+  <g stroke="url(#peacockBrandGradFavicon)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M 118 126 C 114 96 122 62 142 34 C 146 28 152 28 155 35 C 165 58 172 88 168 120" />
+    <path d="M 166 112 C 168 84 180 62 202 50 C 208 47 213 52 212 59 C 210 84 204 110 194 135" />
+    <path d="M 190 130 C 198 108 216 92 238 92 C 245 92 248 98 245 106 C 238 128 226 150 210 168" />
+    <path d="M 206 160 C 218 144 238 138 258 146 C 264 149 265 156 260 162 C 248 180 234 196 216 206" />
+    <path d="M 212 198 C 228 190 248 194 262 206 C 266 210 264 216 258 220 C 242 228 226 230 208 226" />
+  </g>
+
+  <!-- Plume Inner Eyes -->
+  <g fill="none" stroke="url(#peacockBrandGradFavicon)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 148 54 C 142 66 142 78 148 88 C 154 78 154 66 148 54 Z" />
+    <path d="M 197 70 C 190 80 192 90 200 98 C 204 88 202 78 197 70 Z" />
+    <path d="M 230 108 C 224 118 226 127 234 133 C 237 124 235 115 230 108 Z" />
+    <path d="M 248 158 C 242 166 244 174 250 178 C 253 171 252 164 248 158 Z" />
+  </g>
+</svg>
