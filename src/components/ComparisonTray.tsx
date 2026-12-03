@@ -2,7 +2,7 @@ import React from 'react';
 import { Scale, X, ArrowLeftRight, Trash2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Product, CurrencyCode } from '../types';
-import { formatCurrencyPrice } from '../utils/currency';
+import { getProductDoshaBadge } from '../utils/ayurveda';
 
 interface ComparisonTrayProps {
   selectedProducts: Product[];
@@ -59,8 +59,8 @@ export const ComparisonTray: React.FC<ComparisonTrayProps> = ({
                   <p className="text-[11px] font-bold text-white truncate leading-tight">
                     {productA.title}
                   </p>
-                  <p className="text-[10px] font-mono text-amber-400">
-                    {formatCurrencyPrice(productA.price, currency)}
+                  <p className="text-[10px] font-sans text-amber-300 truncate">
+                    {getProductDoshaBadge(productA)}
                   </p>
                 </div>
                 <button
@@ -89,8 +89,8 @@ export const ComparisonTray: React.FC<ComparisonTrayProps> = ({
                     <p className="text-[11px] font-bold text-white truncate leading-tight">
                       {productB.title}
                     </p>
-                    <p className="text-[10px] font-mono text-teal-300">
-                      {formatCurrencyPrice(productB.price, currency)}
+                    <p className="text-[10px] font-sans text-teal-300 truncate">
+                      {getProductDoshaBadge(productB)}
                     </p>
                   </div>
                   <button

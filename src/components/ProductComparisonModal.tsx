@@ -20,11 +20,12 @@ import {
   Layers,
   Search,
   Ban,
+  Leaf,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Product, CurrencyCode } from '../types';
-import { formatCurrencyPrice, convertPrice } from '../utils/currency';
 import { playPopSound } from '../utils/audio';
+import { getProductDoshaBadge } from '../utils/ayurveda';
 
 interface ProductComparisonModalProps {
   isOpen: boolean;
@@ -65,8 +66,6 @@ export const ProductComparisonModal: React.FC<ProductComparisonModalProps> = ({
 
   const [activeTab, setActiveTab] = useState<'specs' | 'proscons' | 'logistics'>('specs');
   const [showOnlyDiffSpecs, setShowOnlyDiffSpecs] = useState(false);
-  const [copiedCouponA, setCopiedCouponA] = useState(false);
-  const [copiedCouponB, setCopiedCouponB] = useState(false);
   const [searchTermA, setSearchTermA] = useState('');
   const [searchTermB, setSearchTermB] = useState('');
   const [isSelectingA, setIsSelectingA] = useState(false);
@@ -163,34 +162,9 @@ export const ProductComparisonModal: React.FC<ProductComparisonModalProps> = ({
     setProductBId(temp);
   };
 
-  // Copy coupon handlers
-  const handleCopyCouponA = () => {
-    if (!productA?.couponCode) return;
-    navigator.clipboard.writeText(productA.couponCode);
-    setCopiedCouponA(true);
-    playPopSound();
-    setTimeout(() => setCopiedCouponA(false), 2000);
-  };
-
-  const handleCopyCouponB = () => {
-    if (!productB?.couponCode) return;
-    navigator.clipboard.writeText(productB.couponCode);
-    setCopiedCouponB(true);
-    playPopSound();
-    setTimeout(() => setCopiedCouponB(false), 2000);
-  };
-
   // Unconditional return guard after all hooks are executed
   if (!isOpen || !productA || !productB) return null;
 
-  const priceAConverted = convertPrice(productA.price, currency);
-  const priceBConverted = convertPrice(productB.price, currency);
-  const priceDiff = Math.abs(priceAConverted - priceBConverted);
-  const discountA = Math.round(((productA.originalPrice - productA.price) / productA.originalPrice) * 100);
-  const discountB = Math.round(((productB.originalPrice - productB.price) / productB.originalPrice) * 100);
-
-  const isPriceALower = productA.price < productB.price;
-  const isPriceBLower = productB.price < productA.price;
   const isRatingAHigher = productA.rating > productB.rating;
   const isRatingBHigher = productB.rating > productA.rating;
   const isScoreAHigher = (productA.knowledge?.verifiedBuyerScore || 0) > (productB.knowledge?.verifiedBuyerScore || 0);
@@ -339,7 +313,7 @@ export const ProductComparisonModal: React.FC<ProductComparisonModalProps> = ({
                             <img src={p.imageUrl} alt={p.title} className="w-7 h-7 rounded-md object-cover shrink-0" />
                             <div className="truncate flex-1">
                               <p className="truncate font-medium">{p.title}</p>
-                              <p className="text-[10px] text-slate-400">{formatCurrencyPrice(p.price, currency)}</p>
+                              <p className="text-[10px] text-teal-300">{getProductDoshaBadge(p)}</p>
                             </div>
                           </button>
                         ))}
@@ -352,11 +326,6 @@ export const ProductComparisonModal: React.FC<ProductComparisonModalProps> = ({
                 <div className="flex gap-3">
                   <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden bg-black/40 border border-white/10 shrink-0">
                     <img src={productA.imageUrl} alt={productA.title} className="w-full h-full object-cover" />
-                    {isPriceALower && (
-                      <span className="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-emerald-500 text-slate-950 font-black text-[9px] uppercase tracking-wider shadow">
-                        Best Price
-                      </span>
-                    )}
                   </div>
 
                   <div className="flex-1 min-w-0 space-y-1">
@@ -390,45 +359,18 @@ export const ProductComparisonModal: React.FC<ProductComparisonModalProps> = ({
                   </div>
                 </div>
 
-                {/* Price & Coupon Row */}
+                {/* Dosha & Live Store Availability Row */}
                 <div className="p-3 rounded-xl bg-black/40 border border-white/5 flex items-center justify-between flex-wrap gap-2">
                   <div>
-                    <div className="flex items-baseline gap-2">
-                      <span className="text-lg sm:text-xl font-bold font-mono text-emerald-400">
-                        {formatCurrencyPrice(productA.price, currency)}
-                      </span>
-                      <span className="text-xs font-mono text-slate-500 line-through">
-                        {formatCurrencyPrice(productA.originalPrice, currency)}
-                      </span>
-                      <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">
-                        -{discountA}%
-                      </span>
+                    <div className="flex items-center gap-1.5 text-xs font-sans font-semibold text-teal-300">
+                      <Leaf className="w-3.5 h-3.5 text-teal-400" />
+                      <span>{getProductDoshaBadge(productA)}</span>
                     </div>
                     <div className="text-[10px] text-slate-400 flex items-center gap-1 mt-0.5">
-                      <Globe className="w-3 h-3 text-teal-400" />
-                      <span>{productA.merchantName}</span>
+                      <Globe className="w-3 h-3 text-amber-400" />
+                      <span>Live Pricing on {productA.merchantName}</span>
                     </div>
                   </div>
-
-                  {productA.couponCode && (
-                    <button
-                      onClick={handleCopyCouponA}
-                      className="px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-300 text-xs font-mono font-bold flex items-center gap-1.5 transition-all cursor-pointer"
-                      title="Copy coupon"
-                    >
-                      {copiedCouponA ? (
-                        <>
-                          <Check className="w-3.5 h-3.5 text-emerald-400" />
-                          <span>COPIED!</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="w-3.5 h-3.5" />
-                          <span>{productA.couponCode}</span>
-                        </>
-                      )}
-                    </button>
-                  )}
                 </div>
               </div>
 
@@ -455,7 +397,7 @@ export const ProductComparisonModal: React.FC<ProductComparisonModalProps> = ({
                     onClick={() => onBuyClick(productA)}
                     className="flex-1 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 text-xs font-bold transition-all shadow-md flex items-center justify-center gap-1 cursor-pointer"
                   >
-                    <span>Get Deal</span>
+                    <span>Check Price →</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </button>
                 )}
@@ -513,7 +455,7 @@ export const ProductComparisonModal: React.FC<ProductComparisonModalProps> = ({
                             <img src={p.imageUrl} alt={p.title} className="w-7 h-7 rounded-md object-cover shrink-0" />
                             <div className="truncate flex-1">
                               <p className="truncate font-medium">{p.title}</p>
-                              <p className="text-[10px] text-slate-400">{formatCurrencyPrice(p.price, currency)}</p>
+                              <p className="text-[10px] text-teal-300">{getProductDoshaBadge(p)}</p>
                             </div>
                           </button>
                         ))}
@@ -526,11 +468,6 @@ export const ProductComparisonModal: React.FC<ProductComparisonModalProps> = ({
                 <div className="flex gap-3">
                   <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden bg-black/40 border border-white/10 shrink-0">
                     <img src={productB.imageUrl} alt={productB.title} className="w-full h-full object-cover" />
-                    {isPriceBLower && (
-                      <span className="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-emerald-500 text-slate-950 font-black text-[9px] uppercase tracking-wider shadow">
-                        Best Price
-                      </span>
-                    )}
                   </div>
 
                   <div className="flex-1 min-w-0 space-y-1">
@@ -564,45 +501,18 @@ export const ProductComparisonModal: React.FC<ProductComparisonModalProps> = ({
                   </div>
                 </div>
 
-                {/* Price & Coupon Row */}
+                {/* Dosha & Live Store Availability Row */}
                 <div className="p-3 rounded-xl bg-black/40 border border-white/5 flex items-center justify-between flex-wrap gap-2">
                   <div>
-                    <div className="flex items-baseline gap-2">
-                      <span className="text-lg sm:text-xl font-bold font-mono text-emerald-400">
-                        {formatCurrencyPrice(productB.price, currency)}
-                      </span>
-                      <span className="text-xs font-mono text-slate-500 line-through">
-                        {formatCurrencyPrice(productB.originalPrice, currency)}
-                      </span>
-                      <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">
-                        -{discountB}%
-                      </span>
+                    <div className="flex items-center gap-1.5 text-xs font-sans font-semibold text-teal-300">
+                      <Leaf className="w-3.5 h-3.5 text-teal-400" />
+                      <span>{getProductDoshaBadge(productB)}</span>
                     </div>
                     <div className="text-[10px] text-slate-400 flex items-center gap-1 mt-0.5">
                       <Globe className="w-3 h-3 text-teal-400" />
-                      <span>{productB.merchantName}</span>
+                      <span>Live Pricing on {productB.merchantName}</span>
                     </div>
                   </div>
-
-                  {productB.couponCode && (
-                    <button
-                      onClick={handleCopyCouponB}
-                      className="px-2.5 py-1.5 rounded-lg bg-teal-500/15 hover:bg-teal-500/25 border border-teal-500/35 text-teal-300 text-xs font-mono font-bold flex items-center gap-1.5 transition-all cursor-pointer"
-                      title="Copy coupon"
-                    >
-                      {copiedCouponB ? (
-                        <>
-                          <Check className="w-3.5 h-3.5 text-emerald-400" />
-                          <span>COPIED!</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="w-3.5 h-3.5" />
-                          <span>{productB.couponCode}</span>
-                        </>
-                      )}
-                    </button>
-                  )}
                 </div>
               </div>
 
@@ -629,7 +539,7 @@ export const ProductComparisonModal: React.FC<ProductComparisonModalProps> = ({
                     onClick={() => onBuyClick(productB)}
                     className="flex-1 py-2 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-600 hover:from-teal-400 hover:to-emerald-500 text-slate-950 text-xs font-bold transition-all shadow-md flex items-center justify-center gap-1 cursor-pointer"
                   >
-                    <span>Get Deal</span>
+                    <span>Check Price →</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </button>
                 )}
@@ -639,48 +549,31 @@ export const ProductComparisonModal: React.FC<ProductComparisonModalProps> = ({
 
           {/* Key Differences At A Glance Highlight Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            {/* 1. Price Difference Highlight Card */}
+            {/* 1. Buyer Score Highlight Card */}
             <div className="p-3.5 rounded-2xl bg-gradient-to-br from-emerald-500/10 via-white/[0.02] to-transparent border border-emerald-500/30 space-y-1.5">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-1">
-                  <TrendingDown className="w-3.5 h-3.5" /> Price Differential
+                  <ShieldCheck className="w-3.5 h-3.5" /> Quality Benchmark
                 </span>
-                {isPriceALower ? (
+                {isScoreAHigher ? (
                   <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950">
-                    Product A Wins
+                    Product A Leads
                   </span>
-                ) : isPriceBLower ? (
+                ) : isScoreBHigher ? (
                   <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950">
-                    Product B Wins
+                    Product B Leads
                   </span>
                 ) : (
                   <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-slate-300">
-                    Tied
+                    Matched
                   </span>
                 )}
               </div>
               <div className="text-base sm:text-lg font-bold font-mono text-white">
-                {formatCurrencyPrice(priceDiff, currency)}{' '}
-                <span className="text-xs font-normal text-slate-400">difference</span>
+                {productA.knowledge?.verifiedBuyerScore || 95}% vs {productB.knowledge?.verifiedBuyerScore || 95}%
               </div>
               <p className="text-[11px] text-slate-300 leading-tight">
-                {isPriceALower ? (
-                  <>
-                    <strong className="text-emerald-300">{productA.title.slice(0, 22)}...</strong> is{' '}
-                    <span className="font-bold text-emerald-400">
-                      {Math.round((priceDiff / priceBConverted) * 100)}% cheaper
-                    </span>
-                  </>
-                ) : isPriceBLower ? (
-                  <>
-                    <strong className="text-emerald-300">{productB.title.slice(0, 22)}...</strong> is{' '}
-                    <span className="font-bold text-emerald-400">
-                      {Math.round((priceDiff / priceAConverted) * 100)}% cheaper
-                    </span>
-                  </>
-                ) : (
-                  'Both products offer identical pricing.'
-                )}
+                3rd-party lab COA & formulation purity confidence comparison.
               </p>
             </div>
 

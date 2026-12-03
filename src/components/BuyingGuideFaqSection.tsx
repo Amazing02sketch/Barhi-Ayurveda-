@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Product, CurrencyCode } from '../types';
-import { formatCurrencyPrice } from '../utils/currency';
+import { getProductDoshaBadge } from '../utils/ayurveda';
 
 interface BuyingGuideFaqSectionProps {
   products: Product[];
@@ -231,19 +231,14 @@ export const BuyingGuideFaqSection: React.FC<BuyingGuideFaqSectionProps> = ({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-white/5 text-slate-300">
-                  {/* Price */}
+                  {/* Dosha Balance */}
                   <tr className="hover:bg-white/[0.02]">
-                    <td className="py-3 px-4 font-mono font-bold text-slate-400">Current Deal Price</td>
+                    <td className="py-3 px-4 font-mono font-bold text-slate-400">Dosha Balance</td>
                     {showcaseProducts.map((p) => (
                       <td key={p.id} className="py-3 px-4">
-                        <span className="font-mono text-sm font-bold text-white">
-                          {formatCurrencyPrice(p.price, currency)}
+                        <span className="font-sans text-xs font-semibold text-teal-300">
+                          {getProductDoshaBadge(p)}
                         </span>
-                        {p.originalPrice > p.price && (
-                          <span className="text-[10px] text-gray-500 line-through font-mono ml-2">
-                            {formatCurrencyPrice(p.originalPrice, currency)}
-                          </span>
-                        )}
                       </td>
                     ))}
                   </tr>

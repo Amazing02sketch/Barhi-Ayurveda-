@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Product, CurrencyCode } from '../types';
-import { formatCurrencyPrice } from '../utils/currency';
+import { getProductDoshaBadge } from '../utils/ayurveda';
 
 interface TrendingSearchDropdownProps {
   searchQuery: string;
@@ -117,7 +117,7 @@ export const TrendingSearchDropdown: React.FC<TrendingSearchDropdownProps> = ({
           p.tagline.toLowerCase().includes(q) ||
           p.merchantName.toLowerCase().includes(q) ||
           p.originCountry.toLowerCase().includes(q) ||
-          (p.couponCode && p.couponCode.toLowerCase().includes(q))
+          getProductDoshaBadge(p).toLowerCase().includes(q)
       )
       .slice(0, 3);
   }, [products, q]);
@@ -240,24 +240,20 @@ export const TrendingSearchDropdown: React.FC<TrendingSearchDropdownProps> = ({
                       <div className="text-[10px] text-slate-400 flex items-center gap-1 font-sans">
                         <span>{product.originFlag}</span>
                         <span>{product.merchantName}</span>
-                        {product.couponCode && (
-                          <span className="text-amber-300 font-mono font-bold">
-                            · Code: {product.couponCode}
-                          </span>
-                        )}
+                        <span className="text-teal-300 font-medium">
+                          · {getProductDoshaBadge(product)}
+                        </span>
                       </div>
                     </div>
                   </div>
 
                   <div className="text-right shrink-0">
-                    <div className="font-mono font-bold text-xs text-white">
-                      {formatCurrencyPrice(product.price, currency)}
+                    <div className="font-sans font-bold text-[11px] text-amber-300">
+                      View Details →
                     </div>
-                    {product.originalPrice > product.price && (
-                      <div className="text-[9px] font-mono text-emerald-400">
-                        Save {Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)}%
-                      </div>
-                    )}
+                    <div className="text-[9px] font-sans text-emerald-400">
+                      COA Lab Tested
+                    </div>
                   </div>
                 </div>
               ))}

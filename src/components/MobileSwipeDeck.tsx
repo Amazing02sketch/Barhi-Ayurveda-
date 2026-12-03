@@ -8,7 +8,6 @@ import {
   ShoppingBag,
   Info,
   ExternalLink,
-  Tag,
   Star,
   Globe,
   Check,
@@ -17,12 +16,13 @@ import {
   Flame,
   Volume2,
   VolumeX,
+  Leaf,
 } from 'lucide-react';
 import { Product, CurrencyCode } from '../types';
-import { formatCurrencyPrice } from '../utils/currency';
 import { playPopSound, playWhooshSound, playChimeSound } from '../utils/audio';
 import { triggerHapticFeedback } from '../utils/haptics';
 import { getAmazonLink } from '../../lib/affiliate.js';
+import { getProductDoshaBadge, getProductTraditionalUse } from '../utils/ayurveda';
 
 interface MobileSwipeDeckProps {
   products: Product[];
@@ -90,9 +90,8 @@ const SwipeCard: React.FC<{
     ]
   );
 
-  const discountPercent = Math.round(
-    ((product.originalPrice - product.price) / product.originalPrice) * 100
-  );
+  const doshaBadge = getProductDoshaBadge(product);
+  const traditionalUse = getProductTraditionalUse(product);
 
   // Track crossing the threshold to deliver a micro-haptic tick
   useEffect(() => {
@@ -189,12 +188,6 @@ const SwipeCard: React.FC<{
           </div>
 
           <div className="flex items-center gap-1">
-            {discountPercent > 0 && (
-              <span className="px-2.5 py-1 rounded-lg text-xs font-black font-sans uppercase bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 shadow-md shadow-amber-500/20">
-                {discountPercent}% OFF
-              </span>
-            )}
-
             {isWishlisted && (
               <span className="p-1.5 rounded-lg bg-rose-500/90 text-white shadow-md">
                 <Heart className="w-3.5 h-3.5 fill-white" />
@@ -231,31 +224,20 @@ const SwipeCard: React.FC<{
             {product.title}
           </h3>
 
-          {/* Pricing Row */}
-          <div className="flex items-baseline gap-2.5">
-            <span className="font-mono text-2xl font-black text-amber-300 tracking-tight">
-              {formatCurrencyPrice(product.price, currency)}
+          {/* Dosha Pill Badge */}
+          <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+            <span className="inline-flex items-center gap-1 text-[10px] font-sans font-semibold px-2.5 py-0.5 rounded-full bg-teal-500/15 text-teal-200 border border-teal-400/30">
+              <Leaf className="w-2.5 h-2.5 text-teal-400" />
+              <span>{doshaBadge}</span>
             </span>
-            {product.originalPrice > product.price && (
-              <span className="font-mono text-xs text-slate-400 line-through">
-                {formatCurrencyPrice(product.originalPrice, currency)}
-              </span>
-            )}
-            {discountPercent > 0 && (
-              <span className="text-[11px] font-bold text-emerald-400 font-sans">
-                Save {formatCurrencyPrice(product.originalPrice - product.price, currency)}
-              </span>
-            )}
           </div>
 
           {/* Key Deal Highlights */}
           <div className="space-y-1.5 pt-1">
-            {product.couponCode && (
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[11px] font-mono">
-                <Tag className="w-3 h-3 text-amber-400" />
-                <span>Coupon: <strong>{product.couponCode}</strong></span>
-              </div>
-            )}
+            <p className="text-[11px] font-sans text-slate-200 line-clamp-2 leading-snug bg-teal-950/35 border border-teal-500/20 rounded-xl px-2.5 py-1.5">
+              <strong className="text-teal-300">Traditional Use: </strong>
+              {traditionalUse}
+            </p>
 
             {product.worldwideExpress && (
               <div className="flex items-center gap-1.5 text-[11px] text-teal-300">

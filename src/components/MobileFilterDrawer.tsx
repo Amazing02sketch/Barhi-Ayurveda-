@@ -354,21 +354,6 @@ export const MobileFilterDrawer: React.FC<MobileFilterDrawerProps> = ({
                 </span>
 
                 <div className="grid grid-cols-1 gap-2">
-                  {/* Active Coupons */}
-                  <button
-                    onClick={() => onSelectDealFilter(dealFilter === 'coupons' ? 'all' : 'coupons')}
-                    className={`p-2.5 rounded-xl border flex items-center justify-between transition-all cursor-pointer ${
-                      dealFilter === 'coupons'
-                        ? 'bg-amber-500 text-slate-950 font-bold border-amber-400 shadow-sm'
-                        : 'bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border-amber-500/30'
-                    }`}
-                  >
-                    <div className="flex items-center gap-2">
-                      <Tag className="w-4 h-4 text-amber-400" />
-                      <span>Active Coupon Codes</span>
-                    </div>
-                    {dealFilter === 'coupons' && <Check className="w-3.5 h-3.5 text-slate-950" />}
-                  </button>
 
                   {/* Worldwide Express */}
                   <button
@@ -568,11 +553,9 @@ export const MobileFilterDrawer: React.FC<MobileFilterDrawerProps> = ({
 
                 <div className="grid grid-cols-1 gap-1.5">
                   {[
-                    { id: 'featured', label: 'Featured Benchmark' },
-                    { id: 'discount', label: 'Greatest Savings %' },
+                    { id: 'featured', label: 'Featured Curations' },
                     { id: 'rating', label: 'Highest Buyer Score' },
-                    { id: 'price-low', label: 'Price: Low to High' },
-                    { id: 'price-high', label: 'Price: High to Low' },
+                    { id: 'popular', label: 'Most Popular' },
                   ].map((s) => {
                     const isSelected = sortBy === s.id;
                     return (

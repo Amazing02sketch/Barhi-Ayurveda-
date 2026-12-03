@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Share2, X, Copy, Check, ExternalLink, Sparkles, MessageCircle, Send, Mail } from 'lucide-react';
 import { Product, CurrencyCode } from '../types';
 import { playPopSound } from '../utils/audio';
-import { formatCurrencyPrice } from '../utils/currency';
+import { getProductDoshaBadge } from '../utils/ayurveda';
 
 interface ShareDealModalProps {
   product: Product | null;
@@ -22,7 +22,7 @@ export const ShareDealModal: React.FC<ShareDealModalProps> = ({
 
   if (!isOpen || !product) return null;
 
-  const formattedPrice = formatCurrencyPrice(product.price, currency);
+  const doshaBadge = getProductDoshaBadge(product);
 
   const productPageUrl = typeof window !== 'undefined'
     ? `${window.location.origin}${window.location.pathname}?product=${product.id}`
@@ -32,7 +32,7 @@ export const ShareDealModal: React.FC<ShareDealModalProps> = ({
 
   const activeShareUrl = linkType === 'opengraph' ? productPageUrl : directAffiliateUrl;
 
-  const shareText = `Check out this verified deal on ${product.title} (${formattedPrice}) on BarhiSelect.in!`;
+  const shareText = `Check out this lab-tested Ayurvedic pick on Barhi Select: ${product.title} (${doshaBadge})!`;
 
   const handleCopy = () => {
     navigator.clipboard.writeText(`${shareText}\n${activeShareUrl}`);
@@ -119,8 +119,8 @@ export const ShareDealModal: React.FC<ShareDealModalProps> = ({
                   alt={product.title}
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute top-2.5 right-2.5 bg-black/80 backdrop-blur-md px-2.5 py-1 rounded-lg border border-white/20 text-xs font-mono font-bold text-amber-300">
-                  {formattedPrice}
+                <div className="absolute top-2.5 right-2.5 bg-black/80 backdrop-blur-md px-2.5 py-1 rounded-lg border border-teal-400/35 text-[11px] font-sans font-semibold text-teal-200">
+                  {doshaBadge}
                 </div>
                 <div className="absolute bottom-2.5 left-2.5 bg-black/80 backdrop-blur-md px-2.5 py-1 rounded-lg border border-white/20 text-[10px] font-mono text-slate-300 flex items-center gap-1">
                   <span>{product.originFlag}</span>

@@ -43,7 +43,7 @@ import {
   RotateCcw,
   Download,
 } from 'lucide-react';
-import { Product, AffiliateClickLog, CurrencyCode, GlobalRegion } from './types';
+import { Product, AffiliateClickLog, CurrencyCode, GlobalRegion, WellnessGoal } from './types';
 import { INITIAL_PRODUCTS } from './data/products';
 import { BarhiSelectLogo } from './components/BarhiSelectLogo';
 import { ProductCard } from './components/ProductCard';
@@ -82,6 +82,7 @@ import { MobileSwipeDeck } from './components/MobileSwipeDeck';
 import { QuickAddProductModal } from './components/QuickAddProductModal';
 import { AccessSecurityToast } from './components/AccessSecurityToast';
 import { CodeExportModal } from './components/CodeExportModal';
+import { DoshaQuizModal } from './components/DoshaQuizModal';
 import {
   log10TapGestureSecurityEvent,
   subscribeToSecurityAlerts,
@@ -90,10 +91,15 @@ import {
 import { triggerHapticFeedback } from './utils/haptics';
 import { getAmazonLink } from '../lib/affiliate.js';
 import {
+  WELLNESS_GOAL_FILTERS,
+  getProductDoshaBadge,
+  getProductTraditionalUse,
+  getProductIherbUrl,
+  normalizeProductMetadata,
+} from './utils/ayurveda';
+import {
   CURRENCIES,
   GLOBAL_REGIONS,
-  formatCurrencyPrice,
-  convertPrice,
   getInitialCurrencyState,
   detectCurrencyFromIp,
   detectCurrencyFromBrowser,
@@ -147,11 +153,13 @@ export default function App() {
       const saved = localStorage.getItem('barhiselect_products_ayur_v1');
       if (saved) {
         const parsed = JSON.parse(saved) as Product[];
-        const filtered = parsed.filter((p) => allowedCategories.includes(p.category));
+        const filtered = parsed
+          .filter((p) => allowedCategories.includes(p.category))
+          .map(normalizeProductMetadata);
         if (filtered.length > 0) return filtered;
       }
     } catch {}
-    return INITIAL_PRODUCTS;
+    return INITIAL_PRODUCTS.map(normalizeProductMetadata);
   });
 
   const [clickLogs, setClickLogs] = useState<AffiliateClickLog[]>(() => {
@@ -199,10 +207,11 @@ export default function App() {
     } catch {}
     return 'all';
   });
-  const [dealFilter, setDealFilter] = useState<'all' | 'coupons' | 'featured' | 'worldwide' | 'under200' | 'wishlist'>('all');
+  const [selectedGoal, setSelectedGoal] = useState<WellnessGoal>('all');
+  const [dealFilter, setDealFilter] = useState<'all' | 'featured' | 'worldwide' | 'wishlist'>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const [sortBy, setSortBy] = useState<'featured' | 'discount' | 'price-low' | 'price-high' | 'rating'>('featured');
-  const [spotlightCouponCopied, setSpotlightCouponCopied] = useState<boolean>(false);
+  const [sortBy, setSortBy] = useState<'featured' | 'rating' | 'popular'>('featured');
+  const [isDoshaQuizOpen, setIsDoshaQuizOpen] = useState<boolean>(false);
 
   // Wishlist State (Synced to localStorage with strict Ayurvedic validation)
   const [wishlistIds, setWishlistIds] = useState<string[]>(() => {
@@ -928,14 +937,17 @@ export default function App() {
   const activeFilterCount = useMemo(() => {
     let count = 0;
     if (selectedCategory !== 'all') count++;
+    if (selectedGoal !== 'all') count++;
     if (selectedRegion !== 'all') count++;
     if (dealFilter !== 'all') count++;
     if (sortBy !== 'featured') count++;
     return count;
-  }, [selectedCategory, selectedRegion, dealFilter, sortBy]);
+  }, [selectedCategory, selectedGoal, selectedRegion, dealFilter, sortBy]);
 
   // Filtered & Sorted Products
   const filteredProducts = useMemo(() => {
+    const activeGoalConfig = WELLNESS_GOAL_FILTERS.find((g) => g.id === selectedGoal);
+
     return products
       .filter((p) => {
         // Amazon SKU Availability Shield: strictly hide products flagged/hidden by Owner
@@ -949,6 +961,13 @@ export default function App() {
         // Category filter
         const matchesCat = selectedCategory === 'all' || p.category === selectedCategory;
 
+        // Wellness Goal filter
+        const matchesGoal =
+          selectedGoal === 'all' ||
+          !activeGoalConfig ||
+          activeGoalConfig.categories.length === 0 ||
+          activeGoalConfig.categories.includes(p.category);
+
         // Region filter
         const matchesRegion =
           selectedRegion === 'all' ||
@@ -956,40 +975,44 @@ export default function App() {
 
         // Deal filter
         let matchesDealFilter = true;
-        if (dealFilter === 'coupons') matchesDealFilter = Boolean(p.couponCode);
         if (dealFilter === 'featured') matchesDealFilter = Boolean(p.featured);
         if (dealFilter === 'worldwide') matchesDealFilter = Boolean(p.worldwideExpress);
-        if (dealFilter === 'under200') matchesDealFilter = p.price < 200;
         if (dealFilter === 'wishlist') matchesDealFilter = wishlistIds.includes(p.id);
 
         // Search query
         const q = searchQuery.toLowerCase().trim();
-        if (!q) return matchesCat && matchesRegion && matchesDealFilter;
+        if (!q) return matchesCat && matchesGoal && matchesRegion && matchesDealFilter;
 
         const matchesQuery =
           p.title.toLowerCase().includes(q) ||
           p.tagline.toLowerCase().includes(q) ||
           p.merchantName.toLowerCase().includes(q) ||
           p.originCountry.toLowerCase().includes(q) ||
-          (p.couponCode && p.couponCode.toLowerCase().includes(q)) ||
+          getProductDoshaBadge(p).toLowerCase().includes(q) ||
+          getProductTraditionalUse(p).toLowerCase().includes(q) ||
           p.knowledge.keyTakeaways.some((k) => k.toLowerCase().includes(q));
 
-        return matchesCat && matchesRegion && matchesDealFilter && matchesQuery;
+        return matchesCat && matchesGoal && matchesRegion && matchesDealFilter && matchesQuery;
       })
       .sort((a, b) => {
-        if (sortBy === 'discount') {
-          const discA = (a.originalPrice - a.price) / a.originalPrice;
-          const discB = (b.originalPrice - b.price) / b.originalPrice;
-          return discB - discA;
-        }
-        if (sortBy === 'price-low') return a.price - b.price;
-        if (sortBy === 'price-high') return b.price - a.price;
         if (sortBy === 'rating') return b.rating - a.rating;
+        if (sortBy === 'popular') return (b.clicksCount || 0) - (a.clicksCount || 0);
         return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
       });
-  }, [products, selectedCategory, selectedRegion, dealFilter, searchQuery, sortBy, isOwnerUnlocked, dismissedProductIds, wishlistIds]);
+  }, [
+    products,
+    selectedCategory,
+    selectedGoal,
+    selectedRegion,
+    dealFilter,
+    searchQuery,
+    sortBy,
+    isOwnerUnlocked,
+    dismissedProductIds,
+    wishlistIds,
+  ]);
 
-  // Spotlight Deal (Deal of the Day)
+  // Spotlight Deal (Featured Curation)
   const spotlightDeal = useMemo(() => {
     return (
       products.find((p) => p.featured && !p.hidden && p.inStock !== false) ||
@@ -997,17 +1020,6 @@ export default function App() {
       products[0]
     );
   }, [products]);
-
-  const spotlightDiscount = spotlightDeal
-    ? Math.round(((spotlightDeal.originalPrice - spotlightDeal.price) / spotlightDeal.originalPrice) * 100)
-    : 0;
-
-  const handleCopySpotlightCoupon = () => {
-    if (!spotlightDeal?.couponCode) return;
-    navigator.clipboard.writeText(spotlightDeal.couponCode);
-    setSpotlightCouponCopied(true);
-    setTimeout(() => setSpotlightCouponCopied(false), 2000);
-  };
 
   const activeCurrencyConfig = CURRENCIES[currency] || CURRENCIES.USD;
 
@@ -1039,9 +1051,9 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#050912] text-white flex flex-col font-sans selection:bg-amber-500 selection:text-slate-950 relative overflow-x-hidden">
+    <div className="min-h-screen bg-[#050912] text-white flex flex-col font-sans selection:bg-amber-500 selection:text-slate-950 relative overflow-x-clip">
       {/* Subtle luxury ambient glows */}
-      <div className="fixed inset-0 pointer-events-none z-0">
+      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
         <div className="absolute top-0 left-1/4 w-[650px] h-[450px] bg-amber-500/10 rounded-full blur-[150px]" />
         <div className="absolute top-1/3 right-1/4 w-[550px] h-[450px] bg-teal-500/10 rounded-full blur-[150px]" />
         <div className="absolute bottom-10 left-1/3 w-[600px] h-[350px] bg-indigo-500/10 rounded-full blur-[160px]" />
@@ -1061,10 +1073,10 @@ export default function App() {
         {/* Subtle Top Gold Shimmer Line */}
         <div className="h-[1px] bg-gradient-to-r from-transparent via-amber-500/40 to-transparent w-full absolute top-0 left-0" />
 
-        <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 h-14 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
           {/* Brand Logo & Wordmark */}
           <div
-            className="flex items-center cursor-pointer shrink-0 transition-transform active:scale-95 select-none"
+            className="flex items-center cursor-pointer min-w-0 shrink-0 transition-transform active:scale-95 select-none"
             onClick={() => {
               setSelectedCategory('all');
               setSelectedRegion('all');
@@ -1228,77 +1240,6 @@ export default function App() {
                 </div>
               )}
             </div>
-
-            {/* Side-by-Side Comparison Button */}
-            <button
-              id="header-compare-btn"
-              onClick={() => handleOpenComparison()}
-              className="h-8 sm:h-9 px-2 sm:px-3 text-[11px] sm:text-xs font-bold rounded-lg sm:rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35 flex items-center gap-1.5 transition-all cursor-pointer uppercase tracking-wider shrink-0 shadow-sm"
-              title="Side-by-Side Product Comparison Matrix"
-            >
-              <Scale className="w-3.5 h-3.5 text-amber-400" />
-              <span className="hidden xs:inline">Compare</span>
-            </button>
-
-            {/* Best Shilajit Resin (USA 2026) Tested Guide Link */}
-            <button
-              id="header-shilajit-guide-btn"
-              onClick={navigateToShilajitGuide}
-              className="h-8 sm:h-9 px-2 sm:px-3 text-[11px] sm:text-xs font-bold rounded-lg sm:rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 flex items-center gap-1.5 transition-all cursor-pointer uppercase tracking-wider shrink-0 shadow-sm"
-              title="Best Shilajit Resin in USA (2026) - Tested for US & Global Customers"
-            >
-              <Leaf className="w-3.5 h-3.5 text-emerald-400" />
-              <span className="hidden md:inline">Shilajit USA 2026</span>
-              <span className="md:hidden">Resin</span>
-            </button>
-
-            {/* Owner Controls (Strictly visible ONLY when owner unlocked) */}
-            {isOwnerUnlocked && (
-              <div className="flex items-center gap-1.5 shrink-0">
-                <button
-                  id="header-add-deal-btn"
-                  onClick={() => setIsAddModalOpen(true)}
-                  className="h-8 sm:h-9 px-2 sm:px-3 text-[11px] sm:text-xs font-bold rounded-lg sm:rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/20 flex items-center gap-1 transition-all cursor-pointer uppercase tracking-wider shrink-0 shadow-sm"
-                  title="Attach new affiliate deal"
-                >
-                  <Tag className="w-3 h-3 text-amber-400" />
-                  <span className="hidden xs:inline sm:inline">+ Deal</span>
-                  <span className="xs:hidden">+</span>
-                </button>
-
-                <button
-                  id="header-owner-portal-btn"
-                  onClick={() => setIsOwnerPortalOpen(true)}
-                  className="h-8 sm:h-9 px-2.5 sm:px-3.5 text-[11px] sm:text-xs font-bold rounded-lg sm:rounded-xl bg-gradient-to-r from-teal-500 via-emerald-500 to-teal-600 hover:brightness-110 text-slate-950 flex items-center gap-1.5 shadow-md shadow-teal-500/25 transition-all cursor-pointer uppercase tracking-wider shrink-0 border border-teal-300"
-                  title="Open BarhiSelect Operations & Merchant Portal"
-                >
-                  <LayoutDashboard className="w-3.5 h-3.5 text-slate-950" />
-                  <span className="hidden sm:inline">Owner Portal</span>
-                  <span className="sm:hidden">Portal</span>
-                </button>
-
-                <button
-                  id="header-bulk-import-btn"
-                  onClick={() => setIsBulkImportOpen(true)}
-                  className="hidden md:flex h-9 px-3 text-xs font-bold rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:brightness-110 text-slate-950 items-center gap-1.5 shadow-md shadow-amber-500/25 transition-all cursor-pointer uppercase tracking-wider shrink-0 border border-amber-300"
-                  title="Bulk Add Products to Catalog"
-                >
-                  <Upload className="w-3.5 h-3.5 text-slate-950" />
-                  <span>Bulk Add</span>
-                </button>
-
-                {/* Direct 1-Click Lock Session Button */}
-                <button
-                  id="header-lock-session-btn"
-                  onClick={handleLockOwnerSession}
-                  className="h-8 sm:h-9 px-2.5 sm:px-3 text-[11px] sm:text-xs font-bold rounded-lg sm:rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/40 flex items-center gap-1.5 transition-all cursor-pointer uppercase tracking-wider shrink-0 shadow-sm"
-                  title="Lock Owner Session & Return to Public Visitor View"
-                >
-                  <Lock className="w-3.5 h-3.5 text-rose-400" />
-                  <span className="hidden sm:inline">Lock</span>
-                </button>
-              </div>
-            )}
           </div>
         </div>
 
@@ -1355,16 +1296,16 @@ export default function App() {
         <nav
           id="main-nav-menu"
           aria-label="Ayurvedic Categories"
-          className="bg-[#030712]/95 border-t border-white/10 py-1.5 px-4 overflow-x-auto no-scrollbar shadow-inner"
+          className="bg-[#030712]/95 border-t border-white/10 py-1.5 px-2.5 sm:px-4 shadow-inner"
         >
-          <div className="max-w-7xl mx-auto flex items-center justify-center gap-1.5 sm:gap-3 text-xs font-semibold">
+          <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-1 sm:gap-3 text-[11px] sm:text-xs font-semibold">
             <button
               type="button"
               onClick={() => {
                 setSelectedCategory('all');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
+              className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
                 selectedCategory === 'all'
                   ? 'bg-amber-500/25 text-amber-300 font-bold border border-amber-500/40 shadow-xs'
                   : 'text-slate-300 hover:text-white hover:bg-white/5'
@@ -1379,7 +1320,7 @@ export default function App() {
                 const el = document.getElementById('deals-grid');
                 el?.scrollIntoView({ behavior: 'smooth' });
               }}
-              className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer flex items-center gap-1.5 ${
+              className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg transition-colors cursor-pointer flex items-center gap-1 whitespace-nowrap ${
                 selectedCategory === 'shilajit'
                   ? 'bg-amber-500/25 text-amber-300 font-bold border border-amber-500/40 shadow-xs'
                   : 'text-slate-300 hover:text-white hover:bg-white/5'
@@ -1395,7 +1336,7 @@ export default function App() {
                 const el = document.getElementById('deals-grid');
                 el?.scrollIntoView({ behavior: 'smooth' });
               }}
-              className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer flex items-center gap-1.5 ${
+              className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg transition-colors cursor-pointer flex items-center gap-1 whitespace-nowrap ${
                 selectedCategory === 'ashwagandha'
                   ? 'bg-amber-500/25 text-amber-300 font-bold border border-amber-500/40 shadow-xs'
                   : 'text-slate-300 hover:text-white hover:bg-white/5'
@@ -1411,7 +1352,7 @@ export default function App() {
                 const el = document.getElementById('deals-grid');
                 el?.scrollIntoView({ behavior: 'smooth' });
               }}
-              className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer flex items-center gap-1.5 ${
+              className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg transition-colors cursor-pointer flex items-center gap-1 whitespace-nowrap ${
                 selectedCategory === 'triphala'
                   ? 'bg-amber-500/25 text-amber-300 font-bold border border-amber-500/40 shadow-xs'
                   : 'text-slate-300 hover:text-white hover:bg-white/5'
@@ -1423,14 +1364,14 @@ export default function App() {
             <button
               type="button"
               onClick={() => setIsAboutUsOpen(true)}
-              className="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition-colors cursor-pointer"
+              className="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition-colors cursor-pointer whitespace-nowrap"
             >
               About
             </button>
             <button
               type="button"
               onClick={() => setIsContactOpen(true)}
-              className="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition-colors cursor-pointer"
+              className="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition-colors cursor-pointer whitespace-nowrap"
             >
               Contact
             </button>
@@ -1565,6 +1506,18 @@ export default function App() {
                 </a>
 
                 <button
+                  type="button"
+                  onClick={() => {
+                    playPopSound();
+                    setIsDoshaQuizOpen(true);
+                  }}
+                  className="bg-teal-500/15 hover:bg-teal-500/25 border border-teal-400/50 text-teal-200 font-sans font-bold text-xs sm:text-sm px-4 sm:px-5 py-3 sm:py-3.5 rounded-xl flex items-center gap-2 transition-all cursor-pointer shadow-md shadow-teal-500/10"
+                >
+                  <Leaf className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-teal-300" />
+                  <span>Find Your Dosha</span>
+                </button>
+
+                <button
                   onClick={() => setIsGlobalStandardsModalOpen(true)}
                   className="bg-white/5 hover:bg-white/10 border border-white/20 text-gray-200 font-sans font-semibold text-xs sm:text-sm px-3.5 sm:px-5 py-3 sm:py-3.5 rounded-xl flex items-center gap-1.5 sm:gap-2 transition-colors cursor-pointer"
                 >
@@ -1579,7 +1532,7 @@ export default function App() {
               <div className="lg:col-span-5">
                 <div className="bg-[#050c18] border border-amber-500/30 rounded-3xl p-5 shadow-2xl relative overflow-hidden group">
                   {/* Spotlight Banner Badge */}
-                  <div className="flex items-center justify-between gap-2 mb-4 font-sans">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-4 font-sans">
                     <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center gap-1">
                       <Sparkles className="w-3 h-3 text-amber-400" />
                       Global Spotlight Selection
@@ -1601,11 +1554,10 @@ export default function App() {
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    {spotlightDiscount > 0 && (
-                      <div className="absolute top-3 right-3 bg-gradient-to-r from-amber-500 to-amber-600 text-white font-mono font-black text-xs px-2.5 py-1 rounded-xl shadow-lg">
-                        Save {spotlightDiscount}%
-                      </div>
-                    )}
+                    <div className="absolute top-3 left-3 bg-black/80 backdrop-blur-md text-teal-200 border border-teal-400/35 font-sans font-semibold text-[11px] px-2.5 py-1 rounded-xl shadow-lg flex items-center gap-1">
+                      <Leaf className="w-3 h-3 text-teal-400" />
+                      <span>{getProductDoshaBadge(spotlightDeal)}</span>
+                    </div>
                     <div className="absolute bottom-3 left-3 bg-black/80 backdrop-blur-md px-2.5 py-1 rounded-xl text-xs flex items-center gap-1 text-white border border-white/10 font-sans">
                       <Star className="w-3 h-3 text-amber-400 fill-amber-400" />
                       <span className="font-bold tabular-nums">{spotlightDeal.rating}</span>
@@ -1624,74 +1576,65 @@ export default function App() {
                     {spotlightDeal.tagline}
                   </p>
 
-                  {/* Coupon Code Banner if available */}
-                  {spotlightDeal.couponCode && (
-                    <div
-                      onClick={handleCopySpotlightCoupon}
-                      className="mt-3 bg-amber-500/10 hover:bg-amber-500/15 border border-amber-500/30 rounded-xl px-3 py-2 flex items-center justify-between cursor-pointer transition-colors"
-                    >
-                      <div className="flex items-center gap-2">
-                        <Tag className="w-3.5 h-3.5 text-amber-400" />
-                        <span className="font-mono text-xs font-bold text-amber-300 tracking-wider">
-                          {spotlightDeal.couponCode}
-                        </span>
-                      </div>
-                      <span className="text-[11px] font-semibold font-sans text-amber-300 flex items-center gap-1">
-                        {spotlightCouponCopied ? (
-                          <>
-                            <Check className="w-3 h-3 text-emerald-400" />
-                            <span className="text-emerald-400">Copied</span>
-                          </>
-                        ) : (
-                          <>
-                            <Copy className="w-3 h-3 text-gray-400" />
-                            <span>Copy</span>
-                          </>
-                        )}
+                  {/* Concise 1-Line Traditional Use Note */}
+                  <div className="mt-3 px-3 py-2 rounded-xl bg-teal-950/35 border border-teal-500/20 text-[11px] font-sans text-slate-200 flex items-center gap-1.5">
+                    <Sparkles className="w-3 h-3 text-amber-400 shrink-0" />
+                    <span className="truncate">
+                      <strong className="text-teal-300 font-semibold">Traditional Use: </strong>
+                      {getProductTraditionalUse(spotlightDeal)}
+                    </span>
+                  </div>
+
+                  {/* Live Availability & Action Buttons */}
+                  <div className="mt-4 pt-3 border-t border-white/10 space-y-2.5">
+                    <div className="flex items-center justify-between gap-2 text-xs font-sans">
+                      <span className="text-emerald-400 font-semibold flex items-center gap-1">
+                        <Check className="w-3.5 h-3.5 text-emerald-400" />
+                        <span>Live Store Pricing Verified</span>
                       </span>
-                    </div>
-                  )}
-
-                  {/* Price & Action with Local Currency */}
-                  <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between gap-3">
-                    <div>
-                      <div className="font-mono tabular-nums text-2xl sm:text-3xl font-black text-white tracking-tight">
-                        {formatCurrencyPrice(spotlightDeal.price, currency)}
-                      </div>
-                      {spotlightDeal.originalPrice > spotlightDeal.price && (
-                        <div className="font-mono tabular-nums text-xs text-gray-500 line-through">
-                          {formatCurrencyPrice(spotlightDeal.originalPrice, currency)}
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="flex items-center gap-2">
                       <button
                         onClick={() => setDetailModalProduct(spotlightDeal)}
-                        className="px-3 py-2.5 text-xs font-bold font-sans uppercase tracking-wider text-teal-400 hover:text-teal-300 border border-teal-500/30 hover:border-teal-500/60 rounded-xl transition-colors cursor-pointer"
+                        className="text-xs font-bold uppercase tracking-wider text-teal-400 hover:text-teal-300 underline decoration-teal-500/40 underline-offset-4 cursor-pointer transition-colors"
                       >
-                        Guide
+                        Full Guide
                       </button>
-                      {spotlightDeal.inStock === false || spotlightDeal.skuSyncStatus === 'out_of_stock' ? (
-                        <button
-                          disabled
-                          aria-disabled="true"
-                          className="bg-slate-900 border border-rose-500/30 text-rose-300 font-sans font-bold text-xs py-2.5 px-4 rounded-xl flex items-center gap-1.5 uppercase tracking-wider opacity-60 cursor-not-allowed select-none"
-                          title="Amazon PA-API Alert: Spotlight deal is out of stock. Button disabled."
-                        >
-                          <Ban className="w-3.5 h-3.5 text-rose-400" />
-                          <span>Out of Stock</span>
-                        </button>
-                      ) : (
-                        <button
-                          onClick={() => handleBuyClick(spotlightDeal)}
-                          className="bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:brightness-110 text-slate-950 font-sans font-black text-xs py-2.5 px-4 rounded-xl flex items-center gap-1.5 uppercase tracking-wider transition-all cursor-pointer shadow-md shadow-amber-500/20 border border-amber-300/40"
-                        >
-                          <span>Get Deal</span>
-                          <ExternalLink className="w-3.5 h-3.5 text-slate-950" />
-                        </button>
-                      )}
                     </div>
+
+                    {spotlightDeal.inStock === false || spotlightDeal.skuSyncStatus === 'out_of_stock' ? (
+                      <button
+                        disabled
+                        aria-disabled="true"
+                        className="w-full bg-slate-900 border border-rose-500/30 text-rose-300 font-sans font-bold text-xs py-2.5 px-4 rounded-xl flex items-center justify-center gap-1.5 opacity-60 cursor-not-allowed select-none"
+                      >
+                        <Ban className="w-3.5 h-3.5 text-rose-400" />
+                        <span>Out of Stock</span>
+                      </button>
+                    ) : (
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <button
+                          onClick={() =>
+                            handleBuyClick({
+                              ...spotlightDeal,
+                              affiliateUrl: getAmazonLink(spotlightDeal.asin || spotlightDeal.affiliateUrl, currency),
+                              merchantName: currency === 'INR' ? 'Amazon.in' : 'Amazon',
+                            })
+                          }
+                          className="w-full bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:brightness-110 text-slate-950 font-sans font-black text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-md shadow-amber-500/20 border border-amber-300/40"
+                        >
+                          <span>Check Price on Amazon →</span>
+                        </button>
+
+                        <a
+                          href={getProductIherbUrl(spotlightDeal)}
+                          target="_blank"
+                          rel="noopener noreferrer nofollow"
+                          className="w-full bg-teal-500/15 hover:bg-teal-500/25 border border-teal-500/35 text-teal-200 font-sans font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                        >
+                          <span>View on iHerb →</span>
+                          <ExternalLink className="w-3 h-3 opacity-80" />
+                        </a>
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>
@@ -1743,6 +1686,44 @@ export default function App() {
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="space-y-4"
         >
+          {/* Short Visible Affiliate Disclosure Right Above Product Grid */}
+          <div className="px-3.5 py-2.5 rounded-2xl bg-amber-500/[0.08] border border-amber-500/25 flex items-center gap-2 text-xs font-sans text-slate-200">
+            <ShieldCheck className="w-4 h-4 text-amber-400 shrink-0" />
+            <p className="leading-snug">
+              <strong className="text-amber-300">Disclosure:</strong> As an Amazon Associate, Barhi Select earns from qualifying purchases at no extra cost to you.
+            </p>
+          </div>
+
+          {/* Horizontal Scrollable Row of "Filter by Goal" Pills (Mobile & Desktop) */}
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 font-sans">
+            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-teal-300 shrink-0 px-1">
+              Filter by Goal:
+            </span>
+            {WELLNESS_GOAL_FILTERS.map((goal) => {
+              const isActive = selectedGoal === goal.id;
+              return (
+                <button
+                  key={goal.id}
+                  type="button"
+                  onClick={() => {
+                    playPopSound();
+                    setSelectedGoal(goal.id);
+                    if (goal.id !== 'all') {
+                      setSelectedCategory('all');
+                    }
+                  }}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer shrink-0 border ${
+                    isActive
+                      ? 'bg-gradient-to-r from-teal-400 to-emerald-500 text-slate-950 font-bold border-teal-300 shadow-sm shadow-teal-500/20'
+                      : 'bg-white/5 hover:bg-white/10 text-slate-200 border-white/10 hover:border-teal-400/40'
+                  }`}
+                >
+                  {goal.id === 'all' ? 'All' : goal.label}
+                </button>
+              );
+            })}
+          </div>
+
           {/* Mobile View: Sleek Slide-Out Filter Drawer Trigger & Quick Bar */}
           <div className="md:hidden space-y-2.5 pb-2 border-b border-white/10">
             <div className="flex items-center gap-2">
@@ -1779,13 +1760,11 @@ export default function App() {
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as any)}
-                className="py-2.5 px-2.5 rounded-xl bg-white/5 border border-white/15 text-xs text-white focus:outline-none focus:border-amber-500 cursor-pointer font-sans shrink-0 max-w-[130px]"
+                className="py-2.5 px-2.5 rounded-xl bg-white/5 border border-white/15 text-xs text-white focus:outline-none focus:border-amber-500 cursor-pointer font-sans shrink-0 max-w-[140px]"
               >
                 <option value="featured" className="bg-[#071324]">Sort: Featured</option>
-                <option value="discount" className="bg-[#071324]">Sort: Savings %</option>
                 <option value="rating" className="bg-[#071324]">Sort: Buyer Score</option>
-                <option value="price-low" className="bg-[#071324]">Price: Low</option>
-                <option value="price-high" className="bg-[#071324]">Price: High</option>
+                <option value="popular" className="bg-[#071324]">Sort: Popular</option>
               </select>
             </div>
 
@@ -1870,6 +1849,7 @@ export default function App() {
                 <button
                   onClick={() => {
                     setSelectedCategory('all');
+                    setSelectedGoal('all');
                     setSelectedRegion('all');
                     setDealFilter('all');
                     setSortBy('featured');
@@ -1890,7 +1870,12 @@ export default function App() {
               {CATEGORIES.map((cat) => (
                 <button
                   key={cat.id}
-                  onClick={() => setSelectedCategory(cat.id)}
+                  onClick={() => {
+                    setSelectedCategory(cat.id);
+                    if (cat.id !== 'all') {
+                      setSelectedGoal('all');
+                    }
+                  }}
                   className={`px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                     selectedCategory === cat.id
                       ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-white shadow-md font-bold'
@@ -1900,20 +1885,6 @@ export default function App() {
                   {cat.name}
                 </button>
               ))}
-
-              {/* Active Coupons Pill */}
-              <button
-                onClick={() => setDealFilter(dealFilter === 'coupons' ? 'all' : 'coupons')}
-                className={`px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 shadow-sm shrink-0 ${
-                  dealFilter === 'coupons'
-                    ? 'bg-amber-500 text-slate-950 font-bold shadow-md'
-                    : 'bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30'
-                }`}
-                title="Filter deals with active coupon codes"
-              >
-                <Tag className="w-3.5 h-3.5 text-amber-400" />
-                <span>Active Coupons</span>
-              </button>
 
               {/* Worldwide Delivery Pill */}
               <button
@@ -2038,11 +2009,9 @@ export default function App() {
                 onChange={(e) => setSortBy(e.target.value as any)}
                 className="bg-white/5 border border-white/15 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-amber-500 cursor-pointer font-sans"
               >
-                <option value="featured" className="bg-[#071324]">Sort: Featured Benchmark</option>
-                <option value="discount" className="bg-[#071324]">Sort: Greatest Savings</option>
-                <option value="rating" className="bg-[#071324]">Sort: Buyer Score</option>
-                <option value="price-low" className="bg-[#071324]">Sort: Price Low to High</option>
-                <option value="price-high" className="bg-[#071324]">Sort: Price High to Low</option>
+                <option value="featured" className="bg-[#071324]">Sort: Featured Curations</option>
+                <option value="rating" className="bg-[#071324]">Sort: Highest Buyer Score</option>
+                <option value="popular" className="bg-[#071324]">Sort: Most Popular</option>
               </select>
             </div>
           </div>
@@ -2092,6 +2061,7 @@ export default function App() {
                 <button
                   onClick={() => {
                     setSelectedCategory('all');
+                    setSelectedGoal('all');
                     setSelectedRegion('all');
                     setDealFilter('all');
                     setSearchQuery('');
@@ -2103,7 +2073,7 @@ export default function App() {
               </div>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 overflow-x-clip">
               <AnimatePresence mode="popLayout">
                 {filteredProducts.map((product, idx) => (
                   <ProductCard
@@ -2796,6 +2766,15 @@ export default function App() {
         onLock={handleLockOwnerSession}
         onOpenPortal={() => setIsOwnerPortalOpen(true)}
       />
+      <DoshaQuizModal
+        isOpen={isDoshaQuizOpen}
+        onClose={() => setIsDoshaQuizOpen(false)}
+        products={products}
+        currency={currency}
+        onBuyClick={(prod) => handleBuyClick(prod)}
+        onOpenProductDetail={(prod) => setDetailModalProduct(prod)}
+      />
+
       <AffiliateClickModal
         product={affiliateModalProduct}
         currency={currency}
@@ -2958,6 +2937,7 @@ export default function App() {
         totalFilteredCount={filteredProducts.length}
         onResetAll={() => {
           setSelectedCategory('all');
+          setSelectedGoal('all');
           setSelectedRegion('all');
           setDealFilter('all');
           setSortBy('featured');

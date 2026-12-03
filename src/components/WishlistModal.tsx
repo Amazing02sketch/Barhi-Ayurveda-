@@ -8,12 +8,12 @@ import {
   Sparkles,
   ArrowRight,
   ShieldCheck,
-  Tag,
+  Leaf,
   Ban,
 } from 'lucide-react';
 import { Product, CurrencyCode } from '../types';
-import { formatCurrencyPrice } from '../utils/currency';
 import { playPopSound } from '../utils/audio';
+import { getProductDoshaBadge } from '../utils/ayurveda';
 
 interface WishlistModalProps {
   isOpen: boolean;
@@ -37,11 +37,6 @@ export const WishlistModal: React.FC<WishlistModalProps> = ({
   currency = 'USD',
 }) => {
   if (!isOpen) return null;
-
-  // Calculate totals
-  const totalValue = wishlistProducts.reduce((sum, p) => sum + p.price, 0);
-  const totalOriginal = wishlistProducts.reduce((sum, p) => sum + p.originalPrice, 0);
-  const totalSaved = Math.max(0, totalOriginal - totalValue);
 
   return (
     <div
@@ -112,17 +107,15 @@ export const WishlistModal: React.FC<WishlistModalProps> = ({
               <div className="p-4 rounded-2xl bg-gradient-to-r from-rose-500/10 via-amber-500/10 to-teal-500/10 border border-rose-500/20 flex flex-wrap items-center justify-between gap-3 text-xs font-sans">
                 <div>
                   <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">
-                    Total Estimated Value
+                    Curated Saved Herbs
                   </span>
                   <div className="flex items-baseline gap-2 mt-0.5">
                     <span className="font-mono text-xl font-black text-white tabular-nums">
-                      {formatCurrencyPrice(totalValue, currency)}
+                      {wishlistProducts.length} {wishlistProducts.length === 1 ? 'Curation' : 'Curations'}
                     </span>
-                    {totalSaved > 0 && (
-                      <span className="text-emerald-400 font-bold text-xs">
-                        (Saving {formatCurrencyPrice(totalSaved, currency)})
-                      </span>
-                    )}
+                    <span className="text-emerald-400 font-semibold text-xs">
+                      Lab-Tested Selection
+                    </span>
                   </div>
                 </div>
 
@@ -160,29 +153,20 @@ export const WishlistModal: React.FC<WishlistModalProps> = ({
                         className="w-16 h-16 rounded-xl object-cover bg-black/40 border border-white/10 shrink-0 group-hover:scale-105 transition-transform"
                       />
                       <div className="min-w-0 flex-1 space-y-1">
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-2 flex-wrap">
                           <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-white/5 border border-white/10 text-amber-300 font-sans">
                             {product.originFlag} {product.merchantName}
                           </span>
-                          {product.couponCode && (
-                            <span className="text-[10px] font-mono font-bold text-emerald-400 flex items-center gap-0.5">
-                              <Tag className="w-2.5 h-2.5" />
-                              {product.couponCode}
-                            </span>
-                          )}
+                          <span className="text-[10px] font-sans font-semibold text-teal-300 flex items-center gap-0.5">
+                            <Leaf className="w-2.5 h-2.5 text-teal-400" />
+                            {getProductDoshaBadge(product)}
+                          </span>
                         </div>
                         <h4 className="font-product-title text-sm text-slate-50 line-clamp-1 group-hover:text-rose-300 transition-colors">
                           {product.title}
                         </h4>
-                        <div className="flex items-baseline gap-2 font-mono text-xs">
-                          <span className="font-black text-white text-sm">
-                            {formatCurrencyPrice(product.price, currency)}
-                          </span>
-                          {product.originalPrice > product.price && (
-                            <span className="text-gray-500 line-through text-[11px]">
-                              {formatCurrencyPrice(product.originalPrice, currency)}
-                            </span>
-                          )}
+                        <div className="text-[11px] font-sans text-emerald-400 font-medium">
+                          Check live price on Amazon / iHerb
                         </div>
                       </div>
                     </div>

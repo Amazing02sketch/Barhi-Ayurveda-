@@ -11,15 +11,11 @@ import {
   Award,
   Layers,
   Flame,
-  Tag,
-  Copy,
-  Check,
   Bell,
   Share2,
   Store,
   Globe,
   Zap,
-  Lock,
   Heart,
   Scale,
   Edit,
@@ -29,17 +25,22 @@ import {
   EyeOff,
   AlertTriangle,
   Ban,
+  Leaf,
+  Check,
 } from 'lucide-react';
 import { Product, CurrencyCode } from '../types';
 import { playPopSound } from '../utils/audio';
-import { formatCurrencyPrice } from '../utils/currency';
 import { analyzeSystematicLink, buildSystematicAffiliateUrl } from '../utils/affiliateLink';
 import { ProductProsConsBox } from './ProductProsConsBox';
 import { ProductSeoHelmet } from './ProductSeoHelmet';
 import { GeminiReviewSummary } from './GeminiReviewSummary';
-import { PriceTrendChart } from './PriceTrendChart';
 import { Product3DViewer } from './Product3DViewer';
-import { getAmazonLink, getAmazonUsLink, getAmazonInLink } from '../../lib/affiliate.js';
+import { getAmazonLink } from '../../lib/affiliate.js';
+import {
+  getProductDoshaBadge,
+  getProductTraditionalUse,
+  getProductIherbUrl,
+} from '../utils/ayurveda';
 
 interface ProductDetailModalProps {
   product: Product | null;
@@ -70,7 +71,6 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
   isOwnerUnlocked = false,
   onUpdateProduct,
 }) => {
-  const [couponCopied, setCouponCopied] = useState(false);
   const [mediaViewMode, setMediaViewMode] = useState<'photo' | '3d'>('photo');
   const [isEditingLink, setIsEditingLink] = useState(false);
   const [customAffiliateUrl, setCustomAffiliateUrl] = useState('');
@@ -103,24 +103,15 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
   const whatsappShareUrl = useMemo(() => {
     if (!product) return '';
     const shareUrl = dealUrl || product.affiliateUrl || (typeof window !== 'undefined' ? window.location.href : '');
-    const formattedPrice = formatCurrencyPrice(product.price, currency);
-    const prefilledText = `Check out this deal on BarhiSelect: *${product.title}* (${formattedPrice})\n\nGet the verified deal with official merchant warranty here:\n${shareUrl}`;
+    const prefilledText = `Check out this lab-tested Ayurvedic formulation on Barhi Select: *${product.title}*\n\nView verified sourcing & live store pricing here:\n${shareUrl}`;
     return `https://api.whatsapp.com/send?text=${encodeURIComponent(prefilledText)}`;
-  }, [product, dealUrl, currency]);
+  }, [product, dealUrl]);
 
   if (!isOpen || !product) return null;
 
-  const discountPercent = Math.round(
-    ((product.originalPrice - product.price) / product.originalPrice) * 100
-  );
-
-  const handleCopyCoupon = () => {
-    if (!product.couponCode) return;
-    navigator.clipboard.writeText(product.couponCode);
-    setCouponCopied(true);
-    playPopSound();
-    setTimeout(() => setCouponCopied(false), 2000);
-  };
+  const doshaBadge = getProductDoshaBadge(product);
+  const traditionalUse = getProductTraditionalUse(product);
+  const iherbUrl = getProductIherbUrl(product);
 
   return (
     <>
@@ -287,11 +278,10 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  {discountPercent > 0 && (
-                    <div className="absolute top-3 left-3 bg-gradient-to-r from-amber-500 to-amber-600 text-white font-black text-xs px-2.5 py-1 rounded-xl shadow-lg">
-                      -{discountPercent}% OFF
-                    </div>
-                  )}
+                  <div className="absolute top-3 left-3 bg-black/80 backdrop-blur-md text-teal-200 border border-teal-400/35 font-sans font-semibold text-xs px-2.5 py-1 rounded-xl shadow-lg flex items-center gap-1.5">
+                    <Leaf className="w-3.5 h-3.5 text-teal-400" />
+                    <span>{doshaBadge}</span>
+                  </div>
                   {product.originFlag && (
                     <div className="absolute bottom-3 left-3 bg-black/80 backdrop-blur-md px-2.5 py-1 rounded-lg text-xs flex items-center gap-1.5 border border-white/10 text-white font-sans">
                       <span>{product.originFlag}</span>
@@ -340,52 +330,31 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 <p className="text-xs sm:text-sm text-slate-300 mt-1.5 font-sans leading-relaxed">{product.tagline}</p>
               </div>
 
-              {/* Price & Savings */}
-              <div className="p-4 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-between font-sans">
-                <div>
-                  <div className="flex items-baseline gap-2.5">
-                    <span className="font-mono tabular-nums text-3xl sm:text-4xl font-black text-white tracking-tight">
-                      {formatCurrencyPrice(product.price, currency)}
+              {/* Dosha & Traditional Use + Live Pricing Availability */}
+              <div className="p-4 bg-white/5 border border-white/10 rounded-2xl space-y-2.5 font-sans">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-200 border border-teal-400/35">
+                      <Leaf className="w-3.5 h-3.5 text-teal-400" />
+                      <span>{doshaBadge}</span>
                     </span>
-                    {product.originalPrice > product.price && (
-                      <span className="font-mono tabular-nums text-sm sm:text-base text-gray-500 line-through">
-                        {formatCurrencyPrice(product.originalPrice, currency)}
-                      </span>
-                    )}
+                    <span className="text-xs text-emerald-400 font-semibold">
+                      Live Merchant Pricing
+                    </span>
                   </div>
-                  <p className="text-xs text-teal-400 font-medium mt-0.5">
-                    Verified Deal · Save {formatCurrencyPrice(product.originalPrice - product.price, currency)} ({discountPercent}%)
-                  </p>
-                </div>
-                <div className="text-right">
-                  <div className="text-xs font-bold text-gray-300 flex items-center gap-1 justify-end font-sans">
+                  <div className="text-xs font-bold text-gray-300 flex items-center gap-1 font-sans">
                     <Award className="w-3.5 h-3.5 text-amber-400" />
                     <span className="font-mono tabular-nums">{product.knowledge.verifiedBuyerScore}%</span> Buyer Score
                   </div>
                 </div>
-              </div>
-
-              {/* Promo Code Banner */}
-              {product.couponCode && (
-                <div
-                  onClick={handleCopyCoupon}
-                  className="p-3 bg-amber-500/10 border border-amber-500/30 rounded-xl flex items-center justify-between gap-2 cursor-pointer hover:bg-amber-500/20 transition-colors"
-                >
-                  <div className="flex items-center gap-2">
-                    <Tag className="w-4 h-4 text-amber-400" />
-                    <div>
-                      <div className="text-xs font-mono font-bold text-amber-300 tracking-wider">
-                        {product.couponCode}
-                      </div>
-                      <div className="text-[10px] text-gray-400 font-sans">{product.couponDiscount} · {product.couponExpiry}</div>
-                    </div>
-                  </div>
-                  <button className="px-3 py-1 bg-amber-500 hover:bg-amber-600 text-white rounded-lg text-xs font-bold uppercase tracking-wider flex items-center gap-1 transition-colors font-sans">
-                    {couponCopied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                    <span>{couponCopied ? 'Copied' : 'Copy Code'}</span>
-                  </button>
+                <div className="text-xs text-slate-200 bg-teal-950/35 border border-teal-500/20 rounded-xl px-3 py-2 flex items-start gap-2">
+                  <Sparkles className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
+                  <span>
+                    <strong className="text-teal-300">Traditional Use: </strong>
+                    {traditionalUse}
+                  </span>
                 </div>
-              )}
+              </div>
 
               {/* Systematic Affiliate Attribution Strip */}
               <div className="p-3 rounded-xl bg-black/40 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] font-sans">
@@ -443,47 +412,37 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 ) : (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <a
-                      id="detail-modal-buy-btn-usa"
-                      href={getAmazonUsLink(product.asin || product.affiliateUrl)}
+                      id="detail-modal-buy-btn-amazon"
+                      href={dealUrl}
                       onClick={(e) => {
                         e.preventDefault();
                         onClose();
                         onBuyClick({
                           ...product,
-                          affiliateUrl: getAmazonUsLink(product.asin || product.affiliateUrl),
-                          merchantName: 'Amazon.com (USA & Global)',
+                          affiliateUrl: dealUrl,
+                          merchantName: currency === 'INR' ? 'Amazon.in' : 'Amazon',
                         });
                       }}
                       target="_blank"
                       rel="noopener noreferrer nofollow"
-                      className="w-full font-sans font-bold uppercase tracking-wider py-3.5 px-4 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 group cursor-pointer text-xs sm:text-sm bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:brightness-110 text-slate-950 font-black shadow-amber-500/20 text-center"
-                      title="Check Price on Amazon.com (USA & Global) - Tag: barhiselectus-20"
+                      className="w-full font-sans font-black py-3.5 px-4 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 group cursor-pointer text-xs sm:text-sm bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:brightness-110 text-slate-950 shadow-amber-500/20 text-center"
+                      title={`Check Live Price on Amazon (${currency === 'INR' ? 'Tag: barhiselect0a-21' : 'Tag: barhiselectus-20'})`}
                     >
-                      <ShoppingBag className="w-4 h-4 text-slate-950 group-hover:scale-110 transition-transform" />
-                      <span>Check Price on Amazon.com (USA & Global)</span>
-                      <ExternalLink className="w-3.5 h-3.5 opacity-80" />
+                      <ShoppingBag className="w-4 h-4 text-slate-950 group-hover:scale-110 transition-transform shrink-0" />
+                      <span>Check Price on Amazon →</span>
                     </a>
 
                     <a
-                      id="detail-modal-buy-btn-india"
-                      href={getAmazonInLink(product.asin || product.affiliateUrl)}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        onClose();
-                        onBuyClick({
-                          ...product,
-                          affiliateUrl: getAmazonInLink(product.asin || product.affiliateUrl),
-                          merchantName: 'Amazon.in (India)',
-                        });
-                      }}
+                      id="detail-modal-buy-btn-iherb"
+                      href={iherbUrl}
                       target="_blank"
                       rel="noopener noreferrer nofollow"
-                      className="w-full font-sans font-bold uppercase tracking-wider py-3.5 px-4 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 group cursor-pointer text-xs sm:text-sm bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 hover:text-emerald-200 text-center"
-                      title="Check Price on Amazon.in (India) - Tag: barhiselect0a-21"
+                      className="w-full font-sans font-bold py-3.5 px-4 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 group cursor-pointer text-xs sm:text-sm bg-teal-500/15 hover:bg-teal-500/25 border border-teal-500/40 text-teal-200 hover:text-white text-center"
+                      title="View product on iHerb"
                     >
-                      <span className="text-base">🇮🇳</span>
-                      <span>Check Price on Amazon.in (India)</span>
-                      <ExternalLink className="w-3.5 h-3.5 opacity-80" />
+                      <Globe className="w-4 h-4 text-teal-400 shrink-0" />
+                      <span>View on iHerb →</span>
+                      <ExternalLink className="w-3.5 h-3.5 opacity-80 shrink-0" />
                     </a>
                   </div>
                 )}
@@ -686,17 +645,12 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             </div>
           </div>
 
-          {/* 30-Day Price Trend & Deal History Chart */}
-          <div className="border-t border-white/10 pt-5">
-            <PriceTrendChart product={product} currency={currency} />
-          </div>
-
-          {/* Multi-Store Price Comparison */}
+          {/* Multi-Store Availability Comparison */}
           {product.merchantAlternatives && product.merchantAlternatives.length > 0 && (
             <div className="border-t border-white/10 pt-5 space-y-3">
               <h3 className="text-xs font-bold uppercase tracking-wider text-teal-400 flex items-center gap-1.5 font-sans">
                 <Store className="w-4 h-4" />
-                <span>Compare Prices Across Global Merchants</span>
+                <span>Check Live Availability Across Official Stores</span>
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 {product.merchantAlternatives.map((alt, i) => (
@@ -716,18 +670,18 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                           </span>
                         )}
                       </div>
-                      <div className="font-mono tabular-nums text-lg font-black text-white">
-                        {formatCurrencyPrice(alt.price, currency)}
+                      <div className="text-xs font-sans text-emerald-400 font-medium">
+                        Live pricing at merchant checkout
                       </div>
                     </div>
                     <button
                       onClick={() => {
                         onClose();
-                        onBuyClick({ ...product, price: alt.price, merchantName: alt.merchantName, affiliateUrl: alt.affiliateUrl });
+                        onBuyClick({ ...product, merchantName: alt.merchantName, affiliateUrl: alt.affiliateUrl });
                       }}
-                      className="mt-2 w-full py-1.5 bg-teal-500/20 hover:bg-teal-500/30 text-teal-300 border border-teal-500/40 rounded-lg text-[10px] font-bold font-sans uppercase tracking-wider flex items-center justify-center gap-1 transition-colors cursor-pointer"
+                      className="mt-2.5 w-full py-1.5 bg-teal-500/20 hover:bg-teal-500/30 text-teal-300 border border-teal-500/40 rounded-lg text-[10px] font-bold font-sans uppercase tracking-wider flex items-center justify-center gap-1 transition-colors cursor-pointer"
                     >
-                      <span>Buy at {alt.merchantName}</span>
+                      <span>Check at {alt.merchantName}</span>
                       <ExternalLink className="w-3 h-3" />
                     </button>
                   </div>

@@ -1,11 +1,11 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import confetti from 'canvas-confetti';
-import { ExternalLink, Copy, Check, X, Tag, Store, ShieldCheck, Globe } from 'lucide-react';
+import { ExternalLink, Copy, Check, X, ShieldCheck, Leaf } from 'lucide-react';
 import { Product, CurrencyCode } from '../types';
 import { validateAndSanitizeAffiliateUrl, SECURE_AFFILIATE_LINK_REL } from '../utils/security';
 import { analyzeSystematicLink } from '../utils/affiliateLink';
 import { BarhiSelectLogo } from './BarhiSelectLogo';
-import { formatCurrencyPrice } from '../utils/currency';
+import { getProductDoshaBadge } from '../utils/ayurveda';
 
 interface AffiliateClickModalProps {
   product: Product | null;
@@ -23,7 +23,6 @@ export const AffiliateClickModal: React.FC<AffiliateClickModalProps> = ({
   onConfirmRedirect,
 }) => {
   const [copied, setCopied] = useState(false);
-  const [couponCopied, setCouponCopied] = useState(false);
   const [countdown, setCountdown] = useState(3);
   const [paused, setPaused] = useState(false);
 
@@ -95,21 +94,10 @@ export const AffiliateClickModal: React.FC<AffiliateClickModalProps> = ({
 
   if (!isOpen || !product) return null;
 
-  const discountPercent = Math.round(
-    ((product.originalPrice - product.price) / product.originalPrice) * 100
-  );
-
   const handleCopyLink = () => {
     navigator.clipboard.writeText(security?.sanitizedUrl || product.affiliateUrl);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
-  };
-
-  const handleCopyCoupon = () => {
-    if (!product.couponCode) return;
-    navigator.clipboard.writeText(product.couponCode);
-    setCouponCopied(true);
-    setTimeout(() => setCouponCopied(false), 2000);
   };
 
   return (
@@ -163,49 +151,17 @@ export const AffiliateClickModal: React.FC<AffiliateClickModalProps> = ({
               <h4 className="text-sm sm:text-base font-product-title text-slate-50 line-clamp-1 tracking-[-0.015em]">
                 {product.title}
               </h4>
-              <div className="flex items-baseline gap-2 mt-1">
-                <span className="text-xl font-black font-mono text-white">
-                  {formatCurrencyPrice(product.price, currency)}
+              <div className="flex flex-wrap items-center gap-2 mt-1.5">
+                <span className="inline-flex items-center gap-1 text-[11px] font-sans font-semibold px-2.5 py-0.5 rounded-full bg-teal-500/15 text-teal-300 border border-teal-500/30">
+                  <Leaf className="w-3 h-3 text-teal-400" />
+                  <span>{getProductDoshaBadge(product)}</span>
                 </span>
-                {product.originalPrice > product.price && (
-                  <span className="text-xs text-gray-500 line-through font-mono">
-                    {formatCurrencyPrice(product.originalPrice, currency)}
-                  </span>
-                )}
-                {discountPercent > 0 && (
-                  <span className="text-xs font-bold text-emerald-400 font-sans">
-                    Save {discountPercent}%
-                  </span>
-                )}
+                <span className="text-xs font-sans font-medium text-emerald-400">
+                  Live pricing on {product.merchantName}
+                </span>
               </div>
             </div>
           </div>
-
-          {/* Coupon Code Callout if available */}
-          {product.couponCode && (
-            <div className="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-4 flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-amber-500/20 flex items-center justify-center shrink-0">
-                  <Tag className="w-4 h-4 text-amber-400" />
-                </div>
-                <div>
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-amber-300 font-sans">
-                    Apply At Merchant Checkout
-                  </div>
-                  <div className="font-mono text-base font-bold text-white tracking-wider">
-                    {product.couponCode}
-                  </div>
-                </div>
-              </div>
-              <button
-                onClick={handleCopyCoupon}
-                className="px-3.5 py-1.5 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-xs font-bold font-sans uppercase tracking-wider flex items-center gap-1.5 transition-colors cursor-pointer"
-              >
-                {couponCopied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                <span>{couponCopied ? 'Copied' : 'Copy Code'}</span>
-              </button>
-            </div>
-          )}
 
           {/* Systematic Link & Security Checklist */}
           <div className="bg-white/5 rounded-2xl p-4 border border-white/10 space-y-2.5">

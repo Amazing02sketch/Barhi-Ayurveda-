@@ -55,13 +55,26 @@ export type AyurvedicCategory =
   | 'tulsi'
   | 'giloy';
 
+export type WellnessGoal =
+  | 'all'
+  | 'energy'
+  | 'stress'
+  | 'digestion'
+  | 'brain'
+  | 'immunity';
+
+export type DoshaType = 'Vata' | 'Pitta' | 'Kapha';
+
 export interface Product {
   id: string;
   title: string;
   tagline: string;
   category: AyurvedicCategory;
-  price: number; // Base USD price
-  originalPrice: number; // Base USD original price
+  doshaBadge?: string;
+  traditionalUse?: string;
+  iherbUrl?: string;
+  price: number; // Base USD reference (internal sort only; never rendered publicly)
+  originalPrice: number; // Base USD reference
   currency: string;
   asin?: string;
   affiliateUrl: string;
