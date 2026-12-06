@@ -1,0 +1,2085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Barhi Pin Studio — Barhi Select Pinterest Generator &amp; Bulk CSV</title>
+
+  <!-- Inline SVG Favicon: Dark Navy + Gold Border + Transparent Gradient Peacock -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='8%25' y1='68%25' x2='96%25' y2='30%25'%3E%3Cstop offset='0%25' stop-color='%231E5AA8'/%3E%3Cstop offset='50%25' stop-color='%2314969E'/%3E%3Cstop offset='100%25' stop-color='%233BB273'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='%230b1628' stroke='%23e5c158' stroke-width='2.5'/%3E%3Cg transform='translate(5,8) scale(0.45)'%3E%3Cg fill='none' stroke='url(%23g)' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M32 23 C28 19 27 16 28 14'/%3E%3Cpath d='M34 22 C35 17 36 14 35 11'/%3E%3Cpath d='M36 23 C40 19 43 17 44 15'/%3E%3Cpath d='M24 33 C25 26 30 23 36 24 C43 25 47 32 45 41 C43 49 38 56 39 66'/%3E%3Cpath d='M25 35 C29 37 33 36 35 34 C38 38 37 44 31 51 C22 61 19 73 25 84 C32 95 49 98 62 91'/%3E%3Cpath d='M33 67 C28 73 29 84 39 90 C50 96 67 96 81 86'/%3E%3Cpath d='M36 65 C43 58 55 60 64 70 C72 79 84 84 96 76'/%3E%3Cpath d='M39 71 C46 66 55 68 63 76 C71 84 82 87 93 83'/%3E%3Cpath d='M55 62 C47 45 48 22 60 8 C72 20 74 43 58 63'/%3E%3Cpath d='M58 62 C59 42 68 23 83 16 C88 33 81 51 60 64'/%3E%3Cpath d='M60 65 C69 47 82 36 98 35 C97 50 86 62 62 68'/%3E%3Cpath d='M62 68 C75 56 89 52 103 58 C97 71 84 78 63 72'/%3E%3Cpath d='M61 73 C77 70 91 73 100 84 C88 95 70 97 54 91'/%3E%3C/g%3E%3Cg fill='url(%23g)'%3E%3Cpath d='M25 30 L16 36 L26 36 Z'/%3E%3Cpath d='M27 30 Q31 28 35 30 Q31 33 27 30 Z'/%3E%3Ccircle cx='28' cy='14' r='2.4'/%3E%3Ccircle cx='35' cy='11' r='2.5'/%3E%3Ccircle cx='44' cy='15' r='2.4'/%3E%3Cpath fill-rule='evenodd' d='M60 19 C65 25 65 34 60 36 C55 34 55 25 60 19 Z M60 27 C62 30 62 34 60 36 C58 34 58 30 60 27 Z'/%3E%3Cpath fill-rule='evenodd' d='M76 28 C79 34 77 42 72 43 C68 40 70 32 76 28 Z M73 35 C74 38 73 41 71 43 C69 41 70 37 73 35 Z'/%3E%3Cpath fill-rule='evenodd' d='M88 44 C88 51 83 57 78 56 C76 52 81 45 88 44 Z M82 50 C82 53 80 56 77 56 C76 54 79 50 82 50 Z'/%3E%3Cpath fill-rule='evenodd' d='M91 63 C89 69 83 73 79 71 C78 67 84 62 91 63 Z M84 67 C83 69 81 71 78 71 C78 69 81 66 84 67 Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --navy-950: #060d19;
+      --navy-900: #0b1628;
+      --navy-800: #112039;
+      --navy-700: #1a2f52;
+      --gold-300: #f3dc99;
+      --gold-400: #e5c158;
+      --gold-500: #d4af37;
+      --gold-600: #b28e21;
+      --teal-300: #5eead4;
+      --teal-400: #2dd4bf;
+      --teal-500: #14b8a6;
+      --teal-600: #0d9488;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --danger: #f87171;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --warn: #fbbf24;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --success: #34d399;
+      --success-bg: rgba(16, 185, 129, 0.14);
+      --border-subtle: rgba(212, 175, 55, 0.24);
+      --border-input: rgba(148, 163, 184, 0.28);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at 12% 0%, #13284a 0%, var(--navy-950) 58%);
+      color: var(--text-primary);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(6, 13, 25, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 10px 18px;
+    }
+
+    .header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    /* Updated Peacock Brand Mark: 48x48 dark navy rounded square, 1.5px gold border, teal/gold glow */
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      padding: 6px;
+      border-radius: 12px;
+      background: #0b1628;
+      border: 1.5px solid var(--gold-400);
+      box-shadow: 0 0 16px rgba(20, 150, 158, 0.34), 0 0 8px rgba(229, 193, 88, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-mark svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      filter: drop-shadow(0 0 5px rgba(20, 184, 166, 0.45));
+    }
+
+    .brand-copy { min-width: 0; }
+
+    .brand h1 {
+      margin: 0;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 25px;
+      color: var(--gold-300);
+      line-height: 1.05;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      color: var(--teal-300);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (max-width: 600px) {
+      .brand-mark { width: 44px; height: 44px; padding: 5px; }
+      .brand h1 { font-size: 21px; }
+      .brand p { font-size: 11px; }
+    }
+
+    .api-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+      max-width: 100%;
+    }
+
+    .api-input-wrap { position: relative; display: flex; align-items: center; flex: 1; min-width: 0; }
+
+    .api-input-wrap input {
+      width: 230px;
+      max-width: 100%;
+      min-height: 44px;
+      padding: 8px 38px 8px 12px;
+      background: var(--navy-800);
+      border: 1px solid var(--border-input);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-size: 16px;
+    }
+
+    @media (max-width: 520px) {
+      .api-bar { width: 100%; }
+      .api-input-wrap input { width: 100%; }
+    }
+
+    .icon-btn-inline {
+      position: absolute;
+      right: 4px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 8px;
+      font-size: 15px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(20, 184, 166, 0.14);
+      color: var(--teal-300);
+      border: 1px solid rgba(20, 184, 166, 0.35);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .status-pill.missing {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border-color: rgba(251, 191, 36, 0.4);
+    }
+
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 20px 18px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(340px, 0.85fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) { .studio-grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: linear-gradient(180deg, rgba(17, 32, 57, 0.95) 0%, rgba(11, 22, 40, 0.97) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      flex-wrap: wrap;
+    }
+
+    .card-title-group { display: flex; align-items: center; gap: 10px; }
+
+    .step-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(212, 175, 55, 0.16);
+      border: 1px solid rgba(212, 175, 55, 0.48);
+      color: var(--gold-300);
+      font-weight: 700;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .card-header h2 { margin: 0; font-size: 17px; color: var(--text-primary); }
+    .card-subtitle { font-size: 12px; color: var(--text-muted); }
+
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+
+    .field-label-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    label { font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+
+    .char-counter { font-size: 12px; font-weight: 700; color: var(--teal-300); font-variant-numeric: tabular-nums; }
+    .char-counter.near { color: var(--warn); }
+    .char-counter.over { color: var(--danger); }
+
+    input[type="text"],
+    input[type="url"],
+    input[type="number"],
+    input[type="datetime-local"],
+    select,
+    textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-input);
+      background: rgba(6, 13, 25, 0.78);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 16px;
+    }
+
+    textarea { min-height: 104px; resize: vertical; line-height: 1.5; }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--teal-400);
+      box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.2);
+    }
+
+    input.is-invalid, textarea.is-invalid { border-color: var(--danger); box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.18); }
+    input.is-warn { border-color: var(--warn); }
+    select option { background: var(--navy-900); color: var(--text-primary); }
+
+    .helper-text { font-size: 12px; color: var(--text-muted); }
+
+    .alert {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      line-height: 1.4;
+      margin-top: 4px;
+    }
+
+    .alert.danger { background: var(--danger-bg); border: 1px solid rgba(248, 113, 113, 0.45); color: #fecaca; }
+    .alert.warn { background: var(--warn-bg); border: 1px solid rgba(251, 191, 36, 0.4); color: #fde68a; }
+    .alert.info { background: rgba(20, 184, 166, 0.12); border: 1px solid rgba(20, 184, 166, 0.35); color: var(--teal-300); }
+    .hidden { display: none !important; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, filter 0.16s ease;
+      user-select: none;
+      -webkit-user-select: none;
+      white-space: nowrap;
+    }
+
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-block { width: 100%; }
+    .btn-sm { min-height: 36px; padding: 6px 11px; font-size: 12.5px; border-radius: 8px; }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-300) 0%, var(--gold-500) 55%, var(--gold-600) 100%);
+      color: var(--navy-950);
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.3);
+    }
+
+    .btn-teal {
+      background: linear-gradient(135deg, var(--teal-400) 0%, var(--teal-600) 100%);
+      color: var(--navy-950);
+      box-shadow: 0 6px 18px rgba(20, 184, 166, 0.28);
+    }
+
+    .btn-outline {
+      background: rgba(26, 47, 82, 0.55);
+      border-color: rgba(212, 175, 55, 0.45);
+      color: var(--gold-300);
+    }
+
+    .btn-ghost {
+      background: rgba(148, 163, 184, 0.12);
+      border-color: rgba(148, 163, 184, 0.25);
+      color: var(--text-secondary);
+    }
+
+    .btn-danger-ghost {
+      background: rgba(239, 68, 68, 0.12);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
+
+    .angle-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .angle-pill {
+      min-height: 40px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-input);
+      background: rgba(6, 13, 25, 0.65);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .angle-pill.active {
+      background: rgba(20, 184, 166, 0.2);
+      border-color: var(--teal-400);
+      color: var(--teal-300);
+    }
+
+    .ai-cta-wrap {
+      margin-top: 18px;
+      padding: 15px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.12), rgba(20, 184, 166, 0.12));
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .preview-sticky { position: sticky; top: 84px; }
+
+    .canvas-stage {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at center, rgba(20, 184, 166, 0.09), rgba(6, 13, 25, 0.88));
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    #pinCanvas {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      aspect-ratio: 2 / 3;
+      border-radius: 12px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      display: block;
+    }
+
+    .local-photo-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(6, 13, 25, 0.65);
+      border: 1px dashed rgba(212, 175, 55, 0.35);
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+    }
+
+    .preview-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+
+    .schedule-panel {
+      display: grid;
+      grid-template-columns: auto 1.2fr 1fr auto;
+      gap: 14px;
+      align-items: end;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: rgba(6, 13, 25, 0.62);
+      border: 1px solid rgba(20, 184, 166, 0.28);
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 900px) { .schedule-panel { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .schedule-panel { grid-template-columns: 1fr; } }
+
+    .toggle-wrap { display: flex; align-items: center; gap: 10px; min-height: 46px; cursor: pointer; }
+    .toggle-wrap input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--teal-400); }
+
+    .interval-presets { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+    .chip-btn {
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: var(--navy-800);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip-btn.active { border-color: var(--gold-400); color: var(--gold-300); background: rgba(212, 175, 55, 0.16); }
+
+    .queue-list { display: flex; flex-direction: column; gap: 12px; }
+    .queue-empty {
+      text-align: center;
+      padding: 34px 20px;
+      border: 1px dashed rgba(148, 163, 184, 0.25);
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+    }
+
+    .queue-item {
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1.35fr) minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: rgba(11, 22, 40, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    @media (max-width: 860px) { .queue-item { grid-template-columns: 1fr; } }
+
+    .queue-index {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold-300);
+      font-weight: 700;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+    }
+
+    .queue-meta h3 { margin: 0 0 4px; font-size: 14.5px; color: var(--text-primary); word-break: break-word; }
+    .queue-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 5px; }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(20, 184, 166, 0.14);
+      color: var(--teal-300);
+      border: 1px solid rgba(20, 184, 166, 0.28);
+    }
+    .tag.gold { background: rgba(212, 175, 55, 0.14); color: var(--gold-300); border-color: rgba(212, 175, 55, 0.32); }
+    .tag.warn { background: var(--warn-bg); color: var(--warn); border-color: rgba(251, 191, 36, 0.38); }
+    .tag.ok { background: var(--success-bg); color: var(--success); border-color: rgba(52, 211, 153, 0.38); }
+
+    .queue-desc {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .queue-media-inline input { min-height: 38px; padding: 6px 10px; font-size: 13px; }
+    .queue-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    /* Subtle Footer with Peacock Brand Mark */
+    .studio-footer {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 18px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      opacity: 0.85;
+    }
+
+    .studio-footer svg {
+      width: 28px;
+      height: 24px;
+      opacity: 0.78;
+      filter: drop-shadow(0 0 4px rgba(20, 150, 158, 0.35));
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(6, 13, 25, 0.25);
+      border-top-color: var(--navy-950);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 100;
+      max-width: 380px;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      background: var(--navy-800);
+      border: 1px solid var(--gold-400);
+      color: var(--text-primary);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      font-size: 13.5px;
+      font-weight: 600;
+      transform: translateY(18px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.24s ease;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast.error { border-color: var(--danger); background: #2b121a; }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-label="Barhi Select Peacock Logo">
+          <!-- Transparent Line-Art Peacock Logo SVG -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="10 4 100 98" fill="none" role="img" aria-hidden="true">
+            <defs>
+              <linearGradient id="barhiPeacockGradHeader" x1="8%" y1="68%" x2="96%" y2="30%">
+                <stop offset="0%" stop-color="#1E5AA8" />
+                <stop offset="50%" stop-color="#14969E" />
+                <stop offset="100%" stop-color="#3BB273" />
+              </linearGradient>
+            </defs>
+            <g stroke="url(#barhiPeacockGradHeader)" stroke-width="3.9" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <!-- 3 Crest Feathers -->
+              <path d="M32 23 C28 19 27 16 28 14" />
+              <path d="M34 22 C35 17 36 14 35 11" />
+              <path d="M36 23 C40 19 43 17 44 15" />
+              <!-- Head, Neck & Flowing Interwoven Body Lines -->
+              <path d="M24 33 C25 26 30 23 36 24 C43 25 47 32 45 41 C43 49 38 56 39 66" />
+              <path d="M25 35 C29 37 33 36 35 34 C38 38 37 44 31 51 C22 61 19 73 25 84 C32 95 49 98 62 91" />
+              <path d="M33 67 C28 73 29 84 39 90 C50 96 67 96 81 86" />
+              <path d="M36 65 C43 58 55 60 64 70 C72 79 84 84 96 76" />
+              <path d="M39 71 C46 66 55 68 63 76 C71 84 82 87 93 83" />
+              <!-- 5 Fanned Tail Feathers -->
+              <path d="M55 62 C47 45 48 22 60 8 C72 20 74 43 58 63" />
+              <path d="M58 62 C59 42 68 23 83 16 C88 33 81 51 60 64" />
+              <path d="M60 65 C69 47 82 36 98 35 C97 50 86 62 62 68" />
+              <path d="M62 68 C75 56 89 52 103 58 C97 71 84 78 63 72" />
+              <path d="M61 73 C77 70 91 73 100 84 C88 95 70 97 54 91" />
+            </g>
+            <g fill="url(#barhiPeacockGradHeader)">
+              <!-- Beak, Eye & Crest Tips -->
+              <path d="M25 30 L16 36 L26 36 Z" />
+              <path d="M27 30 Q31 28 35 30 Q31 33 27 30 Z" />
+              <circle cx="28" cy="14" r="2.3" />
+              <circle cx="35" cy="11" r="2.4" />
+              <circle cx="44" cy="15" r="2.3" />
+              <!-- 5 Feather Teardrop Eyes (Transparent Inner Cutouts) -->
+              <path fill-rule="evenodd" d="M60 19 C65 25 65 34 60 36 C55 34 55 25 60 19 Z M60 27 C62 30 62 34 60 36 C58 34 58 30 60 27 Z" />
+              <path fill-rule="evenodd" d="M76 28 C79 34 77 42 72 43 C68 40 70 32 76 28 Z M73 35 C74 38 73 41 71 43 C69 41 70 37 73 35 Z" />
+              <path fill-rule="evenodd" d="M88 44 C88 51 83 57 78 56 C76 52 81 45 88 44 Z M82 50 C82 53 80 56 77 56 C76 54 79 50 82 50 Z" />
+              <path fill-rule="evenodd" d="M91 63 C89 69 83 73 79 71 C78 67 84 62 91 63 Z M84 67 C83 69 81 71 78 71 C78 69 81 66 84 67 Z" />
+              <path fill-rule="evenodd" d="M88 80 C84 86 78 88 74 85 C75 81 82 78 88 80 Z M81 82 C79 84 77 86 74 85 C75 83 78 81 81 82 Z" />
+            </g>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <h1>Barhi Pin Studio</h1>
+          <p>Barhi Select • barhi-ayurveda.canvaslinenstudio.workers.dev</p>
+        </div>
+      </div>
+
+      <div class="api-bar">
+        <div class="api-input-wrap">
+          <input type="password" id="geminiApiKey" placeholder="Paste Gemini API Key..." autocomplete="off" />
+          <button type="button" class="icon-btn-inline" id="toggleApiKeyVis" title="Show/Hide API Key">👁</button>
+        </div>
+        <span id="apiStatusPill" class="status-pill missing">● Key Required</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="studio-grid">
+
+      <!-- LEFT COLUMN -->
+      <div style="display:flex; flex-direction:column; gap:22px;">
+
+        <!-- 1. Product & Link Setup -->
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <div class="step-badge">1</div>
+              <div>
+                <h2>Product &amp; Link Setup</h2>
+                <div class="card-subtitle">Barhi Select Ayurvedic herbs, destination URL, board &amp; content angle</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="herbPreset">Barhi Select Herb / Offer</label>
+              <select id="herbPreset">
+                <option value="Ashwagandha">Ashwagandha</option>
+                <option value="Shilajit">Shilajit</option>
+                <option value="Triphala">Triphala</option>
+                <option value="Brahmi">Brahmi</option>
+                <option value="Neem">Neem</option>
+                <option value="Shatavari">Shatavari</option>
+                <option value="Tulsi">Tulsi</option>
+                <option value="Moringa">Moringa</option>
+                <option value="Turmeric">Turmeric</option>
+                <option value="Giloy">Giloy</option>
+                <option value="Chyawanprash">Chyawanprash</option>
+                <option value="Find Your Dosha Quiz">Find Your Dosha Quiz</option>
+                <option value="Custom Product">Custom Product</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="productName">Product Name</label>
+              <input type="text" id="productName" value="Ashwagandha" placeholder="Enter product name" />
+            </div>
+
+            <div class="field full">
+              <div class="field-label-row">
+                <label for="destinationLink">Destination Link (Barhi Site URL or Full Uncloaked Amazon/iHerb Link)</label>
+                <button type="button" id="useBarhiSiteBtn" class="chip-btn">Use Barhi Site URL</button>
+              </div>
+              <input type="url" id="destinationLink" value="https://barhi-ayurveda.canvaslinenstudio.workers.dev/" placeholder="https://barhi-ayurveda.canvaslinenstudio.workers.dev/ or full affiliate link" />
+              <div id="shortenerWarning" class="alert danger hidden">
+                <span>⚠️</span>
+                <span id="shortenerWarningText"></span>
+              </div>
+            </div>
+
+            <div class="field full">
+              <div class="field-label-row">
+                <label for="mediaUrl">Public Direct Media URL (must end in .jpg, .png, or .webp)</label>
+                <button type="button" id="autoFillPinsUrlBtn" class="chip-btn active">⚡ Fill /pins/ URL</button>
+              </div>
+              <input type="url" id="mediaUrl" placeholder="https://barhi-ayurveda.canvaslinenstudio.workers.dev/pins/ashwagandha-buying-guide.png" />
+              <div class="helper-text">
+                Download filename: <code id="expectedFilenameCode" style="color:var(--gold-300);">ashwagandha-buying-guide.png</code> → Upload to <code>public/pins/</code>.
+              </div>
+              <div id="mediaUrlWarning" class="alert warn">
+                <span>ℹ️</span>
+                <span id="mediaUrlWarningText">Media URL is empty. Download your Pin PNG, upload it to public/pins/, and tap "⚡ Fill /pins/ URL" or paste the direct image URL.</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="boardSelect">Pinterest Board Name</label>
+              <select id="boardSelect">
+                <option value="Stress & Sleep">Stress &amp; Sleep</option>
+                <option value="Energy & Stamina">Energy &amp; Stamina</option>
+                <option value="Digestion & Detox">Digestion &amp; Detox</option>
+                <option value="Brain & Focus">Brain &amp; Focus</option>
+                <option value="Ayurvedic Wellness">Ayurvedic Wellness</option>
+                <option value="__custom__">Custom Board...</option>
+              </select>
+            </div>
+
+            <div class="field" id="customBoardWrap" style="display:none;">
+              <label for="customBoardInput">Custom Board Name</label>
+              <input type="text" id="customBoardInput" placeholder="Exact Pinterest board name" />
+            </div>
+
+            <div class="field full">
+              <label>Pin Angle</label>
+              <div class="angle-pills" id="anglePills">
+                <button type="button" class="angle-pill active" data-angle="Buying Guide">Buying Guide</button>
+                <button type="button" class="angle-pill" data-angle="Key Benefits">Key Benefits</button>
+                <button type="button" class="angle-pill" data-angle="Traditional Use">Traditional Use</button>
+                <button type="button" class="angle-pill" data-angle="Comparison">Comparison</button>
+                <button type="button" class="angle-pill" data-angle="Quick Checklist">Quick Checklist</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="ai-cta-wrap">
+            <button type="button" id="autoWriteBtn" class="btn btn-gold btn-block" style="min-height:52px; font-size:15.5px;">
+              <span id="autoWriteBtnIcon">✨</span>
+              <span id="autoWriteBtnText">Auto-Write Pin &amp; Caption</span>
+            </button>
+            <div class="helper-text" style="text-align:center;">
+              Powered by <strong>gemini-2.5-flash</strong> • Strict JSON: overlay headline, subtext, SEO title (&lt;100 chars), compliant description (&lt;500 chars + #ad #affiliate), and 5 keywords.
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Pin Overlay & SEO Copy -->
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <div class="step-badge">2</div>
+              <div>
+                <h2>Pin Overlay &amp; Pinterest SEO Copy</h2>
+                <div class="card-subtitle">Editable copy with live character counters &amp; instant Canvas sync</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="overlayHeadline">Overlay Headline (4–7 bold words, zero prices)</label>
+              <input type="text" id="overlayHeadline" value="Calm Stress Naturally With Ashwagandha" />
+            </div>
+
+            <div class="field">
+              <label for="overlaySubtext">Overlay Subtext (5–8 words on main benefit)</label>
+              <input type="text" id="overlaySubtext" value="Traditional Ayurvedic adaptogen for restful daily balance" />
+            </div>
+
+            <div class="field full">
+              <div class="field-label-row">
+                <label for="pinTitle">Pinterest SEO Title (100 max)</label>
+                <span id="titleCounter" class="char-counter">0 / 100</span>
+              </div>
+              <input type="text" id="pinTitle" placeholder="SEO Pinterest title strictly under 100 characters" />
+            </div>
+
+            <div class="field full">
+              <div class="field-label-row">
+                <label for="pinDescription">Pin Description (500 max, ends with #ad #affiliate)</label>
+                <span id="descCounter" class="char-counter">0 / 500</span>
+              </div>
+              <textarea id="pinDescription" placeholder="Helpful, keyword-rich 2-3 sentence caption, no medical cure claims, ending with #ad #affiliate"></textarea>
+            </div>
+
+            <div class="field full">
+              <label for="pinKeywords">Pinterest Search Keywords (5 comma-separated)</label>
+              <input type="text" id="pinKeywords" placeholder="ashwagandha benefits, ayurvedic herbs, stress support, herbal buying guide, daily wellness" />
+            </div>
+          </div>
+
+          <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" id="addToQueueBtn" class="btn btn-teal" style="flex:1; min-width:210px;">
+              ＋ Add to CSV Queue
+            </button>
+            <button type="button" id="resetCopyBtn" class="btn btn-ghost">
+              Clear Copy
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: 3. Live 2:3 Pin Preview -->
+      <aside class="preview-sticky">
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <div class="step-badge">3</div>
+              <div>
+                <h2>Live 2:3 Pin Preview</h2>
+                <div class="card-subtitle">1000 × 1500 px Canvas • <span id="templateLabel" style="color:var(--gold-300); font-weight:600;">Style 1: Luxe Editorial</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="canvas-stage">
+            <canvas id="pinCanvas" width="1000" height="1500"></canvas>
+          </div>
+
+          <div class="local-photo-bar">
+            <span>📸 Background Image: <strong id="photoSourceLabel" style="color:var(--teal-300);">Barhi Gold Botanical</strong></span>
+            <div style="display:flex; gap:6px;">
+              <label for="localImageInput" class="btn btn-ghost btn-sm" style="margin:0; cursor:pointer;">Choose Photo</label>
+              <button type="button" id="clearLocalPhotoBtn" class="btn btn-ghost btn-sm hidden">Clear</button>
+              <input type="file" id="localImageInput" accept="image/jpeg,image/png,image/webp" class="hidden" />
+            </div>
+          </div>
+
+          <div id="corsNote" class="alert info hidden" style="margin-bottom:12px;">
+            <span>🔒</span>
+            <span>That Media URL host blocks cross-origin Canvas rendering. Keep your direct Media URL above for CSV export, and use <strong>Choose Photo</strong> to export the Pin PNG.</span>
+          </div>
+
+          <div class="preview-actions">
+            <button type="button" id="switchStyleBtn" class="btn btn-outline">
+              🎨 Switch Style (3 Templates)
+            </button>
+            <button type="button" id="downloadPngBtn" class="btn btn-gold">
+              ⬇ Download Pin PNG
+            </button>
+          </div>
+
+          <div class="helper-text" style="text-align:center;">
+            Upload downloaded PNGs to <code>public/pins/</code> so they go live at <code>barhi-ayurveda.canvaslinenstudio.workers.dev/pins/...</code>
+          </div>
+        </section>
+      </aside>
+
+    </div>
+
+    <!-- 4. Upload Later Queue & Bulk CSV Export -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title-group">
+          <div class="step-badge">4</div>
+          <div>
+            <h2>"Upload Later" Queue &amp; Exact Pinterest Bulk CSV Export</h2>
+            <div class="card-subtitle">Saved in localStorage • Exact 8-column Pinterest format • Max 200 rows per CSV</div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <span id="queueCountPill" class="status-pill">0 / 200 Queued</span>
+          <button type="button" id="clearQueueBtn" class="btn btn-danger-ghost btn-sm">Clear Queue</button>
+          <button type="button" id="exportCsvBtn" class="btn btn-gold">
+            📄 Export Pinterest Bulk CSV
+          </button>
+        </div>
+      </div>
+
+      <div class="schedule-panel">
+        <label class="toggle-wrap">
+          <input type="checkbox" id="enableSchedule" checked />
+          <span style="font-size:13px; font-weight:600;">
+            Auto-Schedule Dates<br>
+            <small style="color:var(--text-muted); font-weight:400;">Uncheck for blank (post immediately)</small>
+          </span>
+        </label>
+
+        <div class="field">
+          <label for="scheduleStart">Start Date &amp; Time (Converted to UTC)</label>
+          <input type="datetime-local" id="scheduleStart" />
+        </div>
+
+        <div class="field">
+          <label for="scheduleInterval">Interval (Hours Apart)</label>
+          <input type="number" id="scheduleInterval" min="1" max="168" value="12" />
+          <div class="interval-presets" id="intervalPresets">
+            <button type="button" class="chip-btn" data-hours="6">6h (4/day)</button>
+            <button type="button" class="chip-btn active" data-hours="12">12h (2/day)</button>
+            <button type="button" class="chip-btn" data-hours="24">24h (1/day)</button>
+          </div>
+        </div>
+
+        <div class="helper-text" style="padding-bottom:8px;">
+          Exact Pinterest UTC:<br>
+          <code style="color:var(--teal-300);">YYYY-MM-DDTHH:MM:SS</code>
+        </div>
+      </div>
+
+      <div id="queueList" class="queue-list"></div>
+    </section>
+  </main>
+
+  <footer class="studio-footer">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="10 4 100 98" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="barhiPeacockGradFooter" x1="8%" y1="68%" x2="96%" y2="30%">
+          <stop offset="0%" stop-color="#1E5AA8" />
+          <stop offset="50%" stop-color="#14969E" />
+          <stop offset="100%" stop-color="#3BB273" />
+        </linearGradient>
+      </defs>
+      <g stroke="url(#barhiPeacockGradFooter)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <path d="M32 23 C28 19 27 16 28 14" />
+        <path d="M34 22 C35 17 36 14 35 11" />
+        <path d="M36 23 C40 19 43 17 44 15" />
+        <path d="M24 33 C25 26 30 23 36 24 C43 25 47 32 45 41 C43 49 38 56 39 66" />
+        <path d="M25 35 C29 37 33 36 35 34 C38 38 37 44 31 51 C22 61 19 73 25 84 C32 95 49 98 62 91" />
+        <path d="M33 67 C28 73 29 84 39 90 C50 96 67 96 81 86" />
+        <path d="M36 65 C43 58 55 60 64 70 C72 79 84 84 96 76" />
+        <path d="M39 71 C46 66 55 68 63 76 C71 84 82 87 93 83" />
+        <path d="M55 62 C47 45 48 22 60 8 C72 20 74 43 58 63" />
+        <path d="M58 62 C59 42 68 23 83 16 C88 33 81 51 60 64" />
+        <path d="M60 65 C69 47 82 36 98 35 C97 50 86 62 62 68" />
+        <path d="M62 68 C75 56 89 52 103 58 C97 71 84 78 63 72" />
+        <path d="M61 73 C77 70 91 73 100 84 C88 95 70 97 54 91" />
+      </g>
+      <g fill="url(#barhiPeacockGradFooter)">
+        <path d="M25 30 L16 36 L26 36 Z" />
+        <path d="M27 30 Q31 28 35 30 Q31 33 27 30 Z" />
+        <circle cx="28" cy="14" r="2.3" />
+        <circle cx="35" cy="11" r="2.4" />
+        <circle cx="44" cy="15" r="2.3" />
+        <path fill-rule="evenodd" d="M60 19 C65 25 65 34 60 36 C55 34 55 25 60 19 Z M60 27 C62 30 62 34 60 36 C58 34 58 30 60 27 Z" />
+        <path fill-rule="evenodd" d="M76 28 C79 34 77 42 72 43 C68 40 70 32 76 28 Z M73 35 C74 38 73 41 71 43 C69 41 70 37 73 35 Z" />
+        <path fill-rule="evenodd" d="M88 44 C88 51 83 57 78 56 C76 52 81 45 88 44 Z M82 50 C82 53 80 56 77 56 C76 54 79 50 82 50 Z" />
+        <path fill-rule="evenodd" d="M91 63 C89 69 83 73 79 71 C78 67 84 62 91 63 Z M84 67 C83 69 81 71 78 71 C78 69 81 66 84 67 Z" />
+        <path fill-rule="evenodd" d="M88 80 C84 86 78 88 74 85 C75 81 82 78 88 80 Z M81 82 C79 84 77 86 74 85 C75 83 78 81 81 82 Z" />
+      </g>
+    </svg>
+    <span>Barhi Select • Barhi Pin Studio</span>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    import { GoogleGenAI, Type } from "https://esm.sh/@google/genai";
+
+    const SITE_BASE_URL = "https://barhi-ayurveda.canvaslinenstudio.workers.dev";
+
+    const KEYS = {
+      API: "barhi_pin_studio_api_key_v1",
+      QUEUE: "barhi_pin_studio_queue_v1",
+      SCHEDULE: "barhi_pin_studio_schedule_v1"
+    };
+
+    const MAX_CSV_ROWS = 200;
+    const BLOCKED_SHORTENERS = ["bit.ly", "tinyurl.com", "a.co", "amzn.to"];
+
+    // Clean, 100% transparent inline SVG for non-tainted 1000x1500 HTML5 Canvas branding
+    const PEACOCK_CANVAS_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="156" viewBox="10 4 100 98" fill="none">
+      <defs>
+        <linearGradient id="cGrad" x1="8%" y1="68%" x2="96%" y2="30%">
+          <stop offset="0%" stop-color="#1E5AA8"/>
+          <stop offset="50%" stop-color="#14969E"/>
+          <stop offset="100%" stop-color="#3BB273"/>
+        </linearGradient>
+      </defs>
+      <g stroke="url(#cGrad)" stroke-width="3.9" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <path d="M32 23 C28 19 27 16 28 14"/>
+        <path d="M34 22 C35 17 36 14 35 11"/>
+        <path d="M36 23 C40 19 43 17 44 15"/>
+        <path d="M24 33 C25 26 30 23 36 24 C43 25 47 32 45 41 C43 49 38 56 39 66"/>
+        <path d="M25 35 C29 37 33 36 35 34 C38 38 37 44 31 51 C22 61 19 73 25 84 C32 95 49 98 62 91"/>
+        <path d="M33 67 C28 73 29 84 39 90 C50 96 67 96 81 86"/>
+        <path d="M36 65 C43 58 55 60 64 70 C72 79 84 84 96 76"/>
+        <path d="M39 71 C46 66 55 68 63 76 C71 84 82 87 93 83"/>
+        <path d="M55 62 C47 45 48 22 60 8 C72 20 74 43 58 63"/>
+        <path d="M58 62 C59 42 68 23 83 16 C88 33 81 51 60 64"/>
+        <path d="M60 65 C69 47 82 36 98 35 C97 50 86 62 62 68"/>
+        <path d="M62 68 C75 56 89 52 103 58 C97 71 84 78 63 72"/>
+        <path d="M61 73 C77 70 91 73 100 84 C88 95 70 97 54 91"/>
+      </g>
+      <g fill="url(#cGrad)">
+        <path d="M25 30 L16 36 L26 36 Z"/>
+        <path d="M27 30 Q31 28 35 30 Q31 33 27 30 Z"/>
+        <circle cx="28" cy="14" r="2.3"/>
+        <circle cx="35" cy="11" r="2.4"/>
+        <circle cx="44" cy="15" r="2.3"/>
+        <path fill-rule="evenodd" d="M60 19 C65 25 65 34 60 36 C55 34 55 25 60 19 Z M60 27 C62 30 62 34 60 36 C58 34 58 30 60 27 Z"/>
+        <path fill-rule="evenodd" d="M76 28 C79 34 77 42 72 43 C68 40 70 32 76 28 Z M73 35 C74 38 73 41 71 43 C69 41 70 37 73 35 Z"/>
+        <path fill-rule="evenodd" d="M88 44 C88 51 83 57 78 56 C76 52 81 45 88 44 Z M82 50 C82 53 80 56 77 56 C76 54 79 50 82 50 Z"/>
+        <path fill-rule="evenodd" d="M91 63 C89 69 83 73 79 71 C78 67 84 62 91 63 Z M84 67 C83 69 81 71 78 71 C78 69 81 66 84 67 Z"/>
+        <path fill-rule="evenodd" d="M88 80 C84 86 78 88 74 85 C75 81 82 78 88 80 Z M81 82 C79 84 77 86 74 85 C75 83 78 81 81 82 Z"/>
+      </g>
+    </svg>`;
+
+    const peacockCanvasImg = new Image();
+    let peacockCanvasReady = false;
+    peacockCanvasImg.onload = () => {
+      peacockCanvasReady = true;
+      renderCanvas();
+    };
+    peacockCanvasImg.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(PEACOCK_CANVAS_SVG)}`;
+
+    const HERB_DEFAULTS = {
+      "Ashwagandha": { board: "Stress & Sleep", headline: "Calm Stress Naturally With Ashwagandha", subtext: "Traditional Ayurvedic adaptogen for restful daily balance" },
+      "Shilajit": { board: "Energy & Stamina", headline: "Pure Himalayan Shilajit Buying Guide", subtext: "Mineral-rich resin supporting daily energy and stamina" },
+      "Triphala": { board: "Digestion & Detox", headline: "Gentle Daily Balance With Triphala", subtext: "Three classic superfruits for mindful everyday digestion" },
+      "Brahmi": { board: "Brain & Focus", headline: "Sharpen Daily Clarity With Brahmi", subtext: "Time-honored Ayurvedic herb for calm mental focus" },
+      "Neem": { board: "Digestion & Detox", headline: "Traditional Neem Cleansing Essentials Guide", subtext: "Revered botanical for natural everyday inner balance" },
+      "Shatavari": { board: "Ayurvedic Wellness", headline: "Nourishing Ayurvedic Support With Shatavari", subtext: "Gentle adaptogenic root crafted for holistic wellness" },
+      "Tulsi": { board: "Stress & Sleep", headline: "Unwind Daily With Sacred Tulsi", subtext: "Aromatic holy basil essentials for peaceful evenings" },
+      "Moringa": { board: "Energy & Stamina", headline: "Plant-Powered Vitality With Moringa Leaf", subtext: "Nutrient-dense green superfood for busy modern days" },
+      "Turmeric": { board: "Ayurvedic Wellness", headline: "How To Choose Quality Turmeric", subtext: "Golden Ayurvedic root for daily kitchen wellness" },
+      "Giloy": { board: "Ayurvedic Wellness", headline: "Seasonal Wellness With Traditional Giloy", subtext: "Classic Ayurvedic herb for year-round vitality" },
+      "Chyawanprash": { board: "Energy & Stamina", headline: "Ancient Ayurvedic Tonic Chyawanprash Guide", subtext: "Traditional herbal jam for nourishing daily rituals" },
+      "Find Your Dosha Quiz": { board: "Ayurvedic Wellness", headline: "Discover Your Unique Ayurvedic Dosha", subtext: "Take the quick quiz for personalized herb picks" },
+      "Custom Product": { board: "Ayurvedic Wellness", headline: "Pure Ayurvedic Herbal Buying Guide", subtext: "Thoughtfully sourced botanicals for everyday wellness" }
+    };
+
+    const TEMPLATE_NAMES = [
+      "Style 1: Luxe Editorial",
+      "Style 2: Full-Bleed Dramatic",
+      "Style 3: Gold Arch Botanical"
+    ];
+
+    const state = {
+      templateIndex: 0,
+      pinAngle: "Buying Guide",
+      queue: [],
+      remoteImg: null,
+      remoteImgUrl: "",
+      localImg: null,
+      localImgName: ""
+    };
+
+    const els = {
+      apiKey: document.getElementById("geminiApiKey"),
+      toggleApiKeyVis: document.getElementById("toggleApiKeyVis"),
+      apiStatusPill: document.getElementById("apiStatusPill"),
+
+      herbPreset: document.getElementById("herbPreset"),
+      productName: document.getElementById("productName"),
+      destinationLink: document.getElementById("destinationLink"),
+      useBarhiSiteBtn: document.getElementById("useBarhiSiteBtn"),
+      shortenerWarning: document.getElementById("shortenerWarning"),
+      shortenerWarningText: document.getElementById("shortenerWarningText"),
+      mediaUrl: document.getElementById("mediaUrl"),
+      autoFillPinsUrlBtn: document.getElementById("autoFillPinsUrlBtn"),
+      expectedFilenameCode: document.getElementById("expectedFilenameCode"),
+      mediaUrlWarning: document.getElementById("mediaUrlWarning"),
+      mediaUrlWarningText: document.getElementById("mediaUrlWarningText"),
+      boardSelect: document.getElementById("boardSelect"),
+      customBoardWrap: document.getElementById("customBoardWrap"),
+      customBoardInput: document.getElementById("customBoardInput"),
+      anglePills: document.getElementById("anglePills"),
+
+      autoWriteBtn: document.getElementById("autoWriteBtn"),
+      autoWriteBtnIcon: document.getElementById("autoWriteBtnIcon"),
+      autoWriteBtnText: document.getElementById("autoWriteBtnText"),
+
+      overlayHeadline: document.getElementById("overlayHeadline"),
+      overlaySubtext: document.getElementById("overlaySubtext"),
+      pinTitle: document.getElementById("pinTitle"),
+      titleCounter: document.getElementById("titleCounter"),
+      pinDescription: document.getElementById("pinDescription"),
+      descCounter: document.getElementById("descCounter"),
+      pinKeywords: document.getElementById("pinKeywords"),
+
+      addToQueueBtn: document.getElementById("addToQueueBtn"),
+      resetCopyBtn: document.getElementById("resetCopyBtn"),
+
+      pinCanvas: document.getElementById("pinCanvas"),
+      templateLabel: document.getElementById("templateLabel"),
+      switchStyleBtn: document.getElementById("switchStyleBtn"),
+      downloadPngBtn: document.getElementById("downloadPngBtn"),
+      localImageInput: document.getElementById("localImageInput"),
+      clearLocalPhotoBtn: document.getElementById("clearLocalPhotoBtn"),
+      photoSourceLabel: document.getElementById("photoSourceLabel"),
+      corsNote: document.getElementById("corsNote"),
+
+      queueCountPill: document.getElementById("queueCountPill"),
+      enableSchedule: document.getElementById("enableSchedule"),
+      scheduleStart: document.getElementById("scheduleStart"),
+      scheduleInterval: document.getElementById("scheduleInterval"),
+      intervalPresets: document.getElementById("intervalPresets"),
+      queueList: document.getElementById("queueList"),
+      clearQueueBtn: document.getElementById("clearQueueBtn"),
+      exportCsvBtn: document.getElementById("exportCsvBtn"),
+
+      toast: document.getElementById("toast")
+    };
+
+    const ctx = els.pinCanvas.getContext("2d");
+
+    // ===== Helpers =====
+    let toastTimer = null;
+    function showToast(msg, isError = false) {
+      els.toast.textContent = msg;
+      els.toast.className = "toast show" + (isError ? " error" : "");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => els.toast.classList.remove("show"), 3600);
+    }
+
+    function slugify(str) {
+      return (str || "barhi-pin").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 48) || "barhi-pin";
+    }
+
+    function getCurrentPinFilename() {
+      return `${slugify(els.productName.value || els.herbPreset.value)}-${slugify(state.pinAngle)}.png`;
+    }
+
+    function updateExpectedFilenameDisplay() {
+      const filename = getCurrentPinFilename();
+      els.expectedFilenameCode.textContent = filename;
+      els.mediaUrl.placeholder = `${SITE_BASE_URL}/pins/${filename}`;
+    }
+
+    function detectBlockedShortener(rawUrl) {
+      const val = (rawUrl || "").trim();
+      if (!val) return null;
+      let host = "";
+      try {
+        const u = new URL(/^https?:\/\//i.test(val) ? val : `https://${val}`);
+        host = u.hostname.toLowerCase().replace(/^www\./, "");
+      } catch {
+        host = val.toLowerCase();
+      }
+      for (const domain of BLOCKED_SHORTENERS) {
+        if (host === domain || host.endsWith("." + domain)) return domain;
+      }
+      return null;
+    }
+
+    function isDirectImageUrl(rawUrl) {
+      return /^https?:\/\/.+\.(jpg|png|webp)$/i.test((rawUrl || "").trim());
+    }
+
+    function getActiveBoard() {
+      return els.boardSelect.value === "__custom__"
+        ? els.customBoardInput.value.trim()
+        : els.boardSelect.value;
+    }
+
+    function sanitizeSingleLine(str) {
+      return (str || "").replace(/[\r\n]+/g, " ").replace(/\s{2,}/g, " ").trim();
+    }
+
+    function escapeRfc4180(val) {
+      const s = val == null ? "" : String(val);
+      return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    }
+
+    function formatPinterestUtc(dateObj) {
+      return dateObj.toISOString().slice(0, 19);
+    }
+
+    function getDefaultStartLocal() {
+      const d = new Date();
+      d.setMinutes(0, 0, 0);
+      d.setHours(d.getHours() + 2);
+      const p = (n) => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+    }
+
+    function escapeHtml(str) {
+      return (str || "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    // ===== Validation & Counters =====
+    function updateApiStatus() {
+      const key = els.apiKey.value.trim();
+      localStorage.setItem(KEYS.API, key);
+      if (key.length > 10) {
+        els.apiStatusPill.textContent = "● Gemini Ready";
+        els.apiStatusPill.classList.remove("missing");
+      } else {
+        els.apiStatusPill.textContent = "● Key Required";
+        els.apiStatusPill.classList.add("missing");
+      }
+    }
+
+    function validateDestinationLink() {
+      const blocked = detectBlockedShortener(els.destinationLink.value);
+      if (blocked) {
+        els.destinationLink.classList.add("is-invalid");
+        els.shortenerWarning.classList.remove("hidden");
+        els.shortenerWarningText.textContent = `Blocked URL shortener detected (${blocked}). Do not use bit.ly, tinyurl.com, a.co, or amzn.to—paste your full uncloaked Barhi Ayurveda, Amazon, or iHerb affiliate link.`;
+        return false;
+      }
+      els.destinationLink.classList.remove("is-invalid");
+      els.shortenerWarning.classList.add("hidden");
+      return true;
+    }
+
+    let mediaLoadTimeout = null;
+    function validateMediaUrl(triggerLoad = true) {
+      const val = els.mediaUrl.value.trim();
+      if (!val) {
+        els.mediaUrl.classList.add("is-warn");
+        els.mediaUrl.classList.remove("is-invalid");
+        els.mediaUrlWarning.className = "alert warn";
+        els.mediaUrlWarningText.textContent = `Media URL is empty. Download your Pin PNG, upload it to public/pins/, and tap "⚡ Fill /pins/ URL" (or paste a direct .jpg/.png/.webp URL).`;
+        state.remoteImg = null;
+        state.remoteImgUrl = "";
+        els.corsNote.classList.add("hidden");
+        updatePhotoSourceLabel();
+        renderCanvas();
+        return false;
+      }
+      if (!isDirectImageUrl(val)) {
+        els.mediaUrl.classList.add("is-invalid");
+        els.mediaUrl.classList.remove("is-warn");
+        els.mediaUrlWarning.className = "alert danger";
+        els.mediaUrlWarningText.textContent = "Invalid Media URL: must start with http:// or https:// and end directly in .jpg, .png, or .webp.";
+        return false;
+      }
+
+      els.mediaUrl.classList.remove("is-invalid", "is-warn");
+      els.mediaUrlWarning.className = "alert hidden";
+
+      if (triggerLoad && val !== state.remoteImgUrl) {
+        clearTimeout(mediaLoadTimeout);
+        mediaLoadTimeout = setTimeout(() => loadRemoteImage(val), 350);
+      }
+      return true;
+    }
+
+    function loadRemoteImage(url) {
+      state.remoteImgUrl = url;
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => {
+        if (state.remoteImgUrl !== url) return;
+        state.remoteImg = img;
+        els.corsNote.classList.add("hidden");
+        updatePhotoSourceLabel();
+        renderCanvas();
+      };
+      img.onerror = () => {
+        if (state.remoteImgUrl !== url) return;
+        state.remoteImg = null;
+        if (!url.startsWith(`${SITE_BASE_URL}/pins/`)) {
+          els.corsNote.classList.remove("hidden");
+        } else {
+          els.corsNote.classList.add("hidden");
+        }
+        updatePhotoSourceLabel();
+        renderCanvas();
+      };
+      img.src = url;
+    }
+
+    function updatePhotoSourceLabel() {
+      if (state.localImg) {
+        els.photoSourceLabel.textContent = state.localImgName || "Local iPad Photo";
+        els.clearLocalPhotoBtn.classList.remove("hidden");
+      } else if (state.remoteImg) {
+        els.photoSourceLabel.textContent = "Direct Media URL";
+        els.clearLocalPhotoBtn.classList.add("hidden");
+      } else {
+        els.photoSourceLabel.textContent = "Barhi Gold Botanical";
+        els.clearLocalPhotoBtn.classList.add("hidden");
+      }
+    }
+
+    function updateCounters() {
+      const tLen = els.pinTitle.value.length;
+      els.titleCounter.textContent = `${tLen} / 100`;
+      els.titleCounter.className = "char-counter" + (tLen > 100 ? " over" : tLen >= 88 ? " near" : "");
+      els.pinTitle.classList.toggle("is-invalid", tLen > 100);
+
+      const dLen = els.pinDescription.value.length;
+      els.descCounter.textContent = `${dLen} / 500`;
+      els.descCounter.className = "char-counter" + (dLen > 500 ? " over" : dLen >= 450 ? " near" : "");
+      els.pinDescription.classList.toggle("is-invalid", dLen > 500);
+    }
+
+    // ===== Gemini 2.5 Flash Auto-Write =====
+    function enforceStrictPinCopy(data) {
+      let headline = sanitizeSingleLine(data.overlay_headline || "").replace(/\$\d+[\d.,]*/g, "").trim();
+      let subtext = sanitizeSingleLine(data.overlay_subtext || "").replace(/\$\d+[\d.,]*/g, "").trim();
+      let title = sanitizeSingleLine(data.title || "");
+      let desc = sanitizeSingleLine(data.description || "");
+      let keywords = sanitizeSingleLine(data.keywords || "");
+
+      if (title.length > 99) {
+        title = title.slice(0, 99).replace(/\s+\S*$/, "").trim();
+      }
+
+      const disclosure = "#ad #affiliate";
+      desc = desc.replace(/#ad\b/gi, "").replace(/#affiliate\b/gi, "").replace(/\s{2,}/g, " ").trim();
+      const maxBody = 499 - disclosure.length - 1;
+      if (desc.length > maxBody) {
+        desc = desc.slice(0, maxBody).replace(/\s+\S*$/, "").replace(/[,;:\-]+$/, "").trim();
+        if (!/[.!?]$/.test(desc)) desc += ".";
+      }
+      desc = `${desc} ${disclosure}`.trim();
+
+      return { overlay_headline: headline, overlay_subtext: subtext, title, description: desc, keywords };
+    }
+
+    async function handleAutoWrite() {
+      const apiKey = els.apiKey.value.trim();
+      if (!apiKey) {
+        showToast("Please paste your Gemini API Key in the top bar first.", true);
+        els.apiKey.focus();
+        return;
+      }
+
+      const product = els.productName.value.trim() || els.herbPreset.value;
+      const board = getActiveBoard() || "Ayurvedic Wellness";
+      const angle = state.pinAngle;
+
+      els.autoWriteBtn.disabled = true;
+      els.autoWriteBtnIcon.innerHTML = '<span class="spinner"></span>';
+      els.autoWriteBtnText.textContent = "Writing with Gemini 2.5 Flash...";
+
+      try {
+        const ai = new GoogleGenAI({ apiKey });
+        const prompt = `You are a Pinterest SEO copywriter for Barhi Select (Barhi Ayurveda), a clean Ayurvedic herbal wellness brand.
+Write high-converting, compliant Pinterest affiliate Pin copy for:
+- Product / Topic: ${product}
+- Pinterest Board: ${board}
+- Content Angle: ${angle}
+
+STRICT RULES:
+1. overlay_headline: 4 to 7 bold, punchy words for a 2:3 vertical Pin graphic. ZERO prices, ZERO dollar signs, ZERO star ratings.
+2. overlay_subtext: 5 to 8 concise words explaining the core traditional benefit or takeaway. ZERO prices or ratings.
+3. title: SEO Pinterest title strictly under 100 characters (aim for 60-90 chars).
+4. description: Helpful, keyword-rich 2-3 sentence caption, strictly under 500 characters total. NO medical cure, treat, or disease claims (use gentle wellness language like "traditionally used to support"). MUST ALWAYS end with exact text: #ad #affiliate
+5. keywords: Exactly 5 comma-separated Pinterest search keywords (lowercase phrases).`;
+
+        const response = await ai.models.generateContent({
+          model: "gemini-2.5-flash",
+          contents: prompt,
+          config: {
+            responseMimeType: "application/json",
+            responseSchema: {
+              type: Type.OBJECT,
+              properties: {
+                overlay_headline: { type: Type.STRING },
+                overlay_subtext: { type: Type.STRING },
+                title: { type: Type.STRING },
+                description: { type: Type.STRING },
+                keywords: { type: Type.STRING }
+              },
+              required: ["overlay_headline", "overlay_subtext", "title", "description", "keywords"]
+            }
+          }
+        });
+
+        const rawText = (response.text || "").replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
+        const parsed = enforceStrictPinCopy(JSON.parse(rawText));
+
+        els.overlayHeadline.value = parsed.overlay_headline;
+        els.overlaySubtext.value = parsed.overlay_subtext;
+        els.pinTitle.value = parsed.title;
+        els.pinDescription.value = parsed.description;
+        els.pinKeywords.value = parsed.keywords;
+
+        updateCounters();
+        renderCanvas();
+        showToast("✨ Pin graphic copy & SEO caption generated!");
+      } catch (err) {
+        console.error(err);
+        showToast(`Gemini error: ${err?.message || "Check API key & connection."}`, true);
+      } finally {
+        els.autoWriteBtn.disabled = false;
+        els.autoWriteBtnIcon.textContent = "✨";
+        els.autoWriteBtnText.textContent = "Auto-Write Pin & Caption";
+      }
+    }
+
+    // ===== 1000x1500 HTML5 Canvas Renderer (3 Templates + Peacock Brand Emblem) =====
+    function getActiveCanvasImage() {
+      return state.localImg || state.remoteImg || null;
+    }
+
+    function drawImageCover(img, x, y, w, h) {
+      const imgRatio = img.width / img.height;
+      const boxRatio = w / h;
+      let sx = 0, sy = 0, sw = img.width, sh = img.height;
+      if (imgRatio > boxRatio) {
+        sw = img.height * boxRatio;
+        sx = (img.width - sw) / 2;
+      } else {
+        sh = img.width / boxRatio;
+        sy = (img.height - sh) / 2;
+      }
+      ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+    }
+
+    function drawBotanicalBackdrop(x, y, w, h) {
+      const grad = ctx.createLinearGradient(x, y, x + w, y + h);
+      grad.addColorStop(0, "#0b2239");
+      grad.addColorStop(0.55, "#0d3846");
+      grad.addColorStop(1, "#071426");
+      ctx.fillStyle = grad;
+      ctx.fillRect(x, y, w, h);
+
+      const glow1 = ctx.createRadialGradient(x + w * 0.72, y + h * 0.28, 20, x + w * 0.72, y + h * 0.28, w * 0.65);
+      glow1.addColorStop(0, "rgba(212, 175, 55, 0.24)");
+      glow1.addColorStop(1, "rgba(212, 175, 55, 0)");
+      ctx.fillStyle = glow1;
+      ctx.fillRect(x, y, w, h);
+
+      const glow2 = ctx.createRadialGradient(x + w * 0.22, y + h * 0.75, 20, x + w * 0.22, y + h * 0.75, w * 0.6);
+      glow2.addColorStop(0, "rgba(45, 212, 191, 0.20)");
+      glow2.addColorStop(1, "rgba(45, 212, 191, 0)");
+      ctx.fillStyle = glow2;
+      ctx.fillRect(x, y, w, h);
+
+      ctx.save();
+      ctx.strokeStyle = "rgba(243, 220, 153, 0.22)";
+      ctx.lineWidth = 2.5;
+      const cx = x + w / 2, cy = y + h / 2;
+      for (let i = 0; i < 6; i++) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate((i * Math.PI) / 3);
+        ctx.beginPath();
+        ctx.ellipse(0, -110, 48, 115, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    function drawWrappedText(text, cx, startY, maxWidth, lineHeight, maxLines) {
+      const words = (text || "").trim().split(/\s+/).filter(Boolean);
+      const lines = [];
+      let line = "";
+      for (const word of words) {
+        const test = line ? `${line} ${word}` : word;
+        if (ctx.measureText(test).width > maxWidth && line) {
+          lines.push(line);
+          line = word;
+          if (lines.length === maxLines - 1) break;
+        } else {
+          line = test;
+        }
+      }
+      if (line && lines.length < maxLines) lines.push(line);
+
+      lines.forEach((l, idx) => ctx.fillText(l, cx, startY + idx * lineHeight));
+      return startY + lines.length * lineHeight;
+    }
+
+    function drawRoundedRectPath(x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    // Draws the Peacock Emblem neatly beside "BARHI SELECT" on all 3 Pin templates
+    function drawBrandLockup(cx, cy, fontSize, iconSize) {
+      const label = "BARHI SELECT";
+      ctx.save();
+      ctx.font = `700 ${fontSize}px "Plus Jakarta Sans", sans-serif`;
+      const textWidth = ctx.measureText(label).width;
+      const gap = 16;
+      const iconW = iconSize * 1.03;
+      const totalW = (peacockCanvasReady ? iconW + gap : 0) + textWidth;
+      const startX = cx - totalW / 2;
+
+      if (peacockCanvasReady) {
+        ctx.save();
+        ctx.shadowColor = "rgba(20, 184, 166, 0.45)";
+        ctx.shadowBlur = 10;
+        ctx.drawImage(peacockCanvasImg, startX, cy - iconSize / 2 - 2, iconW, iconSize);
+        ctx.restore();
+      }
+
+      ctx.fillStyle = "#f3dc99";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText(label, startX + (peacockCanvasReady ? iconW + gap : 0), cy);
+      ctx.restore();
+    }
+
+    function renderCanvas() {
+      const W = 1000, H = 1500;
+      const img = getActiveCanvasImage();
+      const headline = (els.overlayHeadline.value || "Calm Stress Naturally With Ashwagandha").trim();
+      const subtext = (els.overlaySubtext.value || "Traditional Ayurvedic adaptogen for daily balance").trim();
+      const badgeText = (state.pinAngle || "BUYING GUIDE").toUpperCase();
+
+      ctx.clearRect(0, 0, W, H);
+
+      if (state.templateIndex === 0) {
+        // ===== STYLE 1: LUXE EDITORIAL =====
+        const bg = ctx.createLinearGradient(0, 0, 0, H);
+        bg.addColorStop(0, "#071224");
+        bg.addColorStop(1, "#0d1f3a");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.strokeStyle = "rgba(212, 175, 55, 0.55)";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(34, 34, W - 68, H - 68);
+
+        ctx.save();
+        drawRoundedRectPath(64, 64, W - 128, 760, 26);
+        ctx.clip();
+        if (img) drawImageCover(img, 64, 64, W - 128, 760);
+        else drawBotanicalBackdrop(64, 64, W - 128, 760);
+        ctx.restore();
+
+        ctx.strokeStyle = "#d4af37";
+        ctx.lineWidth = 4;
+        drawRoundedRectPath(64, 64, W - 128, 760, 26);
+        ctx.stroke();
+
+        ctx.font = '700 24px "Plus Jakarta Sans", sans-serif';
+        const pillW = Math.min(460, ctx.measureText(badgeText).width + 72);
+        ctx.fillStyle = "#14b8a6";
+        drawRoundedRectPath((W - pillW) / 2, 796, pillW, 56, 28);
+        ctx.fill();
+        ctx.fillStyle = "#06101e";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(badgeText, W / 2, 825);
+
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = '700 78px "Cormorant Garamond", Georgia, serif';
+        ctx.textBaseline = "top";
+        const afterH = drawWrappedText(headline, W / 2, 892, W - 150, 86, 3);
+
+        const divY = Math.min(afterH + 22, 1180);
+        ctx.fillStyle = "#d4af37";
+        ctx.fillRect(W / 2 - 70, divY, 140, 4);
+
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = '500 34px "Plus Jakarta Sans", sans-serif';
+        drawWrappedText(subtext, W / 2, divY + 32, W - 180, 48, 2);
+
+        drawBrandLockup(W / 2, 1402, 28, 46);
+
+      } else if (state.templateIndex === 1) {
+        // ===== STYLE 2: FULL-BLEED DRAMATIC =====
+        if (img) drawImageCover(img, 0, 0, W, H);
+        else drawBotanicalBackdrop(0, 0, W, H);
+
+        const scrim = ctx.createLinearGradient(0, 0, 0, H);
+        scrim.addColorStop(0, "rgba(6, 13, 25, 0.72)");
+        scrim.addColorStop(0.32, "rgba(6, 13, 25, 0.18)");
+        scrim.addColorStop(0.56, "rgba(6, 13, 25, 0.74)");
+        scrim.addColorStop(1, "rgba(6, 13, 25, 0.96)");
+        ctx.fillStyle = scrim;
+        ctx.fillRect(0, 0, W, H);
+
+        // Top Barhi Select Crest Pill with Peacock Logo
+        ctx.fillStyle = "rgba(6, 13, 25, 0.78)";
+        ctx.strokeStyle = "#d4af37";
+        ctx.lineWidth = 3;
+        drawRoundedRectPath(W / 2 - 210, 58, 420, 74, 37);
+        ctx.fill();
+        ctx.stroke();
+        drawBrandLockup(W / 2, 96, 26, 42);
+
+        ctx.fillStyle = "rgba(11, 22, 40, 0.84)";
+        ctx.strokeStyle = "rgba(212, 175, 55, 0.7)";
+        ctx.lineWidth = 3;
+        drawRoundedRectPath(62, 855, W - 124, 560, 28);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#2dd4bf";
+        ctx.font = '700 24px "Plus Jakarta Sans", sans-serif';
+        ctx.textBaseline = "top";
+        ctx.fillText(`✦  ${badgeText}  ✦`, W / 2, 902);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = '700 76px "Cormorant Garamond", Georgia, serif';
+        const afterH = drawWrappedText(headline, W / 2, 956, W - 200, 84, 3);
+
+        const lineY = Math.min(afterH + 22, 1235);
+        ctx.fillStyle = "#d4af37";
+        ctx.fillRect(W / 2 - 95, lineY, 190, 4);
+
+        ctx.fillStyle = "#e2e8f0";
+        ctx.font = '500 33px "Plus Jakarta Sans", sans-serif';
+        drawWrappedText(subtext, W / 2, lineY + 30, W - 210, 46, 3);
+
+      } else {
+        // ===== STYLE 3: GOLD ARCH BOTANICAL =====
+        const bg = ctx.createLinearGradient(0, 0, W, H);
+        bg.addColorStop(0, "#081426");
+        bg.addColorStop(0.5, "#0d243b");
+        bg.addColorStop(1, "#06101e");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.strokeStyle = "rgba(212, 175, 55, 0.45)";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(40, 40, W - 80, H - 80);
+
+        ctx.textAlign = "center";
+        ctx.textBaseline = "top";
+        ctx.fillStyle = "#2dd4bf";
+        ctx.font = '700 24px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(`AYURVEDIC ${badgeText}`, W / 2, 82);
+
+        ctx.fillStyle = "#f3dc99";
+        ctx.font = '700 74px "Cormorant Garamond", Georgia, serif';
+        drawWrappedText(headline, W / 2, 130, W - 140, 80, 3);
+
+        const ax = 120, ay = 405, aw = W - 240, ah = 745, ar = aw / 2;
+        function archPath() {
+          ctx.beginPath();
+          ctx.arc(W / 2, ay + ar, ar, Math.PI, 0, false);
+          ctx.lineTo(ax + aw, ay + ah);
+          ctx.lineTo(ax, ay + ah);
+          ctx.closePath();
+        }
+
+        ctx.save();
+        archPath();
+        ctx.clip();
+        if (img) drawImageCover(img, ax, ay, aw, ah);
+        else drawBotanicalBackdrop(ax, ay, aw, ah);
+        ctx.restore();
+
+        ctx.strokeStyle = "#d4af37";
+        ctx.lineWidth = 6;
+        archPath();
+        ctx.stroke();
+
+        ctx.fillStyle = "#f1f5f9";
+        ctx.font = '500 34px "Plus Jakarta Sans", sans-serif';
+        drawWrappedText(subtext, W / 2, 1196, W - 180, 46, 2);
+
+        ctx.fillStyle = "#14b8a6";
+        ctx.fillRect(W / 2 - 55, 1324, 110, 4);
+
+        drawBrandLockup(W / 2, 1384, 28, 46);
+      }
+
+      els.templateLabel.textContent = TEMPLATE_NAMES[state.templateIndex];
+    }
+
+    function downloadPinPng() {
+      try {
+        const filename = getCurrentPinFilename();
+        const dataUrl = els.pinCanvas.toDataURL("image/png");
+        const a = document.createElement("a");
+        a.href = dataUrl;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+
+        if (!els.mediaUrl.value.trim()) {
+          els.mediaUrl.value = `${SITE_BASE_URL}/pins/${filename}`;
+          validateMediaUrl(false);
+        }
+        showToast(`⬇ Downloaded ${filename} & pre-filled your /pins/ URL!`);
+      } catch {
+        showToast("Browser blocked PNG export from remote URL (CORS). Tap 'Choose Photo' to select locally and export.", true);
+      }
+    }
+
+    // ===== Queue, Scheduling & Bulk CSV =====
+    function saveQueue() {
+      localStorage.setItem(KEYS.QUEUE, JSON.stringify(state.queue));
+    }
+
+    function saveSchedulePrefs() {
+      localStorage.setItem(KEYS.SCHEDULE, JSON.stringify({
+        enabled: els.enableSchedule.checked,
+        start: els.scheduleStart.value,
+        interval: Number(els.scheduleInterval.value) || 12
+      }));
+    }
+
+    function computeRowPublishDate(index) {
+      if (!els.enableSchedule.checked) return "";
+      const startVal = els.scheduleStart.value;
+      if (!startVal) return "";
+      const startDate = new Date(startVal);
+      if (isNaN(startDate.getTime())) return "";
+      const intervalHrs = Math.max(1, Number(els.scheduleInterval.value) || 12);
+      return formatPinterestUtc(new Date(startDate.getTime() + index * intervalHrs * 3600 * 1000));
+    }
+
+    function renderQueue() {
+      const count = state.queue.length;
+      els.queueCountPill.textContent = `${count} / ${MAX_CSV_ROWS} Queued`;
+      els.queueCountPill.classList.toggle("missing", count === 0);
+
+      if (count === 0) {
+        els.queueList.innerHTML = `<div class="queue-empty">Your "Upload Later" queue is empty.<br>Generate a Pin above and tap <strong>＋ Add to CSV Queue</strong>. Everything auto-saves in iPad Safari localStorage.</div>`;
+        return;
+      }
+
+      els.queueList.innerHTML = state.queue.map((item, idx) => {
+        const pubDate = computeRowPublishDate(idx);
+        const mediaOk = isDirectImageUrl(item.mediaUrl);
+        const blocked = detectBlockedShortener(item.link);
+        return `
+          <div class="queue-item" data-id="${item.id}">
+            <div class="queue-index">${idx + 1}</div>
+            <div class="queue-meta">
+              <h3>${escapeHtml(item.title)}</h3>
+              <div class="queue-tags">
+                <span class="tag gold">${escapeHtml(item.board)}</span>
+                <span class="tag">${pubDate ? `UTC: ${pubDate}` : "Immediate (Blank)"}</span>
+                ${mediaOk ? '<span class="tag ok">Media URL Ready</span>' : '<span class="tag warn">Needs Direct Media URL</span>'}
+                ${blocked ? `<span class="tag warn">Blocked Shortener (${blocked})</span>` : ""}
+              </div>
+              <p class="queue-desc">${escapeHtml(item.description)}</p>
+            </div>
+            <div class="queue-media-inline">
+              <label style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:4px;">Direct Media URL (.jpg/.png/.webp)</label>
+              <input type="url" class="inline-media-input" data-id="${item.id}" value="${escapeHtml(item.mediaUrl)}" placeholder="${SITE_BASE_URL}/pins/..." />
+            </div>
+            <div class="queue-actions">
+              <button type="button" class="btn btn-ghost btn-sm load-row-btn" data-id="${item.id}">Edit</button>
+              <button type="button" class="btn btn-danger-ghost btn-sm del-row-btn" data-id="${item.id}">✕</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function handleAddToQueue() {
+      if (state.queue.length >= MAX_CSV_ROWS) {
+        showToast(`Maximum of ${MAX_CSV_ROWS} Pins per CSV reached. Export your CSV first.`, true);
+        return;
+      }
+
+      const title = sanitizeSingleLine(els.pinTitle.value);
+      const description = sanitizeSingleLine(els.pinDescription.value);
+      const link = els.destinationLink.value.trim();
+      const mediaUrl = els.mediaUrl.value.trim();
+      const board = getActiveBoard();
+      const keywords = sanitizeSingleLine(els.pinKeywords.value);
+
+      if (!title) { showToast("Please generate or enter a Pinterest SEO Title first.", true); els.pinTitle.focus(); return; }
+      if (title.length > 100) { showToast("Title exceeds Pinterest's 100-character maximum.", true); return; }
+      if (description.length > 500) { showToast("Description exceeds Pinterest's 500-character maximum.", true); return; }
+      if (!board) { showToast("Please select or enter a Pinterest Board Name.", true); return; }
+      if (detectBlockedShortener(link)) { showToast("Cannot queue a blocked URL shortener. Use a full uncloaked URL.", true); els.destinationLink.focus(); return; }
+
+      state.queue.push({
+        id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        productName: els.productName.value.trim(),
+        herbPreset: els.herbPreset.value,
+        pinAngle: state.pinAngle,
+        overlayHeadline: els.overlayHeadline.value.trim(),
+        overlaySubtext: els.overlaySubtext.value.trim(),
+        title,
+        mediaUrl,
+        board,
+        description,
+        link,
+        keywords
+      });
+
+      saveQueue();
+      renderQueue();
+      showToast(isDirectImageUrl(mediaUrl)
+        ? "✅ Pin added to CSV Queue!"
+        : "✅ Pin queued! Remember to fill its direct /pins/ Media URL before exporting.");
+    }
+
+    function exportPinterestBulkCsv() {
+      if (state.queue.length === 0) {
+        showToast("Your queue is empty. Add at least one Pin before exporting.", true);
+        return;
+      }
+
+      const rowsToExport = state.queue.slice(0, MAX_CSV_ROWS);
+      const invalidMediaCount = rowsToExport.filter((r) => !isDirectImageUrl(r.mediaUrl)).length;
+      const blockedLinkCount = rowsToExport.filter((r) => detectBlockedShortener(r.link)).length;
+
+      if (blockedLinkCount > 0) {
+        showToast(`Blocked URL shortener found in ${blockedLinkCount} queued Pin(s). Fix links before exporting.`, true);
+        return;
+      }
+
+      if (invalidMediaCount > 0) {
+        const proceed = confirm(`${invalidMediaCount} queued Pin(s) are missing a valid direct Media URL ending in .jpg, .png, or .webp. Pinterest Bulk Upload requires direct image URLs. Export anyway?`);
+        if (!proceed) return;
+      }
+
+      const headers = [
+        "Title",
+        "Media URL",
+        "Pinterest board",
+        "Thumbnail",
+        "Description",
+        "Link",
+        "Publish date",
+        "Keywords"
+      ];
+
+      const csvLines = [headers.join(",")];
+
+      rowsToExport.forEach((item, idx) => {
+        const row = [
+          sanitizeSingleLine(item.title).slice(0, 100),
+          (item.mediaUrl || "").trim(),
+          sanitizeSingleLine(item.board),
+          "",
+          sanitizeSingleLine(item.description).slice(0, 500),
+          (item.link || "").trim(),
+          computeRowPublishDate(idx),
+          sanitizeSingleLine(item.keywords)
+        ];
+        csvLines.push(row.map(escapeRfc4180).join(","));
+      });
+
+      const blob = new Blob([csvLines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `barhi-pinterest-bulk-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+      showToast(`📄 Exported ${rowsToExport.length} Pin(s) in exact Pinterest Bulk CSV format!`);
+    }
+
+    // ===== Event Listeners =====
+    els.apiKey.addEventListener("input", updateApiStatus);
+    els.toggleApiKeyVis.addEventListener("click", () => {
+      els.apiKey.type = els.apiKey.type === "password" ? "text" : "password";
+    });
+
+    els.herbPreset.addEventListener("change", () => {
+      const val = els.herbPreset.value;
+      const preset = HERB_DEFAULTS[val] || HERB_DEFAULTS["Custom Product"];
+      els.productName.value = val === "Custom Product" ? "" : val;
+      if (val === "Custom Product") els.productName.focus();
+      els.boardSelect.value = preset.board;
+      els.customBoardWrap.style.display = "none";
+      els.overlayHeadline.value = preset.headline;
+      els.overlaySubtext.value = preset.subtext;
+      updateExpectedFilenameDisplay();
+      renderCanvas();
+    });
+
+    els.productName.addEventListener("input", updateExpectedFilenameDisplay);
+
+    els.useBarhiSiteBtn.addEventListener("click", () => {
+      els.destinationLink.value = `${SITE_BASE_URL}/`;
+      validateDestinationLink();
+      showToast("Destination Link set to your Barhi Ayurveda site.");
+    });
+
+    els.autoFillPinsUrlBtn.addEventListener("click", () => {
+      els.mediaUrl.value = `${SITE_BASE_URL}/pins/${getCurrentPinFilename()}`;
+      validateMediaUrl(true);
+      showToast("⚡ Filled direct /pins/ Media URL!");
+    });
+
+    els.boardSelect.addEventListener("change", () => {
+      const isCustom = els.boardSelect.value === "__custom__";
+      els.customBoardWrap.style.display = isCustom ? "flex" : "none";
+      if (isCustom) els.customBoardInput.focus();
+    });
+
+    els.anglePills.addEventListener("click", (e) => {
+      const btn = e.target.closest(".angle-pill");
+      if (!btn) return;
+      els.anglePills.querySelectorAll(".angle-pill").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.pinAngle = btn.dataset.angle;
+      updateExpectedFilenameDisplay();
+      renderCanvas();
+    });
+
+    els.destinationLink.addEventListener("input", validateDestinationLink);
+    els.mediaUrl.addEventListener("input", () => validateMediaUrl(true));
+    els.overlayHeadline.addEventListener("input", renderCanvas);
+    els.overlaySubtext.addEventListener("input", renderCanvas);
+    els.pinTitle.addEventListener("input", updateCounters);
+    els.pinDescription.addEventListener("input", updateCounters);
+
+    els.autoWriteBtn.addEventListener("click", handleAutoWrite);
+    els.addToQueueBtn.addEventListener("click", handleAddToQueue);
+
+    els.resetCopyBtn.addEventListener("click", () => {
+      els.pinTitle.value = "";
+      els.pinDescription.value = "";
+      els.pinKeywords.value = "";
+      updateCounters();
+      showToast("Copy fields cleared.");
+    });
+
+    els.switchStyleBtn.addEventListener("click", () => {
+      state.templateIndex = (state.templateIndex + 1) % TEMPLATE_NAMES.length;
+      renderCanvas();
+    });
+
+    els.downloadPngBtn.addEventListener("click", downloadPinPng);
+
+    els.localImageInput.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          state.localImg = img;
+          state.localImgName = file.name;
+          els.corsNote.classList.add("hidden");
+          updatePhotoSourceLabel();
+          renderCanvas();
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    els.clearLocalPhotoBtn.addEventListener("click", () => {
+      state.localImg = null;
+      state.localImgName = "";
+      els.localImageInput.value = "";
+      updatePhotoSourceLabel();
+      renderCanvas();
+    });
+
+    els.enableSchedule.addEventListener("change", () => { saveSchedulePrefs(); renderQueue(); });
+    els.scheduleStart.addEventListener("input", () => { saveSchedulePrefs(); renderQueue(); });
+    els.scheduleInterval.addEventListener("input", () => {
+      const hrs = Number(els.scheduleInterval.value);
+      els.intervalPresets.querySelectorAll(".chip-btn").forEach((c) => c.classList.toggle("active", Number(c.dataset.hours) === hrs));
+      saveSchedulePrefs();
+      renderQueue();
+    });
+
+    els.intervalPresets.addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip-btn");
+      if (!chip) return;
+      els.scheduleInterval.value = chip.dataset.hours;
+      els.intervalPresets.querySelectorAll(".chip-btn").forEach((c) => c.classList.remove("active"));
+      chip.classList.add("active");
+      saveSchedulePrefs();
+      renderQueue();
+    });
+
+    els.queueList.addEventListener("input", (e) => {
+      const input = e.target.closest(".inline-media-input");
+      if (!input) return;
+      const item = state.queue.find((q) => q.id === input.dataset.id);
+      if (item) {
+        item.mediaUrl = input.value.trim();
+        saveQueue();
+        const card = input.closest(".queue-item");
+        const tags = card.querySelector(".queue-tags");
+        const mediaBadge = tags.querySelector(".ok, .warn");
+        if (mediaBadge && mediaBadge.textContent.includes("Media URL")) {
+          const ok = isDirectImageUrl(item.mediaUrl);
+          mediaBadge.className = "tag " + (ok ? "ok" : "warn");
+          mediaBadge.textContent = ok ? "Media URL Ready" : "Needs Direct Media URL";
+        }
+      }
+    });
+
+    els.queueList.addEventListener("click", (e) => {
+      const delBtn = e.target.closest(".del-row-btn");
+      if (delBtn) {
+        state.queue = state.queue.filter((q) => q.id !== delBtn.dataset.id);
+        saveQueue();
+        renderQueue();
+        showToast("Removed Pin from queue.");
+        return;
+      }
+      const loadBtn = e.target.closest(".load-row-btn");
+      if (loadBtn) {
+        const item = state.queue.find((q) => q.id === loadBtn.dataset.id);
+        if (!item) return;
+        els.herbPreset.value = HERB_DEFAULTS[item.herbPreset] ? item.herbPreset : "Custom Product";
+        els.productName.value = item.productName || "";
+        els.destinationLink.value = item.link || `${SITE_BASE_URL}/`;
+        els.mediaUrl.value = item.mediaUrl || "";
+        const presetBoard = Array.from(els.boardSelect.options).some((o) => o.value === item.board);
+        if (presetBoard) {
+          els.boardSelect.value = item.board;
+          els.customBoardWrap.style.display = "none";
+        } else {
+          els.boardSelect.value = "__custom__";
+          els.customBoardWrap.style.display = "flex";
+          els.customBoardInput.value = item.board;
+        }
+        state.pinAngle = item.pinAngle || "Buying Guide";
+        els.anglePills.querySelectorAll(".angle-pill").forEach((b) => b.classList.toggle("active", b.dataset.angle === state.pinAngle));
+        els.overlayHeadline.value = item.overlayHeadline || "";
+        els.overlaySubtext.value = item.overlaySubtext || "";
+        els.pinTitle.value = item.title || "";
+        els.pinDescription.value = item.description || "";
+        els.pinKeywords.value = item.keywords || "";
+        updateExpectedFilenameDisplay();
+        validateDestinationLink();
+        validateMediaUrl(true);
+        updateCounters();
+        renderCanvas();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        showToast("Loaded Pin into editor.");
+      }
+    });
+
+    els.clearQueueBtn.addEventListener("click", () => {
+      if (state.queue.length === 0) return;
+      if (confirm(`Clear all ${state.queue.length} Pins from your Upload Later queue?`)) {
+        state.queue = [];
+        saveQueue();
+        renderQueue();
+        showToast("Queue cleared.");
+      }
+    });
+
+    els.exportCsvBtn.addEventListener("click", exportPinterestBulkCsv);
+
+    function init() {
+      const savedKey = localStorage.getItem(KEYS.API);
+      if (savedKey) els.apiKey.value = savedKey;
+      updateApiStatus();
+
+      try {
+        const savedQueue = JSON.parse(localStorage.getItem(KEYS.QUEUE) || "[]");
+        if (Array.isArray(savedQueue)) state.queue = savedQueue.slice(0, MAX_CSV_ROWS);
+      } catch { state.queue = []; }
+
+      try {
+        const savedSched = JSON.parse(localStorage.getItem(KEYS.SCHEDULE) || "null");
+        if (savedSched) {
+          els.enableSchedule.checked = Boolean(savedSched.enabled);
+          els.scheduleStart.value = savedSched.start || getDefaultStartLocal();
+          els.scheduleInterval.value = savedSched.interval || 12;
+        } else {
+          els.scheduleStart.value = getDefaultStartLocal();
+        }
+      } catch {
+        els.scheduleStart.value = getDefaultStartLocal();
+      }
+
+      const hrs = Number(els.scheduleInterval.value);
+      els.intervalPresets.querySelectorAll(".chip-btn").forEach((c) => c.classList.toggle("active", Number(c.dataset.hours) === hrs));
+
+      updateExpectedFilenameDisplay();
+      validateDestinationLink();
+      validateMediaUrl(false);
+      updateCounters();
+      renderQueue();
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(renderCanvas);
+      } else {
+        renderCanvas();
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
