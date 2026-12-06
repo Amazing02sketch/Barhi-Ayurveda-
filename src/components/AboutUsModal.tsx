@@ -93,11 +93,11 @@ export const AboutUsModal: React.FC<AboutUsModalProps> = ({
                   <span className="text-xl">🇺🇸</span>
                   <div>
                     <h4 className="text-xs font-bold text-white">United States (USA & Global)</h4>
-                    <span className="text-[10px] font-mono text-amber-300">Amazon.com (barhiselectus-20)</span>
+                    <span className="text-[10px] font-mono text-amber-300">Amazon.com &amp; iHerb Global</span>
                   </div>
                 </div>
                 <p className="text-[11px] text-slate-400 leading-relaxed">
-                  Fast Prime delivery across the US, UK, Canada, Australia and worldwide with USDA Organic and third-party laboratory verification.
+                  Fast global delivery across the US, UK, Canada, Australia and worldwide. Always verify organic and GMP certifications directly on the store listing.
                 </p>
               </div>
 
@@ -121,11 +121,11 @@ export const AboutUsModal: React.FC<AboutUsModalProps> = ({
                   <span className="text-xl">🇮🇳</span>
                   <div>
                     <h4 className="text-xs font-bold text-white">India</h4>
-                    <span className="text-[10px] font-mono text-emerald-300">Amazon.in (barhiselect0a-21)</span>
+                    <span className="text-[10px] font-mono text-emerald-300">Amazon.in Regional Store</span>
                   </div>
                 </div>
                 <p className="text-[11px] text-slate-400 leading-relaxed">
-                  Direct origin from AYUSH GMP-certified Himalayan and Vedic herbal apothecaries with nationwide express delivery.
+                  Sourced through official Himalayan and Vedic herbal storefronts with nationwide delivery; confirm batch testing details on the seller page.
                 </p>
               </div>
             </div>
@@ -138,10 +138,10 @@ export const AboutUsModal: React.FC<AboutUsModalProps> = ({
                 <ShieldCheck className="w-4 h-4" />
               </div>
               <h4 className="text-xs font-bold text-white uppercase tracking-wider font-mono">
-                1. Lab Purity & Heavy Metal Testing
+                1. Third-Party COA &amp; Purity Guidance
               </h4>
               <p className="text-xs text-slate-300 leading-relaxed">
-                Every Shilajit resin, herbal churna, and botanical extract undergoes ICP-MS heavy metal screening (lead, arsenic, cadmium, mercury) complying with USP and California Prop 65 standards.
+                We highlight Shilajit resins, herbal churnas, and botanical extracts from brands known for publishing third-party heavy-metal COAs (lead, arsenic, cadmium, mercury)—always verify the latest certificate on the store page.
               </p>
             </div>
 

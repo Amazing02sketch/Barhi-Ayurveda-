@@ -43,11 +43,6 @@ export const BestShilajitResinPage: React.FC<BestShilajitResinPageProps> = ({
     }
   };
 
-  // Pricing conversions for table display
-  const pricePureHimalayan = formatCurrencyPrice(39.95, currency);
-  const pricePurblack = formatCurrencyPrice(89.0, currency);
-  const priceLotusBlooming = formatCurrencyPrice(59.0, currency);
-
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-amber-500 selection:text-white">
       {/* Top Sticky Navigation Bar */}
@@ -213,19 +208,19 @@ export const BestShilajitResinPage: React.FC<BestShilajitResinPageProps> = ({
 
                 <tr className="hover:bg-white/5 transition-colors">
                   <td className="p-4 font-mono font-bold text-slate-300 flex items-center gap-1.5">
-                    <Award className="w-4 h-4 text-indigo-400 shrink-0" /> Price in USA
+                    <Award className="w-4 h-4 text-indigo-400 shrink-0" /> Storefront Availability
                   </td>
                   <td className="p-4 text-slate-200 border-l border-white/10">
-                    <div className="font-mono font-bold text-white text-base">{pricePureHimalayan}</div>
-                    <div className="text-[11px] text-slate-400">Standard 20g Jar (~$1.99/g)</div>
+                    <div className="font-semibold text-emerald-300 text-xs sm:text-sm">Live Pricing on Store</div>
+                    <div className="text-[11px] text-slate-400">Standard 20g Jar · Check Amazon/Store</div>
                   </td>
                   <td className="p-4 text-slate-200 border-l border-white/10">
-                    <div className="font-mono font-bold text-white text-base">{pricePurblack}</div>
-                    <div className="text-[11px] text-slate-400">Premium 30g Jar (~$2.96/g)</div>
+                    <div className="font-semibold text-emerald-300 text-xs sm:text-sm">Live Pricing on Store</div>
+                    <div className="text-[11px] text-slate-400">30g Miron Glass Jar · Check Store</div>
                   </td>
                   <td className="p-4 text-slate-200 border-l border-white/10">
-                    <div className="font-mono font-bold text-white text-base">{priceLotusBlooming}</div>
-                    <div className="text-[11px] text-slate-400">Authentic 10g Jar (~$5.90/g)</div>
+                    <div className="font-semibold text-emerald-300 text-xs sm:text-sm">Live Pricing on Store</div>
+                    <div className="text-[11px] text-slate-400">Traditional 10g Jar · Check Store</div>
                   </td>
                 </tr>
 
@@ -246,25 +241,16 @@ export const BestShilajitResinPage: React.FC<BestShilajitResinPageProps> = ({
 
                 <tr className="hover:bg-white/5 transition-colors bg-white/5">
                   <td className="p-4 font-mono font-bold text-slate-300 flex items-center gap-1.5">
-                    <Star className="w-4 h-4 text-amber-400 fill-amber-400 shrink-0" /> My Rating
+                    <Sparkles className="w-4 h-4 text-amber-400 shrink-0" /> Best Fit
                   </td>
                   <td className="p-4 border-l border-white/10">
-                    <div className="flex items-center gap-1 text-amber-400 font-bold font-mono">
-                      <span>4.8 / 5.0</span>
-                    </div>
-                    <span className="text-[10px] text-emerald-400 font-semibold uppercase">Best Value & Daily Driver</span>
+                    <span className="text-[11px] text-emerald-400 font-semibold uppercase">Everyday Value &amp; Easy Dissolve</span>
                   </td>
                   <td className="p-4 border-l border-white/10">
-                    <div className="flex items-center gap-1 text-teal-400 font-bold font-mono">
-                      <span>4.9 / 5.0</span>
-                    </div>
-                    <span className="text-[10px] text-teal-400 font-semibold uppercase">Top Potency & Bio-Shield</span>
+                    <span className="text-[11px] text-teal-400 font-semibold uppercase">Miron Glass &amp; Pliable Texture</span>
                   </td>
                   <td className="p-4 border-l border-white/10">
-                    <div className="flex items-center gap-1 text-emerald-400 font-bold font-mono">
-                      <span>4.7 / 5.0</span>
-                    </div>
-                    <span className="text-[10px] text-emerald-400 font-semibold uppercase">Pure Traditional Heritage</span>
+                    <span className="text-[11px] text-emerald-400 font-semibold uppercase">Pure Traditional Heritage</span>
                   </td>
                 </tr>
               </tbody>
@@ -284,9 +270,8 @@ export const BestShilajitResinPage: React.FC<BestShilajitResinPageProps> = ({
               </h3>
             </div>
             <div className="flex items-center gap-2">
-              <span className="font-mono text-lg font-bold text-white">{pricePureHimalayan}</span>
               <span className="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-mono font-bold">
-                Rating 4.8/5.0
+                Live Pricing on Store
               </span>
             </div>
           </div>
@@ -338,9 +323,8 @@ export const BestShilajitResinPage: React.FC<BestShilajitResinPageProps> = ({
               </h3>
             </div>
             <div className="flex items-center gap-2">
-              <span className="font-mono text-lg font-bold text-white">{pricePurblack}</span>
               <span className="px-2.5 py-1 rounded-lg bg-teal-500/20 border border-teal-500/40 text-teal-300 text-xs font-mono font-bold">
-                Rating 4.9/5.0
+                Live Pricing on Store
               </span>
             </div>
           </div>
@@ -392,9 +376,8 @@ export const BestShilajitResinPage: React.FC<BestShilajitResinPageProps> = ({
               </h3>
             </div>
             <div className="flex items-center gap-2">
-              <span className="font-mono text-lg font-bold text-white">{priceLotusBlooming}</span>
               <span className="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-mono font-bold">
-                Rating 4.7/5.0
+                Live Pricing on Store
               </span>
             </div>
           </div>
@@ -427,7 +410,7 @@ export const BestShilajitResinPage: React.FC<BestShilajitResinPageProps> = ({
                 <XCircle className="w-4 h-4 text-rose-400" /> Cons
               </span>
               <ul className="text-xs text-slate-300 space-y-1.5 list-disc list-inside">
-                <li>Highest price per gram ($59 for 10g jar)</li>
+                <li>Premium price per gram compared to standard jars</li>
                 <li>Frequently sold out due to strict seasonal harvest constraints</li>
               </ul>
             </div>
@@ -451,13 +434,13 @@ export const BestShilajitResinPage: React.FC<BestShilajitResinPageProps> = ({
             </p>
             <ul className="space-y-2 list-disc list-inside text-slate-300 text-sm">
               <li>
-                <strong>Best Daily Value & High Potency:</strong> Choose <strong>Pure Himalayan Shilajit Resin</strong>. At under $40 for a generous 20g jar with 62%+ fulvic acid and rapid Amazon global logistics, it is the undisputed top recommendation for everyday vitality, mitochondrial ATP boost, and overall recovery.
+                <strong>Best Daily Value &amp; Dissolvability:</strong> Choose <strong>Pure Himalayan Shilajit Resin</strong> for a 20g resin jar and check current batch COAs directly on Amazon.
               </li>
               <li>
-                <strong>Best for Peak Biohacking & Maximum Purity:</strong> Choose <strong>Pürblack Live Resin</strong>. Its patented low-temperature biophotonic preservation and Prop 65 certification make it worth every penny for serious fitness enthusiasts.
+                <strong>Best for Miron Glass Preservation:</strong> Choose <strong>Pürblack Live Resin</strong> if you prefer low-temperature processed resin in UV-shielded glass.
               </li>
               <li>
-                <strong>Best for Traditional Ayurvedic Authenticity:</strong> Choose <strong>Lotus Blooming Herbs</strong> if you demand hand-harvested sacred Himalayan solar purification.
+                <strong>Best for Traditional Ayurvedic Authenticity:</strong> Choose <strong>Lotus Blooming Herbs</strong> if you demand hand-harvested Himalayan solar purification.
               </li>
             </ul>
           </div>
@@ -465,32 +448,35 @@ export const BestShilajitResinPage: React.FC<BestShilajitResinPageProps> = ({
           {/* Action CTAs */}
           <div className="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
             <a
-              href="https://amazon.com?tag=barhiselect-20"
+              href="https://amazon.com?tag=barhiselectus-20"
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noopener noreferrer nofollow"
               onClick={() => playPopSound()}
               className="flex-1 py-3.5 px-6 rounded-xl bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 hover:brightness-110 text-white font-sans font-bold uppercase tracking-wider text-xs sm:text-sm shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 transition-all cursor-pointer group"
             >
-              <span>Check Price on Amazon.com</span>
+              <span>Check Price on Amazon →</span>
               <ExternalLink className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </a>
 
             <a
-              href="https://purehimalayanshilajit.com"
+              href="https://www.iherb.com/search?kw=shilajit+resin"
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noopener noreferrer nofollow"
               onClick={() => playPopSound()}
               className="flex-1 py-3.5 px-6 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-sans font-bold uppercase tracking-wider text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
             >
-              <span>Check Official Store</span>
+              <span>View on iHerb →</span>
               <ExternalLink className="w-4 h-4" />
             </a>
           </div>
 
           {/* Compliance Affiliate Disclaimer */}
-          <div className="pt-4 border-t border-white/10 text-center">
-            <p className="text-[11px] text-slate-400 font-sans italic">
-              As an Amazon Associate I earn from qualifying purchases.
+          <div className="pt-4 border-t border-white/10 text-center space-y-1">
+            <p className="text-[11px] text-slate-300 font-sans">
+              Affiliate Disclosure: As an Amazon Associate, I earn from qualifying purchases. We may also earn a commission from iHerb links at no extra cost to you.
+            </p>
+            <p className="text-[11px] text-slate-500 font-sans">
+              Traditional Ayurvedic use only, not medical advice.
             </p>
           </div>
         </section>

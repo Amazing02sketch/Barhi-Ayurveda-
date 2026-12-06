@@ -130,13 +130,13 @@ export const ShareDealModal: React.FC<ShareDealModalProps> = ({
 
               <div className="p-3.5 space-y-1 bg-white/[0.03]">
                 <div className="text-[10px] uppercase font-mono text-slate-400 tracking-wider">
-                  barhiselect.in · Verified Curated Product
+                  barhiselect.in · Curated Ayurvedic Guide
                 </div>
-                <h4 className="text-xs sm:text-sm font-bold text-white line-clamp-1">
+                <h4 className="text-xs sm:text-sm font-bold text-white">
                   {product.title}
                 </h4>
-                <p className="text-[11px] text-slate-400 line-clamp-2 leading-relaxed">
-                  {product.tagline || product.title} · International price tracking, authentic ratings, and direct merchant links.
+                <p className="text-[11px] text-slate-400 leading-relaxed">
+                  {product.tagline || product.title}
                 </p>
               </div>
             </div>
@@ -232,8 +232,8 @@ export const ShareDealModal: React.FC<ShareDealModalProps> = ({
 
             <p className="text-[10px] text-slate-500 font-mono">
               {linkType === 'opengraph'
-                ? '✓ Generates a rich preview card with high-res photo, price & description when pasted on WhatsApp, X, or iMessage.'
-                : '✓ Directly redirects buyers to the retailer checkout with zero intermediary.'}
+                ? '✓ Generates a rich preview card with product visual & description when pasted on WhatsApp, X, or iMessage.'
+                : '✓ Directly redirects buyers to the retailer checkout.'}
             </p>
           </div>
         </div>

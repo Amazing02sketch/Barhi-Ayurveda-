@@ -360,8 +360,8 @@ export const DoshaQuizModal: React.FC<DoshaQuizModalProps> = ({
                     </p>
                   </div>
 
-                  {/* 2-line concise explanation */}
-                  <p className="text-xs sm:text-sm font-sans text-slate-200 leading-relaxed line-clamp-3">
+                  {/* Concise explanation (no truncation) */}
+                  <p className="text-xs sm:text-sm font-sans text-slate-200 leading-relaxed">
                     {profile.description}
                   </p>
                 </div>
@@ -374,7 +374,7 @@ export const DoshaQuizModal: React.FC<DoshaQuizModalProps> = ({
                       <span>Curated Herbs for {dominantDosha} Balance</span>
                     </h4>
                     <span className="text-[10px] font-sans text-slate-400">
-                      Lab-Tested Picks
+                      Traditional Picks
                     </span>
                   </div>
 
@@ -409,11 +409,11 @@ export const DoshaQuizModal: React.FC<DoshaQuizModalProps> = ({
                                   onClose();
                                   onOpenProductDetail(herb);
                                 }}
-                                className="font-product-title text-sm text-white hover:text-amber-300 cursor-pointer transition-colors line-clamp-1"
+                                className="font-product-title text-sm text-white hover:text-amber-300 cursor-pointer transition-colors leading-snug"
                               >
                                 {herb.title}
                               </h5>
-                              <p className="text-[11px] font-sans text-slate-300 line-clamp-1">
+                              <p className="text-[11px] font-sans text-slate-300 leading-relaxed">
                                 <span className="text-amber-300 font-semibold">Traditional Use: </span>
                                 {getProductTraditionalUse(herb)}
                               </p>

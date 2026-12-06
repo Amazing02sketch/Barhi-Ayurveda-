@@ -133,7 +133,7 @@ ${data.verifiedInsights.map((i) => `• ${i}`).join('\n')}`;
               </span>
             </div>
             <p className="text-[11px] text-slate-400 mt-0.5 leading-normal">
-              AI synthesis of {product.reviewCount ? Number(product.reviewCount).toLocaleString() : 'thousands of'} real customer experiences, teardowns & long-term feedback.
+              AI synthesis of real customer experiences, formulation feedback, and long-term buyer notes.
             </p>
           </div>
         </div>
@@ -212,7 +212,7 @@ ${data.verifiedInsights.map((i) => `• ${i}`).join('\n')}`;
               </div>
               <div className="space-y-1 max-w-sm mx-auto">
                 <p className="text-xs font-bold text-white tracking-wide">
-                  Gemini API is reading {product.reviewCount ? Number(product.reviewCount).toLocaleString() : ''} customer reviews...
+                  Synthesizing formulation insights &amp; buyer notes...
                 </p>
                 <p className="text-[11px] text-slate-400">
                   Identifying recurring praise, daily pain points, and unboxing consensus.

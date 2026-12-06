@@ -25,6 +25,7 @@ import {
   formatFileSize,
   ImageOptimizationResult,
 } from '../utils/imageOptimizer';
+import { HERB_CATEGORY_IMAGES } from '../data/herbImages';
 
 interface AddProductModalProps {
   isOpen: boolean;
@@ -38,37 +39,37 @@ const PRESET_IMAGES = [
   {
     name: '🏔️ Pure Shilajit Resin',
     category: 'shilajit',
-    url: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=800&q=80',
+    url: HERB_CATEGORY_IMAGES.shilajit,
   },
   {
     name: '🌱 KSM-66 Ashwagandha',
     category: 'ashwagandha',
-    url: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80',
+    url: HERB_CATEGORY_IMAGES.ashwagandha,
   },
   {
     name: '🌿 Triphala Organic Churna',
     category: 'triphala',
-    url: 'https://images.unsplash.com/photo-1512069772995-ec65ed45afd6?auto=format&fit=crop&w=800&q=80',
+    url: HERB_CATEGORY_IMAGES.triphala,
   },
   {
     name: '🧠 Brahmi Bacopa Monnieri',
     category: 'brahmi',
-    url: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=800&q=80',
+    url: HERB_CATEGORY_IMAGES.brahmi,
   },
   {
     name: '🍃 Neem Leaf Extract',
     category: 'neem',
-    url: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80',
+    url: HERB_CATEGORY_IMAGES.neem,
   },
   {
     name: '✨ Turmeric Curcumin 95%',
     category: 'turmeric',
-    url: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=800&q=80',
+    url: HERB_CATEGORY_IMAGES.turmeric,
   },
   {
     name: '🍯 Vedic Chyawanprash Jam',
     category: 'chyawanprash',
-    url: 'https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=800&q=80',
+    url: HERB_CATEGORY_IMAGES.chyawanprash,
   },
 ];
 
@@ -85,7 +86,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
   const [price, setPrice] = useState('99.99');
   const [originalPrice, setOriginalPrice] = useState('129.99');
   const [affiliateUrl, setAffiliateUrl] = useState('');
-  const [imageUrl, setImageUrl] = useState('https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=800&q=80');
+  const [imageUrl, setImageUrl] = useState<string>(HERB_CATEGORY_IMAGES.shilajit);
   const [merchantName, setMerchantName] = useState('Amazon India');
   const [couponCode, setCouponCode] = useState('');
   const [originCountry, setOriginCountry] = useState('India');
@@ -387,7 +388,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                     required
                     value={imageUrl}
                     onChange={(e) => setImageUrl(e.target.value)}
-                    placeholder="https://images.unsplash.com/... or Amazon image link"
+                    placeholder="https://... or select a herb preset below"
                     className="flex-1 bg-[#050912] border border-white/15 rounded-xl px-3 py-2 text-white font-mono text-[11px] focus:border-teal-400 focus:outline-none"
                   />
 

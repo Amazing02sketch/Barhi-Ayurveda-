@@ -30,6 +30,7 @@ import { Product, AyurvedicCategory } from '../types';
 import { validateAndSanitizeAffiliateUrl } from '../utils/security';
 import { buildSystematicAffiliateUrl } from '../utils/affiliateLink';
 import { optimizeImageUrl } from '../utils/imageOptimizer';
+import { HERB_CATEGORY_IMAGES, getHerbImageForCategory } from '../data/herbImages';
 
 interface BulkImportModalProps {
   isOpen: boolean;
@@ -57,36 +58,36 @@ const DEFAULT_ADMIN_PASSKEY = 'tejas2026';
 const INITIAL_ROWS: VisualProductRow[] = [
   {
     id: 'row-1',
-    title: 'Pure Himalayan Gold Grade Shilajit Resin (85%+ Fulvic Acid)',
+    title: 'Himalayan Gold Grade Shilajit Resin (Fulvic Acid Focus)',
     category: 'shilajit',
     price: '49.00',
     originalPrice: '68.00',
     affiliateUrl: 'https://www.amazon.in/dp/B08XWN4K2L?tag=barhiselect0a-21',
-    imageUrl: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=800&q=80',
+    imageUrl: HERB_CATEGORY_IMAGES.shilajit,
     merchantName: 'Amazon India',
     originCountry: 'India',
     originFlag: '🇮🇳',
   },
   {
     id: 'row-2',
-    title: 'Organic KSM-66 Ashwagandha Root Extract (600mg Clinical Grade)',
+    title: 'KSM-66 Ashwagandha Root Extract (600mg)',
     category: 'ashwagandha',
     price: '26.50',
     originalPrice: '34.00',
     affiliateUrl: 'https://www.amazon.com/dp/B01BCNZZ12?tag=barhiselectus-20',
-    imageUrl: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80',
+    imageUrl: HERB_CATEGORY_IMAGES.ashwagandha,
     merchantName: 'Amazon US',
     originCountry: 'India',
     originFlag: '🇮🇳',
   },
   {
     id: 'row-3',
-    title: 'Organic India Triphala Digestive Care (Organic Powder)',
+    title: 'Classical Triphala Three-Fruit Powder',
     category: 'triphala',
     price: '17.99',
     originalPrice: '22.99',
     affiliateUrl: 'https://www.amazon.in/dp/B003GWG2N2?tag=barhiselect0a-21',
-    imageUrl: 'https://images.unsplash.com/photo-1512069772995-ec65ed45afd6?auto=format&fit=crop&w=800&q=80',
+    imageUrl: HERB_CATEGORY_IMAGES.triphala,
     merchantName: 'Amazon India',
     originCountry: 'India',
     originFlag: '🇮🇳',
@@ -194,7 +195,7 @@ export const BulkImportModal: React.FC<BulkImportModalProps> = ({
       price: '49.00',
       originalPrice: '69.00',
       affiliateUrl: '',
-      imageUrl: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=800&q=80',
+      imageUrl: HERB_CATEGORY_IMAGES.shilajit,
       merchantName: 'Amazon India',
       originCountry: 'India',
       originFlag: '🇮🇳',
@@ -232,7 +233,7 @@ export const BulkImportModal: React.FC<BulkImportModalProps> = ({
         rating: 4.8,
         reviewCount: 220,
         imageUrl: optimizeImageUrl(
-          r.imageUrl.trim() || 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=800',
+          r.imageUrl.trim() || getHerbImageForCategory(r.category),
           800,
           80
         ),
@@ -355,7 +356,7 @@ export const BulkImportModal: React.FC<BulkImportModalProps> = ({
         rating: 4.8,
         reviewCount: 150,
         imageUrl: optimizeImageUrl(
-          cols[imgIdx] || 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=800',
+          cols[imgIdx] || getHerbImageForCategory(validCategory),
           800,
           80
         ),
@@ -781,8 +782,7 @@ export const BulkImportModal: React.FC<BulkImportModalProps> = ({
                                   alt="Preview"
                                   className="w-full h-full object-cover"
                                   onError={(e) => {
-                                    (e.target as any).src =
-                                      'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=800';
+                                    (e.target as any).src = getHerbImageForCategory(row.category);
                                   }}
                                 />
                               ) : (
@@ -871,7 +871,7 @@ export const BulkImportModal: React.FC<BulkImportModalProps> = ({
                     rows={8}
                     value={csvContent}
                     onChange={(e) => handleParseCsv(e.target.value)}
-                    placeholder={`Title,Category,Price,OriginalPrice,AffiliateUrl,ImageUrl,MerchantName,OriginCountry,OriginFlag\nPure Himalayan Shilajit,ayurveda,49.00,68.00,https://amazon.in/dp/B08XWN4K2L?tag=yourtagin-21,https://images.unsplash.com/...,Amazon India,India,🇮🇳\n...`}
+                    placeholder={`Title,Category,Price,OriginalPrice,AffiliateUrl,ImageUrl,MerchantName,OriginCountry,OriginFlag\nHimalayan Shilajit,shilajit,49.00,68.00,https://amazon.in/dp/B08XWN4K2L?tag=yourtagin-21,/herbs/neem.svg,Amazon India,India,🇮🇳\n...`}
                     className="w-full bg-[#040c17] border border-white/15 rounded-xl p-3 text-xs font-mono text-white focus:border-amber-400 focus:outline-none resize-none leading-relaxed"
                   />
 

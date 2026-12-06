@@ -102,16 +102,16 @@ export const ProductProsConsBox: React.FC<ProductProsConsBoxProps> = ({
           </div>
         </div>
 
-        {/* Collapsed Preview Teaser (Top 1 Pro & Top 1 Con) */}
+        {/* Collapsed Preview Teaser (Top 1 Pro & Top 1 Con, full readable sentences) */}
         {!isExpanded && (
-          <div className="px-3 pb-2 pt-0.5 space-y-1 text-[11px] border-t border-white/5 bg-white/[0.01]">
-            <div className="flex items-start gap-1.5 text-slate-300 truncate">
+          <div className="px-3 pb-2.5 pt-1 space-y-1.5 text-[11px] border-t border-white/5 bg-white/[0.01] leading-relaxed">
+            <div className="flex items-start gap-1.5 text-slate-300">
               <span className="text-emerald-400 font-black shrink-0 font-mono text-[10px] mt-0.5">✓</span>
-              <span className="truncate text-slate-300">{safePros[0]}</span>
+              <span className="text-slate-300">{safePros[0]}</span>
             </div>
-            <div className="flex items-start gap-1.5 text-slate-400 truncate">
+            <div className="flex items-start gap-1.5 text-slate-400">
               <span className="text-rose-400 font-black shrink-0 font-mono text-[10px] mt-0.5">✕</span>
-              <span className="truncate text-slate-400">{safeCons[0]}</span>
+              <span className="text-slate-400">{safeCons[0]}</span>
             </div>
           </div>
         )}
@@ -311,7 +311,7 @@ export const ProductProsConsBox: React.FC<ProductProsConsBoxProps> = ({
 
             <div className="pt-2 text-[11px] text-emerald-300/80 flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-              <span>Tested & verified across international product batches.</span>
+              <span>Verify third-party COA &amp; certifications on the store listing.</span>
             </div>
           </div>
         )}

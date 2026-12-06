@@ -71,6 +71,7 @@ import {
 } from '../utils/affiliateConfig';
 import { formatCurrencyPrice } from '../utils/currency';
 import { optimizeImageUrl } from '../utils/imageOptimizer';
+import { HERB_CATEGORY_IMAGES, getHerbImageForCategory } from '../data/herbImages';
 import {
   getStoredActivityLogs,
   saveStoredActivityLogs,
@@ -624,9 +625,7 @@ export const OwnerPortalView: React.FC<OwnerPortalViewProps> = ({
       merchantBadgeColor: 'bg-amber-500/10 text-amber-300 border-amber-300/40',
       rating: 4.8,
       reviewCount: Math.floor(Math.random() * 3000) + 500,
-      imageUrl:
-        newImageUrl.trim() ||
-        'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80',
+      imageUrl: newImageUrl.trim() || getHerbImageForCategory(newCategory),
       badge: newBadge.trim() || 'Editor’s Choice',
       estimatedCommissionPercent: 4.0,
       clicksCount: 0,
@@ -726,7 +725,7 @@ export const OwnerPortalView: React.FC<OwnerPortalViewProps> = ({
       merchantBadgeColor: 'bg-amber-500/10 text-amber-300 border-amber-300/40',
       rating: 4.8,
       reviewCount: 1420 + idx * 85,
-      imageUrl: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80',
+      imageUrl: getHerbImageForCategory(bulkAsinCategory),
       badge: 'Verified ASIN',
       estimatedCommissionPercent: 4.0,
       clicksCount: 0,
@@ -827,7 +826,7 @@ export const OwnerPortalView: React.FC<OwnerPortalViewProps> = ({
           rating: 4.8,
           reviewCount: 1200,
           imageUrl: optimizeImageUrl(
-            row[headers.indexOf('imageurl')] || 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80',
+            row[headers.indexOf('imageurl')] || getHerbImageForCategory(category),
             800,
             80
           ),
@@ -874,9 +873,9 @@ export const OwnerPortalView: React.FC<OwnerPortalViewProps> = ({
   const handleDownloadSampleCsv = () => {
     const header = 'Title,Category,Price,OriginalPrice,AffiliateUrl,ImageUrl,MerchantName,OriginCountry,OriginFlag,Asin';
     const sampleRows = [
-      `"Upakarma Pure Himalayan Shilajit Gold Resin",shilajit,34.99,49.99,"https://www.amazon.in/dp/B0CX23V2ZH?tag=${affiliateConfig.amazonIndiaTag}","https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=800&q=80","Amazon India",India,🇮🇳,B0CX23V2ZH`,
-      `"Organic India KSM-66 Ashwagandha",ashwagandha,24.99,32.00,"https://www.amazon.in/dp/B0013OUJ0S?tag=${affiliateConfig.amazonIndiaTag}","https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80","Amazon India",India,🇮🇳,B0013OUJ0S`,
-      `"Organic India Triphala Organic Powder",triphala,17.99,22.99,"https://www.amazon.com/dp/B003GWG2N2?tag=${affiliateConfig.amazonUsTag}","https://images.unsplash.com/photo-1512069772995-ec65ed45afd6?auto=format&fit=crop&w=800&q=80","Amazon US",India,🇮🇳,B003GWG2N2`,
+      `"Upakarma Himalayan Shilajit Gold Resin",shilajit,34.99,49.99,"https://www.amazon.in/dp/B0CX23V2ZH?tag=${affiliateConfig.amazonIndiaTag}","${HERB_CATEGORY_IMAGES.shilajit}","Amazon India",India,🇮🇳,B0CX23V2ZH`,
+      `"Organic India KSM-66 Ashwagandha",ashwagandha,24.99,32.00,"https://www.amazon.in/dp/B0013OUJ0S?tag=${affiliateConfig.amazonIndiaTag}","${HERB_CATEGORY_IMAGES.ashwagandha}","Amazon India",India,🇮🇳,B0013OUJ0S`,
+      `"Organic India Triphala Powder",triphala,17.99,22.99,"https://www.amazon.com/dp/B003GWG2N2?tag=${affiliateConfig.amazonUsTag}","${HERB_CATEGORY_IMAGES.triphala}","Amazon US",India,🇮🇳,B003GWG2N2`,
     ].join('\n');
     const csvContent = `${header}\n${sampleRows}`;
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
@@ -972,7 +971,7 @@ export const OwnerPortalView: React.FC<OwnerPortalViewProps> = ({
         const rawUrl =
           row[headers.indexOf('affiliateurl')] ||
           (asin ? `https://www.amazon.in/dp/${asin}?tag=${affiliateConfig.amazonIndiaTag}` : 'https://www.amazon.in');
-        const rawImg = row[headers.indexOf('imageurl')] || 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80';
+        const rawImg = row[headers.indexOf('imageurl')] || getHerbImageForCategory(category);
         const merchant = row[headers.indexOf('merchantname')] || 'Amazon India';
         const country = row[headers.indexOf('origincountry')] || 'India';
         const flag = row[headers.indexOf('originflag')] || '🇮🇳';
@@ -2155,7 +2154,7 @@ export const OwnerPortalView: React.FC<OwnerPortalViewProps> = ({
                     type="url"
                     value={newImageUrl}
                     onChange={(e) => setNewImageUrl(e.target.value)}
-                    placeholder="https://images.unsplash.com/..."
+                    placeholder="https://... (optional, defaults to herb category artwork)"
                     className="w-full px-3 py-2 bg-white/5 border border-white/15 focus:border-amber-400 rounded-xl text-xs text-white focus:outline-none"
                   />
                 </div>
@@ -2483,7 +2482,7 @@ export const OwnerPortalView: React.FC<OwnerPortalViewProps> = ({
                 <textarea
                   value={csvInput}
                   onChange={(e) => setCsvInput(e.target.value)}
-                  placeholder={`Title,Category,Price,OriginalPrice,AffiliateUrl,ImageUrl,MerchantName,OriginCountry,OriginFlag,Asin\n"Pure Himalayan Shilajit",ayurveda,34.99,49.99,"https://www.amazon.in/dp/B08XWN4K2L?tag=barhiselect-21","https://images.unsplash.com/...","Amazon India",India,🇮🇳,B08XWN4K2L`}
+                  placeholder={`Title,Category,Price,OriginalPrice,AffiliateUrl,ImageUrl,MerchantName,OriginCountry,OriginFlag,Asin\n"Himalayan Shilajit",shilajit,34.99,49.99,"https://www.amazon.in/dp/B08XWN4K2L?tag=barhiselect-21","","Amazon India",India,🇮🇳,B08XWN4K2L`}
                   rows={4}
                   className="w-full p-3 bg-black/60 border border-white/15 focus:border-teal-400 rounded-xl text-xs font-mono text-white focus:outline-none placeholder-slate-600"
                 />

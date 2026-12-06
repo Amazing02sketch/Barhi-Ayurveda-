@@ -181,7 +181,7 @@ export const AffiliateDisclosureModal: React.FC<AffiliateDisclosureModalProps> =
               Zero Surcharge Guarantee
             </span>
             <p className="leading-relaxed">
-              Clicking our affiliate links will <strong className="text-white">never increase the price you pay</strong>. Affiliate commissions are paid entirely by merchant partner marketing budgets. In fact, through our tested regional promo codes, buyers often save additional money at checkout.
+              Clicking our affiliate links will <strong className="text-white">never increase the price you pay</strong>. Commissions are paid entirely by participating merchant programs such as Amazon Associates and iHerb at no extra cost to you.
             </p>
           </div>
 

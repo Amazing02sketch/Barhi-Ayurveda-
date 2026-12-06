@@ -164,9 +164,8 @@ export function buildSitemapEntries(
     changefreq: 'daily',
     priority: 0.95,
     category: 'ayurveda',
-    title: 'Best Shilajit Resin in USA (2026 Guide & Lab Teardown) - BarhiSelect',
-    imageUrl: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1200&q=80',
-    description: 'In-depth laboratory purity analysis and comparison of authentic Himalayan gold-grade Shilajit resins.',
+    title: 'Best Shilajit Resin in USA (2026 Guide & Quality Standards) - BarhiSelect',
+    description: 'Quality comparison guide for Himalayan Shilajit resins, third-party COAs, and Amazon/iHerb availability.',
   });
 
   // 3. Dynamic Product Categories (tech, audio, ayurveda, fitness, home, lifestyle)

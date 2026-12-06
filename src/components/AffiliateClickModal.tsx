@@ -148,7 +148,7 @@ export const AffiliateClickModal: React.FC<AffiliateClickModalProps> = ({
               <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20 inline-block mb-1 font-sans">
                 {product.originFlag} {product.merchantName} Official
               </span>
-              <h4 className="text-sm sm:text-base font-product-title text-slate-50 line-clamp-1 tracking-[-0.015em]">
+              <h4 className="text-sm sm:text-base font-product-title text-slate-50 tracking-[-0.015em]">
                 {product.title}
               </h4>
               <div className="flex flex-wrap items-center gap-2 mt-1.5">
@@ -163,7 +163,7 @@ export const AffiliateClickModal: React.FC<AffiliateClickModalProps> = ({
             </div>
           </div>
 
-          {/* Systematic Link & Security Checklist */}
+          {/* Partner Store Redirect Info */}
           <div className="bg-white/5 rounded-2xl p-4 border border-white/10 space-y-2.5">
             <div className="flex items-center justify-between text-xs font-sans">
               <span className="font-bold text-gray-300 flex items-center gap-1.5">
@@ -171,20 +171,11 @@ export const AffiliateClickModal: React.FC<AffiliateClickModalProps> = ({
                 <span>{linkMeta?.networkType || 'Official Retail Partner'}</span>
               </span>
               <span className="text-emerald-400 font-mono text-[11px] bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
-                256-bit SSL Verified
+                HTTPS Direct
               </span>
             </div>
-            <div className="flex items-center justify-between text-[11px] text-gray-400 font-mono">
-              <span className="truncate">{security?.domain || linkMeta?.merchantDomain || product.merchantName}</span>
-              {linkMeta?.affiliateTag && (
-                <span className="text-amber-300 shrink-0">Tag: {linkMeta.affiliateTag}</span>
-              )}
-            </div>
-            <div className="text-[11px] text-slate-400 font-sans pt-1.5 border-t border-white/5 flex items-center justify-between">
-              <span>Zero price markup · Official checkout</span>
-              <span className="text-teal-300 font-mono text-[10px]">
-                {linkMeta?.cookieWindow ? linkMeta.cookieWindow.split(' ').slice(0, 2).join(' ') : '24h Standard'}
-              </span>
+            <div className="text-[11px] text-slate-300 font-sans leading-relaxed pt-1 border-t border-white/5">
+              Affiliate Disclosure: As an Amazon Associate, I earn from qualifying purchases. We may also earn a commission from iHerb links at no extra cost to you.
             </div>
           </div>
 

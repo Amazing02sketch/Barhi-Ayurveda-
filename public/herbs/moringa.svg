@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <radialGradient id="bg-moringa" cx="50%" cy="46%" r="65%">
+      <stop offset="0%" stop-color="#0b2922"/>
+      <stop offset="60%" stop-color="#06141a"/>
+      <stop offset="100%" stop-color="#030710"/>
+    </radialGradient>
+    <radialGradient id="glow-moringa" cx="50%" cy="44%" r="42%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold-moringa" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f6d57a"/>
+      <stop offset="50%" stop-color="#d49e35"/>
+      <stop offset="100%" stop-color="#8c6216"/>
+    </linearGradient>
+    <linearGradient id="moringa-powder" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="60%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#064e3b"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg-moringa)"/>
+  <circle cx="400" cy="265" r="245" fill="url(#glow-moringa)"/>
+  <ellipse cx="400" cy="488" rx="260" ry="26" fill="#02050a" opacity="0.85"/>
+  <rect x="60" y="488" width="680" height="112" fill="#030912" opacity="0.72"/>
+  <rect x="34" y="34" width="732" height="532" rx="18" fill="none" stroke="url(#gold-moringa)" stroke-opacity="0.24" stroke-width="1.2"/>
+  <!-- Ceramic Bowl with Vibrant Green Moringa Powder -->
+  <path d="M250,350 Q400,372 550,350 L525,442 Q400,480 275,442 Z" fill="#131e2c" stroke="url(#gold-moringa)" stroke-opacity="0.5" stroke-width="1.5"/>
+  <ellipse cx="400" cy="350" rx="150" ry="32" fill="#1e2d3d" stroke="url(#gold-moringa)" stroke-opacity="0.65" stroke-width="1.5"/>
+  <path d="M276,352 Q400,248 524,352 Q400,374 276,352Z" fill="url(#moringa-powder)"/>
+  <!-- Pinnate Moringa Leaflets Sprig Left -->
+  <g transform="translate(230, 315) rotate(-25)">
+    <path d="M0,0 Q20,-85 45,-175" fill="none" stroke="#34d399" stroke-width="2.5"/>
+    <ellipse cx="2" cy="-42" rx="14" ry="8" fill="#10b981"/>
+    <ellipse cx="32" cy="-46" rx="14" ry="8" fill="#10b981"/>
+    <ellipse cx="8" cy="-76" rx="15" ry="9" fill="#34d399"/>
+    <ellipse cx="42" cy="-82" rx="15" ry="9" fill="#34d399"/>
+    <ellipse cx="16" cy="-112" rx="14" ry="8" fill="#10b981"/>
+    <ellipse cx="50" cy="-116" rx="14" ry="8" fill="#10b981"/>
+    <ellipse cx="26" cy="-145" rx="13" ry="8" fill="#34d399"/>
+    <ellipse cx="56" cy="-148" rx="13" ry="8" fill="#34d399"/>
+    <ellipse cx="46" cy="-182" rx="10" ry="14" fill="#6ee7b7"/>
+  </g>
+  <!-- Pinnate Moringa Leaflets Sprig Right -->
+  <g transform="translate(570, 320) rotate(24) scale(-1,1)">
+    <path d="M0,0 Q20,-85 45,-165" fill="none" stroke="#34d399" stroke-width="2.5"/>
+    <ellipse cx="4" cy="-44" rx="14" ry="8" fill="#10b981"/>
+    <ellipse cx="34" cy="-48" rx="14" ry="8" fill="#10b981"/>
+    <ellipse cx="10" cy="-78" rx="15" ry="9" fill="#34d399"/>
+    <ellipse cx="42" cy="-84" rx="15" ry="9" fill="#34d399"/>
+    <ellipse cx="20" cy="-114" rx="13" ry="8" fill="#10b981"/>
+    <ellipse cx="50" cy="-118" rx="13" ry="8" fill="#10b981"/>
+    <ellipse cx="44" cy="-168" rx="10" ry="14" fill="#6ee7b7"/>
+  </g>
+  <!-- Brass Scoop -->
+  <g transform="translate(465, 290) rotate(-32)">
+    <rect x="0" y="0" width="90" height="8" rx="4" fill="url(#gold-moringa)"/>
+    <ellipse cx="-8" cy="4" rx="18" ry="12" fill="url(#gold-moringa)"/>
+  </g>
+  <rect x="292" y="458" width="216" height="44" rx="10" fill="#071324" stroke="url(#gold-moringa)" stroke-width="1.2"/>
+  <text x="400" y="479" text-anchor="middle" fill="#f3d368" font-family="Georgia, serif" font-size="16" font-weight="bold" letter-spacing="3">MORINGA</text>
+  <text x="400" y="495" text-anchor="middle" fill="#6ee7b7" font-family="sans-serif" font-size="9.5" letter-spacing="2">MORINGA OLEIFERA LEAF</text>
+</svg>

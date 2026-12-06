@@ -199,7 +199,7 @@ export const ProductComparisonModal: React.FC<ProductComparisonModalProps> = ({
                 </span>
               </div>
               <p className="text-xs text-slate-400 hidden xs:block">
-                Comprehensive specification showdown, value metrics, and verified buyer ratings
+                Comprehensive specification showdown, Dosha profiles, and herbal quality guidance
               </p>
             </div>
           </div>
@@ -338,24 +338,9 @@ export const ProductComparisonModal: React.FC<ProductComparisonModalProps> = ({
                       </span>
                     </div>
 
-                    <h3 className="font-bold text-sm sm:text-base text-white line-clamp-2 font-display">
+                    <h3 className="font-bold text-sm sm:text-base text-white font-display">
                       {productA.title}
                     </h3>
-
-                    {/* Rating & Reviews */}
-                    <div className="flex items-center gap-2 text-xs">
-                      <div className="flex items-center gap-1 text-amber-400 font-bold">
-                        <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                        <span>{productA.rating}</span>
-                        {isRatingAHigher && (
-                          <span className="text-[9px] px-1 rounded bg-amber-500/20 text-amber-300 font-semibold ml-0.5">
-                            Higher
-                          </span>
-                        )}
-                      </div>
-                      <span className="text-slate-500">·</span>
-                      <span className="text-slate-400 text-[11px]">{productA.reviewCount.toLocaleString()} reviews</span>
-                    </div>
                   </div>
                 </div>
 
@@ -480,24 +465,9 @@ export const ProductComparisonModal: React.FC<ProductComparisonModalProps> = ({
                       </span>
                     </div>
 
-                    <h3 className="font-bold text-sm sm:text-base text-white line-clamp-2 font-display">
+                    <h3 className="font-bold text-sm sm:text-base text-white font-display">
                       {productB.title}
                     </h3>
-
-                    {/* Rating & Reviews */}
-                    <div className="flex items-center gap-2 text-xs">
-                      <div className="flex items-center gap-1 text-amber-400 font-bold">
-                        <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                        <span>{productB.rating}</span>
-                        {isRatingBHigher && (
-                          <span className="text-[9px] px-1 rounded bg-amber-500/20 text-amber-300 font-semibold ml-0.5">
-                            Higher
-                          </span>
-                        )}
-                      </div>
-                      <span className="text-slate-500">·</span>
-                      <span className="text-slate-400 text-[11px]">{productB.reviewCount.toLocaleString()} reviews</span>
-                    </div>
                   </div>
                 </div>
 
@@ -549,65 +519,37 @@ export const ProductComparisonModal: React.FC<ProductComparisonModalProps> = ({
 
           {/* Key Differences At A Glance Highlight Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            {/* 1. Buyer Score Highlight Card */}
+            {/* 1. Quality Guidance Highlight Card */}
             <div className="p-3.5 rounded-2xl bg-gradient-to-br from-emerald-500/10 via-white/[0.02] to-transparent border border-emerald-500/30 space-y-1.5">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-1">
-                  <ShieldCheck className="w-3.5 h-3.5" /> Quality Benchmark
+                  <ShieldCheck className="w-3.5 h-3.5" /> Quality Checklist
                 </span>
-                {isScoreAHigher ? (
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950">
-                    Product A Leads
-                  </span>
-                ) : isScoreBHigher ? (
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950">
-                    Product B Leads
-                  </span>
-                ) : (
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-slate-300">
-                    Matched
-                  </span>
-                )}
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">
+                  COA &amp; GMP
+                </span>
               </div>
-              <div className="text-base sm:text-lg font-bold font-mono text-white">
-                {productA.knowledge?.verifiedBuyerScore || 95}% vs {productB.knowledge?.verifiedBuyerScore || 95}%
+              <div className="text-sm sm:text-base font-bold text-white">
+                Verify Store Certifications
               </div>
-              <p className="text-[11px] text-slate-300 leading-tight">
-                3rd-party lab COA & formulation purity confidence comparison.
+              <p className="text-[11px] text-slate-300 leading-relaxed">
+                Check third-party COA lab reports, organic status, and GMP credentials on the store listing.
               </p>
             </div>
 
-            {/* 2. Rating & Buyer Satisfaction Difference Card */}
+            {/* 2. Dosha Focus Comparison Card */}
             <div className="p-3.5 rounded-2xl bg-gradient-to-br from-amber-500/10 via-white/[0.02] to-transparent border border-amber-500/30 space-y-1.5">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1">
-                  <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" /> Rating Advantage
+                  <Leaf className="w-3.5 h-3.5 text-amber-400" /> Dosha Match
                 </span>
-                {isRatingAHigher ? (
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-400 text-slate-950">
-                    +{(productA.rating - productB.rating).toFixed(1)} ★ Lead (A)
-                  </span>
-                ) : isRatingBHigher ? (
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-400 text-slate-950">
-                    +{(productB.rating - productA.rating).toFixed(1)} ★ Lead (B)
-                  </span>
-                ) : (
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-slate-300">
-                    Identical ★
-                  </span>
-                )}
               </div>
-              <div className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
-                <span>{productA.rating} ★</span>
-                <span className="text-xs text-slate-500 font-normal">vs</span>
-                <span>{productB.rating} ★</span>
+              <div className="text-xs font-bold text-white space-y-1">
+                <div className="text-amber-300">A: {getProductDoshaBadge(productA)}</div>
+                <div className="text-teal-300">B: {getProductDoshaBadge(productB)}</div>
               </div>
-              <p className="text-[11px] text-slate-300 leading-tight">
-                Buyer score: <strong className="text-amber-300">{productA.knowledge?.verifiedBuyerScore || 92}%</strong> vs{' '}
-                <strong className="text-teal-300">{productB.knowledge?.verifiedBuyerScore || 90}%</strong>{' '}
-                <span className="text-slate-400">
-                  ({Math.abs(productA.reviewCount - productB.reviewCount).toLocaleString()} review volume gap)
-                </span>
+              <p className="text-[11px] text-slate-300 leading-relaxed">
+                Traditional Ayurvedic constitutional balance comparison.
               </p>
             </div>
 

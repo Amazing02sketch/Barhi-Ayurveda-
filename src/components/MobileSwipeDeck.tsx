@@ -161,7 +161,7 @@ const SwipeCard: React.FC<{
       )}
 
       {/* Image Container */}
-      <div className="relative w-full h-[52%] bg-black/40 overflow-hidden shrink-0">
+      <div className="relative w-full h-[46%] bg-black/40 overflow-hidden shrink-0">
         <img
           src={product.imageUrl}
           alt={product.title}
@@ -170,71 +170,38 @@ const SwipeCard: React.FC<{
         />
 
         {/* Gradient Overlay for Text Readability */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#071324] via-[#071324]/30 to-black/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#071324] via-[#071324]/25 to-black/25" />
 
-        {/* Top Badges */}
-        <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between pointer-events-none z-10">
-          <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="px-2.5 py-1 rounded-lg text-[10px] font-bold font-sans uppercase tracking-wider bg-black/80 text-amber-300 border border-amber-500/30 backdrop-blur-md flex items-center gap-1 shadow-md">
-              <ShoppingBag className="w-3 h-3 text-amber-400" />
-              <span>{product.merchantName}</span>
-            </span>
-
-            {product.originFlag && (
-              <span className="px-2 py-1 rounded-lg text-[11px] bg-black/70 border border-white/10 backdrop-blur-md shadow-md">
-                {product.originFlag}
-              </span>
-            )}
-          </div>
-
-          <div className="flex items-center gap-1">
-            {isWishlisted && (
-              <span className="p-1.5 rounded-lg bg-rose-500/90 text-white shadow-md">
-                <Heart className="w-3.5 h-3.5 fill-white" />
-              </span>
-            )}
-          </div>
-        </div>
-
-        {/* 3D View Badge */}
-        <div className="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-indigo-600/90 border border-indigo-400/50 text-white text-[10px] font-mono font-bold tracking-wider uppercase flex items-center gap-1 shadow-lg backdrop-blur-md">
-          <Sparkles className="w-3 h-3 text-indigo-200" />
-          <span>Interactive 3D</span>
+        {/* Single Clean Top-Left Dosha Badge */}
+        <div className="absolute top-3 left-3 pointer-events-none z-10">
+          <span className="inline-flex items-center gap-1.5 text-[10.5px] font-sans font-semibold px-2.5 py-1 rounded-full bg-[#050d1a]/88 text-teal-200 border border-teal-400/40 backdrop-blur-md shadow-md">
+            <Leaf className="w-3 h-3 text-teal-400 shrink-0" />
+            <span>{doshaBadge}</span>
+          </span>
         </div>
       </div>
 
       {/* Card Content Body */}
       <div className="flex-1 p-4.5 flex flex-col justify-between overflow-y-auto no-scrollbar space-y-3">
         <div className="space-y-2">
-          {/* Category & Rating */}
+          {/* Category & Merchant */}
           <div className="flex items-center justify-between text-xs text-slate-400">
             <span className="text-[11px] font-medium text-amber-400/90 font-mono tracking-wide uppercase">
               {product.category}
             </span>
-
-            <div className="flex items-center gap-1 text-[11px] text-amber-300 font-mono">
-              <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-              <span className="font-bold">{product.rating.toFixed(1)}</span>
-              <span className="text-slate-500">({product.reviewCount.toLocaleString()})</span>
-            </div>
-          </div>
-
-          {/* Product Title */}
-          <h3 className="font-serif font-bold text-base text-white line-clamp-2 leading-snug">
-            {product.title}
-          </h3>
-
-          {/* Dosha Pill Badge */}
-          <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-            <span className="inline-flex items-center gap-1 text-[10px] font-sans font-semibold px-2.5 py-0.5 rounded-full bg-teal-500/15 text-teal-200 border border-teal-400/30">
-              <Leaf className="w-2.5 h-2.5 text-teal-400" />
-              <span>{doshaBadge}</span>
+            <span className="text-[11px] text-slate-300 font-sans">
+              {product.originFlag} {product.merchantName}
             </span>
           </div>
 
-          {/* Key Deal Highlights */}
+          {/* Product Title (Full, no line-clamp) */}
+          <h3 className="font-serif font-bold text-base text-white leading-snug">
+            {product.title}
+          </h3>
+
+          {/* Key Highlights (Full text, no line-clamp) */}
           <div className="space-y-1.5 pt-1">
-            <p className="text-[11px] font-sans text-slate-200 line-clamp-2 leading-snug bg-teal-950/35 border border-teal-500/20 rounded-xl px-2.5 py-1.5">
+            <p className="text-[11px] font-sans text-slate-200 leading-relaxed bg-teal-950/35 border border-teal-500/20 rounded-xl px-2.5 py-1.5">
               <strong className="text-teal-300">Traditional Use: </strong>
               {traditionalUse}
             </p>
@@ -242,12 +209,12 @@ const SwipeCard: React.FC<{
             {product.worldwideExpress && (
               <div className="flex items-center gap-1.5 text-[11px] text-teal-300">
                 <Globe className="w-3.5 h-3.5 text-teal-400 shrink-0" />
-                <span>Worldwide Express Delivery Available</span>
+                <span>Live Pricing on Global Stores</span>
               </div>
             )}
 
             {product.knowledge?.pros && product.knowledge.pros.length > 0 && (
-              <p className="text-xs text-slate-300 line-clamp-2 leading-relaxed">
+              <p className="text-xs text-slate-300 leading-relaxed">
                 <span className="text-emerald-400 font-bold">✓ </span>
                 {product.knowledge.pros[0]}
               </p>

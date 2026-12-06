@@ -1,29 +1,25 @@
-import React, { useState, useMemo } from 'react';
+import React, { useMemo } from 'react';
 import {
-  Star,
   ShoppingBag,
   ExternalLink,
   Check,
   Sparkles,
   Bell,
   Share2,
-  ThumbsUp,
   Layers,
   Globe,
   ShieldCheck,
   Heart,
   Scale,
   Box,
-  EyeOff,
-  XCircle,
   Ban,
   FlaskConical,
-  Award,
   Leaf,
+  XCircle,
 } from 'lucide-react';
 import { motion, useMotionValue, useTransform } from 'framer-motion';
 import { Product, CurrencyCode } from '../types';
-import { analyzeSystematicLink, buildSystematicAffiliateUrl } from '../utils/affiliateLink';
+import { buildSystematicAffiliateUrl } from '../utils/affiliateLink';
 import { ProductProsConsBox } from './ProductProsConsBox';
 import { getAmazonLink } from '../../lib/affiliate.js';
 import {
@@ -67,22 +63,18 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   onDismiss,
   enableMobileSwipe = true,
 }) => {
-  const [upvotes, setUpvotes] = useState(product.dealVotes?.up || 180);
-  const [hasVoted, setHasVoted] = useState(false);
-
   // Swipe physics for mobile touch
   const dragX = useMotionValue(0);
   const cardRotate = useTransform(dragX, [-220, 220], [-10, 10]);
   const saveStampOpacity = useTransform(dragX, [20, 80], [0, 1]);
   const dismissStampOpacity = useTransform(dragX, [-80, -20], [1, 0]);
 
-  const linkMeta = useMemo(() => analyzeSystematicLink(product.affiliateUrl), [product.affiliateUrl]);
   const systematicUrl = useMemo(
     () => buildSystematicAffiliateUrl(product.affiliateUrl, { subId: 'card_catalog' }),
     [product.affiliateUrl]
   );
 
-  // Compute canonical Amazon deal URL (global USD -> amazon.com, INR -> amazon.in)
+  // Compute canonical Amazon deal URL (tag embedded strictly in outbound href only)
   const amazonUrl = useMemo(() => {
     if (product.asin) {
       return getAmazonLink(product.asin, currency);
@@ -104,24 +96,15 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     onOpenKnowledge(product);
   };
 
-  const handleUpvote = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (hasVoted) return;
-    setUpvotes((prev) => prev + 1);
-    setHasVoted(true);
-  };
-
   const handleDragEnd = (_: any, info: { offset: { x: number }; velocity: { x: number } }) => {
     if (!enableMobileSwipe) return;
     if (info.offset.x > 85 || info.velocity.x > 380) {
-      // Swiped Right -> Save to Wishlist
       triggerHapticFeedback('success');
       playChimeSound();
       if (onToggleWishlist && !isWishlisted) {
         onToggleWishlist(product.id);
       }
     } else if (info.offset.x < -85 || info.velocity.x < -380) {
-      // Swiped Left -> Dismiss Deal
       triggerHapticFeedback('dismiss');
       playWhooshSound();
       if (onDismiss) {
@@ -129,6 +112,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       }
     }
   };
+
+  const isOutOfStock = product.inStock === false || product.skuSyncStatus === 'out_of_stock';
 
   return (
     <motion.div
@@ -157,446 +142,347 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             : 'border-white/10 hover:border-amber-400/55'
         }`}
       >
-      {/* Mobile Swipe Indicators */}
-      {enableMobileSwipe && (
-        <>
-          <motion.div
-            style={{ opacity: saveStampOpacity }}
-            className="absolute top-4 left-4 z-30 px-3 py-1.5 rounded-xl border-2 border-emerald-400 bg-emerald-950/90 text-emerald-300 font-sans font-black tracking-widest text-xs uppercase flex items-center gap-1.5 shadow-xl backdrop-blur-md pointer-events-none -rotate-6"
-          >
-            <Heart className="w-3.5 h-3.5 fill-emerald-400 text-emerald-400" />
-            <span>SAVE</span>
-          </motion.div>
-
-          <motion.div
-            style={{ opacity: dismissStampOpacity }}
-            className="absolute top-4 right-4 z-30 px-3 py-1.5 rounded-xl border-2 border-rose-400 bg-rose-950/90 text-rose-300 font-sans font-black tracking-widest text-xs uppercase flex items-center gap-1.5 shadow-xl backdrop-blur-md pointer-events-none rotate-6"
-          >
-            <XCircle className="w-3.5 h-3.5 text-rose-400" />
-            <span>DISMISS</span>
-          </motion.div>
-        </>
-      )}
-
-      {/* Product Image & Badges */}
-      <div
-        className="relative w-full aspect-[4/3] bg-black/50 overflow-hidden cursor-pointer"
-        onClick={handleKnowledgeClick}
-      >
-        <img
-          src={product.imageUrl}
-          alt={product.title}
-          referrerPolicy="no-referrer"
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-100"
-          loading="lazy"
-        />
-
-        {/* Subtle Bottom Shadow for Badge Contrast */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#071324]/90 via-transparent to-black/20 pointer-events-none" />
-
-        {/* Top Left Badges: Verified Merchant Badge */}
-        <div className="absolute top-3.5 left-3.5 flex flex-wrap items-center gap-1.5 z-10">
-          {product.hidden && (
-            <span className="text-[10px] font-bold font-mono uppercase tracking-wider px-2.5 py-1 rounded-lg bg-indigo-500/90 text-white shadow-md flex items-center gap-1 border border-indigo-400">
-              <EyeOff className="w-3 h-3 text-white" />
-              <span>Hidden</span>
-            </span>
-          )}
-
-          {(product.inStock === false || product.skuSyncStatus === 'out_of_stock') && (
-            <span className="text-[10px] font-bold font-mono uppercase tracking-wider px-2.5 py-1 rounded-lg bg-rose-600/90 text-white shadow-md flex items-center gap-1 border border-rose-400 animate-pulse">
-              <XCircle className="w-3 h-3 text-white" />
-              <span>Out of Stock</span>
-            </span>
-          )}
-
-          {isCompared && (
-            <span className="text-[10px] font-bold font-sans uppercase tracking-wider px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 shadow-md flex items-center gap-1 animate-pulse">
-              <Scale className="w-3 h-3 text-slate-950" />
-              <span>Comparing</span>
-            </span>
-          )}
-
-          <span className="text-[10px] font-bold font-sans uppercase tracking-wider px-2.5 py-1 rounded-lg backdrop-blur-md shadow-sm border border-white/20 bg-black/80 text-white flex items-center gap-1.5">
-            <ShoppingBag className="w-3 h-3 text-amber-400" />
-            <span>{product.merchantName}</span>
-          </span>
-
-          {product.badge && (
-            <span className="text-[10px] font-bold font-sans uppercase tracking-wider px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/35 backdrop-blur-md shadow-sm flex items-center gap-1">
-              <Sparkles className="w-2.5 h-2.5 text-amber-400" />
-              {product.badge}
-            </span>
-          )}
-
-          {product.asin && (
-            <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-black/80 text-amber-300 border border-amber-500/35 backdrop-blur-md shadow-sm flex items-center gap-1">
-              ASIN: {product.asin}
-            </span>
-          )}
-
-          <span
-            className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-lg backdrop-blur-md border border-amber-500/30 bg-black/80 text-amber-300 flex items-center gap-1 shadow-sm"
-            title="Interactive 3D model available in details"
-          >
-            <Box className="w-2.5 h-2.5 text-amber-400" />
-            <span>3D View</span>
-          </span>
-        </div>
-
-        {/* Prominent Lab Purity & Certification Seal Icon Overlays */}
-        <div className="absolute top-12 left-3.5 z-10 flex flex-col gap-1.5 pointer-events-none">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-gradient-to-r from-emerald-950/95 via-slate-900/95 to-emerald-950/95 border border-emerald-400/80 text-emerald-300 backdrop-blur-md shadow-xl shadow-black/80 font-sans text-[11px] font-bold tracking-wide">
-            <span className="w-5 h-5 rounded-full bg-emerald-500/25 border border-emerald-400/60 flex items-center justify-center shrink-0">
-              <FlaskConical className="w-3 h-3 text-emerald-400 animate-pulse" />
-            </span>
-            <span>Lab-Tested Purity</span>
-            <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
-              0% Heavy Metals
-            </span>
-          </div>
-
-          <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-black/85 border border-amber-400/60 text-amber-300 backdrop-blur-md shadow-md font-sans text-[10px] font-semibold">
-            <Award className="w-3 h-3 text-amber-400 shrink-0" />
-            <span>AYUSH Certified</span>
-            <span className="text-amber-400/50">·</span>
-            <Leaf className="w-2.5 h-2.5 text-teal-400 shrink-0" />
-            <span className="text-teal-200 text-[9px]">100% Organic</span>
-          </div>
-        </div>
-
-        {/* Top Right Floating Actions */}
-        <div className="absolute top-3.5 right-3.5 flex items-center gap-1.5 z-10">
-
-          {onToggleWishlist && (
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                onToggleWishlist(product.id);
-              }}
-              className={`w-8 h-8 rounded-xl border flex items-center justify-center transition-all cursor-pointer ${
-                isWishlisted
-                  ? 'bg-rose-500 text-white border-rose-400 shadow-md shadow-rose-500/40 scale-105'
-                  : 'bg-black/75 hover:bg-rose-600 border-white/20 text-gray-300 hover:text-white'
-              }`}
-              title={isWishlisted ? 'Saved in Wishlist (Click to remove)' : 'Save to Personal Wishlist'}
+        {/* Mobile Swipe Indicators (invisible unless dragging) */}
+        {enableMobileSwipe && (
+          <>
+            <motion.div
+              style={{ opacity: saveStampOpacity }}
+              className="absolute top-4 left-4 z-30 px-3 py-1.5 rounded-xl border-2 border-emerald-400 bg-emerald-950/90 text-emerald-300 font-sans font-black tracking-widest text-xs uppercase flex items-center gap-1.5 shadow-xl backdrop-blur-md pointer-events-none -rotate-6"
             >
-              <Heart className={`w-3.5 h-3.5 ${isWishlisted ? 'fill-white text-white' : ''}`} />
-            </button>
-          )}
+              <Heart className="w-3.5 h-3.5 fill-emerald-400 text-emerald-400" />
+              <span>SAVE</span>
+            </motion.div>
 
-          {onPriceAlertClick && (
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                onPriceAlertClick(product);
-              }}
-              className="w-8 h-8 rounded-xl bg-black/75 hover:bg-amber-600 border border-white/20 flex items-center justify-center text-gray-300 hover:text-white transition-colors cursor-pointer"
-              title="Track Price Drop"
+            <motion.div
+              style={{ opacity: dismissStampOpacity }}
+              className="absolute top-4 right-4 z-30 px-3 py-1.5 rounded-xl border-2 border-rose-400 bg-rose-950/90 text-rose-300 font-sans font-black tracking-widest text-xs uppercase flex items-center gap-1.5 shadow-xl backdrop-blur-md pointer-events-none rotate-6"
             >
-              <Bell className="w-3.5 h-3.5" />
-            </button>
-          )}
-
-          {onShareClick && (
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                onShareClick(product);
-              }}
-              className="w-8 h-8 rounded-xl bg-black/75 hover:bg-teal-600 border border-white/20 flex items-center justify-center text-gray-300 hover:text-white transition-colors cursor-pointer"
-              title="Share Deal"
-            >
-              <Share2 className="w-3.5 h-3.5" />
-            </button>
-          )}
-
-          {(onToggleCompare || onCompareClick) && (
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                if (onToggleCompare) {
-                  onToggleCompare(product);
-                } else if (onCompareClick) {
-                  onCompareClick(product);
-                }
-              }}
-              className={`w-8 h-8 rounded-xl border flex items-center justify-center transition-all cursor-pointer ${
-                isCompared
-                  ? 'bg-amber-500 text-slate-950 border-amber-300 shadow-md shadow-amber-500/40 scale-105 font-bold'
-                  : 'bg-black/75 hover:bg-amber-600 border-white/20 text-gray-300 hover:text-white'
-              }`}
-              title={
-                isCompared
-                  ? 'Selected for comparison (Click to deselect)'
-                  : 'Select to compare side-by-side with another deal'
-              }
-            >
-              <Scale className="w-3.5 h-3.5" />
-            </button>
-          )}
-        </div>
-
-        {/* Worldwide Delivery / Customs Badge bottom right */}
-        {product.worldwideExpress && (
-          <div className="absolute bottom-3.5 right-3.5 bg-black/85 backdrop-blur-md text-[10px] font-sans font-semibold text-teal-300 border border-teal-500/30 px-2 py-0.5 rounded-lg flex items-center gap-1 z-10">
-            <Globe className="w-3 h-3 text-teal-400" />
-            <span>Worldwide Express</span>
-          </div>
+              <XCircle className="w-3.5 h-3.5 text-rose-400" />
+              <span>DISMISS</span>
+            </motion.div>
+          </>
         )}
 
-        {/* Rating Floating Tag */}
-        <div className="absolute bottom-3.5 left-3.5 bg-black/80 backdrop-blur-md text-white border border-white/15 px-2.5 py-1 rounded-xl text-xs flex items-center gap-1.5 z-10 font-sans">
-          <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
-          <span className="font-bold tabular-nums">{product.rating}</span>
-          <span className="text-gray-400 text-[10px] tabular-nums">({product.reviewCount.toLocaleString()})</span>
+        {/* Product Image: Clean, unobstructed, at most ONE top-left Dosha suitability badge */}
+        <div
+          className="relative w-full aspect-[4/3] bg-black/50 overflow-hidden cursor-pointer"
+          onClick={handleKnowledgeClick}
+        >
+          <img
+            src={product.imageUrl}
+            alt={product.title}
+            referrerPolicy="no-referrer"
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-100"
+            loading="lazy"
+          />
+
+          <div className="absolute inset-0 bg-gradient-to-t from-[#071324]/70 via-transparent to-black/25 pointer-events-none" />
+
+          {/* Single Clean Top-Left Badge (Dosha Suitability) */}
+          <div className="absolute top-3 left-3 z-10 pointer-events-none">
+            <span className="inline-flex items-center gap-1.5 text-[10.5px] font-sans font-semibold px-2.5 py-1 rounded-full bg-[#050d1a]/88 text-teal-200 border border-teal-400/40 backdrop-blur-md shadow-md">
+              <Leaf className="w-3 h-3 text-teal-400 shrink-0" />
+              <span>{doshaBadge}</span>
+            </span>
+          </div>
         </div>
-      </div>
 
-      {/* Product Body */}
-      <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
-        <div>
-          {/* Sourcing & Systematic Link Provenance indicator */}
-          <div className="flex items-center justify-between gap-2 text-[11px] font-sans text-slate-400 mb-1.5">
-            <div className="flex items-center gap-1.5 truncate">
-              <span className="text-amber-400 font-semibold uppercase tracking-wider text-[10px] flex items-center gap-1">
-                {product.originFlag && <span>{product.originFlag}</span>}
-                <span>Origin: {product.originCountry}</span>
-              </span>
-              <span>·</span>
-              <span className="text-slate-400 text-[10px] truncate max-w-[140px]">
-                {product.knowledge.warrantyWorldwide || 'Verified Warranty'}
-              </span>
-            </div>
+        {/* Non-Overlapping Action & Metadata Toolbar Directly Below Image */}
+        <div className="px-4 sm:px-5 py-2.5 bg-white/[0.03] border-b border-white/10 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 flex-wrap min-w-0">
+            <button
+              type="button"
+              onClick={handleKnowledgeClick}
+              className="inline-flex items-center gap-1 text-[10px] font-mono font-semibold px-2 py-1 rounded-lg border border-amber-500/35 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20 transition-colors cursor-pointer"
+              title="Open 3D inspection and herb details"
+            >
+              <Box className="w-3 h-3 text-amber-400" />
+              <span>3D &amp; Guide</span>
+            </button>
 
-            {linkMeta.affiliateTag && (
-              <span
-                className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-teal-300 flex items-center gap-1 shrink-0"
-                title={`Systematic ${linkMeta.networkType} · Tag: ${linkMeta.affiliateTag}`}
-              >
-                <ShieldCheck className="w-2.5 h-2.5 text-teal-400" />
-                <span>Tag: {linkMeta.affiliateTag}</span>
+            {isOutOfStock && (
+              <span className="text-[10px] font-bold font-mono uppercase tracking-wider px-2 py-0.5 rounded-lg bg-rose-600/90 text-white border border-rose-400">
+                Out of Stock
+              </span>
+            )}
+
+            {isCompared && (
+              <span className="text-[10px] font-bold font-sans uppercase tracking-wider px-2 py-0.5 rounded-lg bg-amber-400 text-slate-950">
+                Comparing
               </span>
             )}
           </div>
 
-          {/* Subtle Dosha Pill Badge */}
-          <div className="mb-1.5 flex items-center gap-1.5 flex-wrap">
-            <span className="inline-flex items-center gap-1 text-[10px] font-sans font-semibold px-2.5 py-0.5 rounded-full bg-teal-500/15 text-teal-200 border border-teal-400/30">
-              <Leaf className="w-2.5 h-2.5 text-teal-400 shrink-0" />
-              <span>{doshaBadge}</span>
-            </span>
-          </div>
+          {/* Heart, Alert, Share, Compare Action Buttons */}
+          <div className="flex items-center gap-1.5 shrink-0">
+            {onToggleWishlist && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onToggleWishlist(product.id);
+                }}
+                className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-all cursor-pointer ${
+                  isWishlisted
+                    ? 'bg-rose-500 text-white border-rose-400 shadow-md shadow-rose-500/35'
+                    : 'bg-white/5 hover:bg-rose-600/80 border-white/15 text-slate-300 hover:text-white'
+                }`}
+                aria-label={isWishlisted ? 'Remove from wishlist' : 'Save to wishlist'}
+                title={isWishlisted ? 'Saved in Wishlist (Click to remove)' : 'Save to Wishlist'}
+              >
+                <Heart className={`w-4 h-4 ${isWishlisted ? 'fill-white text-white' : ''}`} />
+              </button>
+            )}
 
-          {/* Title with Suitable Editorial Serif Typography */}
-          <h3
-            onClick={handleKnowledgeClick}
-            className="font-product-title text-slate-50 text-base sm:text-lg line-clamp-2 hover:text-amber-300 transition-colors cursor-pointer leading-[1.28] tracking-[-0.018em] pt-0.5"
-            title={product.title}
-          >
-            {product.title}
-          </h3>
+            {onPriceAlertClick && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onPriceAlertClick(product);
+                }}
+                className="w-9 h-9 rounded-xl bg-white/5 hover:bg-amber-600/85 border border-white/15 flex items-center justify-center text-slate-300 hover:text-white transition-colors cursor-pointer"
+                aria-label="Track store price drop"
+                title="Track Store Price Alert"
+              >
+                <Bell className="w-4 h-4" />
+              </button>
+            )}
 
-          <p className="font-sans text-xs text-slate-300 mt-1.5 line-clamp-2 leading-relaxed font-normal">
-            {product.tagline}
-          </p>
+            {onShareClick && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onShareClick(product);
+                }}
+                className="w-9 h-9 rounded-xl bg-white/5 hover:bg-teal-600/85 border border-white/15 flex items-center justify-center text-slate-300 hover:text-white transition-colors cursor-pointer"
+                aria-label="Share herb curation"
+                title="Share Curation"
+              >
+                <Share2 className="w-4 h-4" />
+              </button>
+            )}
 
-          {/* Concise 1-Line Traditional Use Note */}
-          <div
-            className="mt-2.5 px-2.5 py-1.5 rounded-xl bg-teal-950/35 border border-teal-500/20 text-[11px] font-sans text-slate-200 flex items-center gap-1.5"
-            title={traditionalUse}
-          >
-            <Sparkles className="w-3 h-3 text-amber-400 shrink-0" />
-            <span className="truncate">
-              <strong className="text-teal-300 font-semibold">Traditional Use: </strong>
-              {traditionalUse}
-            </span>
-          </div>
-
-          {/* Visually Emphasized Lab Purity & Certification Badges Bar with Icon Overlays */}
-          <div className="mt-3 p-2.5 rounded-2xl bg-gradient-to-r from-emerald-950/50 via-[#061527] to-amber-950/40 border border-emerald-500/35 shadow-md flex flex-wrap items-center justify-between gap-1.5">
-            <div className="flex items-center gap-1.5">
-              <span className="w-5 h-5 rounded-lg bg-emerald-500/20 border border-emerald-400/50 flex items-center justify-center shrink-0 shadow-sm">
-                <FlaskConical className="w-3 h-3 text-emerald-400" />
-              </span>
-              <div className="flex flex-col">
-                <span className="text-[10px] font-bold text-emerald-300 font-sans tracking-wide">
-                  Lab-Tested
-                </span>
-                <span className="text-[9px] text-slate-300 font-mono">
-                  {product.knowledge?.specifications?.['Testing'] ? 'Eurofins Tested' : 'ICP-MS Screened'}
-                </span>
-              </div>
-            </div>
-
-            <div className="h-6 w-px bg-white/10 hidden sm:block" />
-
-            <div className="flex items-center gap-1.5">
-              <span className="w-5 h-5 rounded-lg bg-amber-500/20 border border-amber-400/50 flex items-center justify-center shrink-0 shadow-sm">
-                <ShieldCheck className="w-3 h-3 text-amber-400" />
-              </span>
-              <div className="flex flex-col">
-                <span className="text-[10px] font-bold text-amber-300 font-sans tracking-wide">
-                  AYUSH Certified
-                </span>
-                <span className="text-[9px] text-slate-300 font-mono">
-                  GMP Grade A
-                </span>
-              </div>
-            </div>
-
-            <div className="h-6 w-px bg-white/10 hidden sm:block" />
-
-            <div className="flex items-center gap-1.5">
-              <span className="w-5 h-5 rounded-lg bg-teal-500/20 border border-teal-400/50 flex items-center justify-center shrink-0 shadow-sm">
-                <Leaf className="w-3 h-3 text-teal-400" />
-              </span>
-              <div className="flex flex-col">
-                <span className="text-[10px] font-bold text-teal-300 font-sans tracking-wide">
-                  100% Botanical
-                </span>
-                <span className="text-[9px] text-slate-300 font-mono">
-                  Zero Adulterants
-                </span>
-              </div>
-            </div>
-          </div>
-
-
-
-          {/* Key Product Highlight Preview */}
-          <div className="mt-3.5 pt-3 border-t border-white/10 space-y-1.5">
-            {product.knowledge.keyTakeaways.slice(0, 2).map((takeaway, idx) => (
-              <div key={idx} className="flex items-start gap-1.5 text-[11px] font-sans text-slate-300 leading-normal">
-                <span className="text-teal-400 mt-0.5">•</span>
-                <span className="line-clamp-1">{takeaway}</span>
-              </div>
-            ))}
-          </div>
-
-          {/* Compact Pros & Cons Box */}
-          <div className="mt-2.5 pt-2 border-t border-white/10">
-            <ProductProsConsBox
-              pros={product.knowledge?.pros || []}
-              cons={product.knowledge?.cons || []}
-              productTitle={product.title}
-              variant="card"
-            />
+            {(onToggleCompare || onCompareClick) && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (onToggleCompare) {
+                    onToggleCompare(product);
+                  } else if (onCompareClick) {
+                    onCompareClick(product);
+                  }
+                }}
+                className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-all cursor-pointer ${
+                  isCompared
+                    ? 'bg-amber-500 text-slate-950 border-amber-300 shadow-md shadow-amber-500/35 font-bold'
+                    : 'bg-white/5 hover:bg-amber-600/85 border-white/15 text-slate-300 hover:text-white'
+                }`}
+                aria-label={isCompared ? 'Remove from comparison' : 'Compare side-by-side'}
+                title={isCompared ? 'Selected for comparison' : 'Compare side-by-side'}
+              >
+                <Scale className="w-4 h-4" />
+              </button>
+            )}
           </div>
         </div>
 
-        {/* Footer: Merchant Availability & Compliance Action Buttons */}
-        <div className="pt-3 border-t border-white/10 space-y-3">
-          <div className="flex items-center justify-between gap-2">
-            <div>
-              <div className="flex items-center gap-1.5 text-xs font-sans font-semibold text-emerald-400">
-                <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                <span>Live Pricing on Store</span>
+        {/* Product Body — Zero CSS text truncation so complete sentences are readable on mobile */}
+        <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-4">
+          <div>
+            {/* Sourcing & Origin Row (No raw affiliate tag badges exposed) */}
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-sans text-slate-400 mb-2">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="text-amber-400 font-semibold uppercase tracking-wider text-[10px] flex items-center gap-1">
+                  {product.originFlag && <span>{product.originFlag}</span>}
+                  <span>Origin: {product.originCountry}</span>
+                </span>
+                <span className="text-slate-600">·</span>
+                <span className="text-slate-300 text-[10.5px] font-medium">
+                  {product.merchantName}
+                </span>
               </div>
-              <div className="flex items-center gap-1 text-[10px] font-sans text-slate-400 mt-0.5">
-                <span>COA Lab Verified</span>
-                {product.merchantAlternatives && product.merchantAlternatives.length > 1 && (
-                  <span className="text-[10px] text-gray-400 flex items-center gap-0.5 tabular-nums">
-                    · <Layers className="w-2.5 h-2.5" /> Amazon & iHerb
-                  </span>
+
+              {product.worldwideExpress && (
+                <span className="text-[10px] font-sans font-medium text-teal-300 flex items-center gap-1">
+                  <Globe className="w-3 h-3 text-teal-400 shrink-0" />
+                  <span>Global Stores</span>
+                </span>
+              )}
+            </div>
+
+            {/* Full Editorial Product Title (no line-clamp) */}
+            <h3
+              onClick={handleKnowledgeClick}
+              className="font-product-title text-slate-50 text-base sm:text-lg hover:text-amber-300 transition-colors cursor-pointer leading-[1.3] tracking-[-0.018em]"
+            >
+              {product.title}
+            </h3>
+
+            {/* Full Concise Summary (no line-clamp) */}
+            <p className="font-sans text-xs text-slate-300 mt-2 leading-relaxed font-normal">
+              {product.tagline}
+            </p>
+
+            {/* Full Traditional Use Note (no truncate) */}
+            <div className="mt-3 px-3 py-2 rounded-xl bg-teal-950/40 border border-teal-500/25 text-[11.5px] font-sans text-slate-200 flex items-start gap-2 leading-relaxed">
+              <Sparkles className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
+              <span>
+                <strong className="text-teal-300 font-semibold">Traditional Use: </strong>
+                {traditionalUse}
+              </span>
+            </div>
+
+            {/* Honest Buyer Quality Guidance Bar (replaces unverified absolutes) */}
+            <div className="mt-3 p-2.5 rounded-2xl bg-gradient-to-r from-emerald-950/40 via-[#061527] to-amber-950/35 border border-emerald-500/25 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5">
+                <span className="w-5 h-5 rounded-lg bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center shrink-0">
+                  <FlaskConical className="w-3 h-3 text-emerald-400" />
+                </span>
+                <span className="text-[10.5px] font-medium text-emerald-200 font-sans">
+                  Check 3rd-Party COA
+                </span>
+              </div>
+
+              <div className="flex items-center gap-1.5">
+                <span className="w-5 h-5 rounded-lg bg-amber-500/15 border border-amber-400/40 flex items-center justify-center shrink-0">
+                  <ShieldCheck className="w-3 h-3 text-amber-400" />
+                </span>
+                <span className="text-[10.5px] font-medium text-amber-200 font-sans">
+                  Verify Organic &amp; GMP on Store
+                </span>
+              </div>
+            </div>
+
+            {/* Key Buyer Notes (complete sentences, zero line-clamp) */}
+            <div className="mt-3.5 pt-3 border-t border-white/10 space-y-2">
+              {product.knowledge.keyTakeaways.slice(0, 2).map((takeaway, idx) => (
+                <div
+                  key={idx}
+                  className="flex items-start gap-2 text-[11.5px] font-sans text-slate-300 leading-relaxed"
+                >
+                  <span className="text-teal-400 mt-0.5 shrink-0">•</span>
+                  <span>{takeaway}</span>
+                </div>
+              ))}
+            </div>
+
+            {/* Honest Pros & Cons Box (complete text, zero truncation) */}
+            <div className="mt-3 pt-2.5 border-t border-white/10">
+              <ProductProsConsBox
+                pros={product.knowledge?.pros || []}
+                cons={product.knowledge?.cons || []}
+                productTitle={product.title}
+                variant="card"
+              />
+            </div>
+          </div>
+
+          {/* Footer: Live Store Availability, CTAs & Clear Affiliate Disclosure */}
+          <div className="pt-3 border-t border-white/10 space-y-3">
+            <div className="flex items-center justify-between gap-2 flex-wrap">
+              <div>
+                <div className="flex items-center gap-1.5 text-xs font-sans font-semibold text-emerald-400">
+                  <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                  <span>Live Pricing on Store</span>
+                </div>
+                <div className="flex items-center gap-1 text-[10.5px] font-sans text-slate-400 mt-0.5">
+                  <span>Verify certifications &amp; reviews on merchant page</span>
+                  {product.merchantAlternatives && product.merchantAlternatives.length > 1 && (
+                    <span className="text-[10px] text-slate-400 inline-flex items-center gap-0.5">
+                      · <Layers className="w-2.5 h-2.5" /> Amazon &amp; iHerb
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  id={`read-knowledge-btn-${product.id}`}
+                  onClick={handleKnowledgeClick}
+                  className="text-xs font-bold font-sans uppercase tracking-wider text-teal-400 hover:text-teal-300 underline decoration-teal-500/40 underline-offset-4 cursor-pointer transition-colors"
+                >
+                  Guide
+                </button>
+
+                {onCompareClick && (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onCompareClick(product);
+                    }}
+                    className="text-xs font-bold font-sans uppercase tracking-wider text-amber-400 hover:text-amber-300 underline decoration-amber-500/40 underline-offset-4 cursor-pointer transition-colors flex items-center gap-1"
+                    title="Compare side-by-side with another herb"
+                  >
+                    <Scale className="w-3 h-3" />
+                    <span>Compare</span>
+                  </button>
                 )}
               </div>
             </div>
 
-            {/* Upvote & Guide */}
-            <div className="flex items-center gap-2">
-              <button
-                onClick={handleUpvote}
-                className={`px-2 py-1 rounded-lg text-[10px] font-bold font-sans flex items-center gap-1 border transition-colors cursor-pointer tabular-nums ${
-                  hasVoted
-                    ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
-                    : 'bg-white/5 text-gray-400 hover:text-white border-white/10'
-                }`}
-                title="Vote as verified working curation"
-              >
-                <ThumbsUp className="w-3 h-3" />
-                <span>{upvotes}</span>
-              </button>
+            {/* Affiliate Disclosure directly above CTA buttons */}
+            <p className="text-[10.5px] text-slate-300/90 font-sans leading-relaxed bg-white/[0.03] border border-white/10 rounded-xl px-2.5 py-2">
+              Affiliate Disclosure: As an Amazon Associate, I earn from qualifying purchases. We may also earn a commission from iHerb links at no extra cost to you.
+            </p>
 
-              <button
-                id={`read-knowledge-btn-${product.id}`}
-                onClick={handleKnowledgeClick}
-                className="text-xs font-bold font-sans uppercase tracking-wider text-teal-400 hover:text-teal-300 underline decoration-teal-500/40 underline-offset-4 cursor-pointer transition-colors"
+            {/* Primary Action CTAs: Amazon + iHerb */}
+            {isOutOfStock ? (
+              <div
+                id={`buy-deal-btn-disabled-${product.id}`}
+                role="button"
+                aria-disabled="true"
+                className="w-full font-sans font-bold text-xs py-2.5 px-3 rounded-xl bg-slate-900/90 border border-rose-500/30 text-rose-300/80 opacity-70 cursor-not-allowed select-none flex items-center justify-center gap-2 text-center"
               >
-                Guide
-              </button>
-
-              {onCompareClick && (
-                <button
+                <Ban className="w-4 h-4 text-rose-400 shrink-0" />
+                <span>Out of Stock · Temporarily Unavailable</span>
+              </div>
+            ) : (
+              <div className="space-y-2">
+                <a
+                  id={`buy-deal-btn-amazon-${product.id}`}
+                  href={amazonUrl}
                   onClick={(e) => {
-                    e.stopPropagation();
-                    onCompareClick(product);
+                    e.preventDefault();
+                    onBuyClick({
+                      ...product,
+                      affiliateUrl: amazonUrl,
+                      merchantName: currency === 'INR' ? 'Amazon.in' : 'Amazon',
+                    });
                   }}
-                  className="text-xs font-bold font-sans uppercase tracking-wider text-amber-400 hover:text-amber-300 underline decoration-amber-500/40 underline-offset-4 cursor-pointer transition-colors flex items-center gap-1"
-                  title="Compare side-by-side with another product"
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                  className="w-full font-sans font-black text-xs py-2.5 px-3 rounded-xl transition-all duration-200 flex items-center justify-center gap-2 group/btn tracking-wide cursor-pointer border text-center bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:brightness-110 active:scale-[0.98] text-slate-950 shadow-md shadow-amber-500/20 border-amber-300/40"
+                  title="Check live store pricing on Amazon"
                 >
-                  <Scale className="w-3 h-3" />
-                  <span>Compare</span>
-                </button>
-              )}
-            </div>
+                  <ShoppingBag className="w-3.5 h-3.5 group-hover/btn:scale-110 transition-transform shrink-0" />
+                  <span>Check Price on Amazon →</span>
+                </a>
+
+                <a
+                  id={`buy-deal-btn-iherb-${product.id}`}
+                  href={iherbUrl}
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                  className="w-full font-sans font-bold text-xs py-2.5 px-3 rounded-xl transition-all duration-200 flex items-center justify-center gap-2 group/btn tracking-wide cursor-pointer border text-center bg-teal-500/15 hover:bg-teal-500/25 active:scale-[0.98] text-teal-200 border-teal-500/35 hover:border-teal-400/50 shadow-sm"
+                  title="View product availability and pricing on iHerb"
+                >
+                  <Globe className="w-3.5 h-3.5 text-teal-400 shrink-0" />
+                  <span>View on iHerb →</span>
+                  <ExternalLink className="w-3 h-3 opacity-80 shrink-0" />
+                </a>
+              </div>
+            )}
+
+            <p className="text-[10px] text-center text-slate-400 font-sans leading-normal pt-0.5 px-1">
+              Traditional Ayurvedic use only, not medical advice.
+            </p>
           </div>
-
-          {/* Primary Action CTAs: Amazon + iHerb */}
-          {product.inStock === false || product.skuSyncStatus === 'out_of_stock' ? (
-            <div
-              id={`buy-deal-btn-disabled-${product.id}`}
-              role="button"
-              aria-disabled="true"
-              className="w-full font-sans font-bold text-xs py-2.5 px-3 rounded-xl bg-slate-900/90 border border-rose-500/30 text-rose-300/80 opacity-70 cursor-not-allowed select-none flex items-center justify-center gap-2 text-center"
-              title="Amazon Inventory Alert: This SKU is currently out of stock."
-            >
-              <Ban className="w-4 h-4 text-rose-400 shrink-0" />
-              <span>Out of Stock · Temporarily Unavailable</span>
-            </div>
-          ) : (
-            <div className="space-y-2">
-              <a
-                id={`buy-deal-btn-amazon-${product.id}`}
-                href={amazonUrl}
-                onClick={(e) => {
-                  e.preventDefault();
-                  onBuyClick({
-                    ...product,
-                    affiliateUrl: amazonUrl,
-                    merchantName: currency === 'INR' ? 'Amazon.in' : 'Amazon',
-                  });
-                }}
-                target="_blank"
-                rel="noopener noreferrer nofollow"
-                className="w-full font-sans font-black text-xs py-2.5 px-3 rounded-xl transition-all duration-200 flex items-center justify-center gap-2 group/btn tracking-wide cursor-pointer border text-center bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:brightness-110 active:scale-[0.98] text-slate-950 shadow-md shadow-amber-500/20 border-amber-300/40"
-                title={`Check Live Price on Amazon (${currency === 'INR' ? 'Tag: barhiselect0a-21' : 'Tag: barhiselectus-20'})`}
-              >
-                <ShoppingBag className="w-3.5 h-3.5 group-hover/btn:scale-110 transition-transform shrink-0" />
-                <span>Check Price on Amazon →</span>
-              </a>
-
-              <a
-                id={`buy-deal-btn-iherb-${product.id}`}
-                href={iherbUrl}
-                target="_blank"
-                rel="noopener noreferrer nofollow"
-                className="w-full font-sans font-bold text-xs py-2.5 px-3 rounded-xl transition-all duration-200 flex items-center justify-center gap-2 group/btn tracking-wide cursor-pointer border text-center bg-teal-500/15 hover:bg-teal-500/25 active:scale-[0.98] text-teal-200 border-teal-500/35 hover:border-teal-400/50 shadow-sm"
-                title="View product availability and pricing on iHerb"
-              >
-                <Globe className="w-3.5 h-3.5 text-teal-400 shrink-0" />
-                <span>View on iHerb →</span>
-                <ExternalLink className="w-3 h-3 opacity-80 shrink-0" />
-              </a>
-            </div>
-          )}
-
-          {/* Statutory Affiliate & Wellness Disclosure */}
-          <p className="text-[9.5px] text-center text-slate-400 font-sans leading-normal pt-1 px-1">
-            Traditional Ayurvedic use only, not medical advice. Live store prices verified at checkout.
-          </p>
         </div>
-      </div>
       </div>
     </motion.div>
   );

@@ -41,33 +41,33 @@ export const BuyingGuideFaqSection: React.FC<BuyingGuideFaqSectionProps> = ({
       category: 'Verification & Security',
     },
     {
-      question: 'What is the Amazon Associates statutory disclosure and how do affiliate commissions work?',
+      question: 'What is the Amazon Associates & iHerb affiliate disclosure?',
       answer:
-        'BarhiSelect.in is a participant in the Amazon Services LLC Associates Program and international affiliate networks. As an Amazon Associate, we earn from qualifying purchases at zero added cost to you. Product prices, coupons, and discounts are identical whether you visit through our curated links or directly. In fact, our negotiated coupon codes frequently grant additional discounts beyond standard retail prices.',
+        'Affiliate Disclosure: As an Amazon Associate, I earn from qualifying purchases. We may also earn a commission from iHerb links at no extra cost to you. Product prices and discounts are always determined live by the merchant at checkout.',
       category: 'Affiliate Transparency',
     },
     {
-      question: 'How do multi-currency conversions and live forex price tracking operate?',
+      question: 'How should buyers check store prices and shipping across regions?',
       answer:
-        'Our real-time forex pricing engine supports USD ($), INR (₹), EUR (€), GBP (£), AED (د.إ), and JPY (¥). We calculate live currency conversions using interbank mid-market exchange rates, factoring in regional shipping and pre-cleared customs so international buyers see exact localized price comparisons without hidden surprises at checkout.',
+        'Select your preferred store region or currency in the top bar and click Check Price on Amazon or View on iHerb to see real-time pricing, local taxes, and delivery estimates directly on the official retailer checkout page.',
       category: 'Currency & Pricing',
     },
     {
-      question: 'How does the Product Comparison tool work (Product A vs B vs C)?',
+      question: 'How does the Product Comparison tool work (Product A vs B)?',
       answer:
-        'Our Side-by-Side Comparison engine allows buyers to pit flagship products directly against each other. It compares live prices, buyer scores, authentic pros and cons, manufacturer warranties, weight, electrical voltage specs, and editorial "Best For" recommendations so you can make confident, informed purchasing decisions.',
+        'Our Side-by-Side Comparison engine lets you compare two Ayurvedic formulations side-by-side—highlighting Dosha balance, traditional use, key ingredients, and honest trade-offs so you can research before visiting the store.',
       category: 'Comparison Tools',
     },
     {
-      question: 'How are international customs, duties, and global express shipping handled?',
+      question: 'How are international customs, duties, and shipping handled?',
       answer:
-        'Products marked with "Customs Pre-Cleared · Global Express" (DDP - Delivered Duty Paid) have all import taxes and brokerage fees pre-calculated at merchant checkout. You will not receive unexpected tariff bills at your doorstep. For standard cross-border items, our product dossiers provide exact voltage/plug compatibility guides.',
+        'Import duties, taxes, and shipping timelines are calculated transparently by Amazon or iHerb during checkout based on your delivery address. Always verify seller dispatch terms on the store page.',
       category: 'Shipping & Logistics',
     },
     {
-      question: 'What does the "Editor’s Choice" benchmark and "Buyer Score" mean?',
+      question: 'How should I evaluate purity, organic status, and lab reports?',
       answer:
-        'The "Editor’s Choice" badge is awarded only to products that achieve a minimum 4.7/5.0 verified buyer score, have under 1.5% global return rates, and offer unmatched price-to-performance value within their category. All reviews are aggregated across thousands of verified international purchase logs.',
+        'We encourage buyers to verify third-party Certificates of Analysis (COAs), organic certifications, and GMP credentials directly on the brand’s product page before purchasing. Information here is for educational purposes only, not medical advice.',
       category: 'Curated Quality',
     },
     {
@@ -243,15 +243,12 @@ export const BuyingGuideFaqSection: React.FC<BuyingGuideFaqSectionProps> = ({
                     ))}
                   </tr>
 
-                  {/* Buyer Rating */}
+                  {/* Traditional Use */}
                   <tr className="hover:bg-white/[0.02]">
-                    <td className="py-3 px-4 font-mono font-bold text-slate-400">Buyer Score</td>
+                    <td className="py-3 px-4 font-mono font-bold text-slate-400">Traditional Use</td>
                     {showcaseProducts.map((p) => (
-                      <td key={p.id} className="py-3 px-4">
-                        <span className="text-amber-400 font-bold">★ {p.rating}</span>
-                        <span className="text-[10px] text-slate-400 ml-1">
-                          ({p.reviewCount.toLocaleString()} reviews)
-                        </span>
+                      <td key={p.id} className="py-3 px-4 text-[11px] text-slate-200 leading-relaxed">
+                        {p.traditionalUse || 'Follow label directions with warm water'}
                       </td>
                     ))}
                   </tr>
@@ -327,10 +324,10 @@ export const BuyingGuideFaqSection: React.FC<BuyingGuideFaqSectionProps> = ({
               <Zap className="w-4 h-4" />
             </div>
             <h4 className="text-xs font-bold uppercase tracking-wider text-white font-mono">
-              1. AYUSH & Herb Purity
+              1. Verify Purity &amp; GMP
             </h4>
             <p className="text-xs text-slate-400 leading-relaxed">
-              We exclusively list botanicals verified by AYUSH GMP certifications, USDA Organic audits, and traditional classical Shastric extraction processes with zero synthetic additives.
+              Check the merchant listing for organic certifications, GMP manufacturing standards, and whole-root or resin transparency without hidden fillers.
             </p>
           </motion.div>
 
@@ -350,10 +347,10 @@ export const BuyingGuideFaqSection: React.FC<BuyingGuideFaqSectionProps> = ({
               <ShieldCheck className="w-4 h-4" />
             </div>
             <h4 className="text-xs font-bold uppercase tracking-wider text-white font-mono">
-              2. Heavy Metal Screened
+              2. Look for COA Reports
             </h4>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Every batch undergoes Eurofins or NABL-accredited laboratory testing for lead, arsenic, mercury, and cadmium to ensure 100% international food-safety compliance.
+              Prefer brands that share current third-party Certificates of Analysis (COAs) screening for heavy metals and microbial contaminants.
             </p>
           </motion.div>
 
@@ -373,10 +370,10 @@ export const BuyingGuideFaqSection: React.FC<BuyingGuideFaqSectionProps> = ({
               <Globe className="w-4 h-4" />
             </div>
             <h4 className="text-xs font-bold uppercase tracking-wider text-white font-mono">
-              3. USA & Global Dispatch
+              3. Global Storefronts
             </h4>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Verified Amazon Prime fulfillment across USA, UAE, UK, Canada, Australia and India ensures tamper-evident packaging and authentic direct batch fulfillment.
+              Direct links to Amazon and iHerb let global buyers check live stock, regional pricing, and seller details at checkout.
             </p>
           </motion.div>
 
@@ -396,10 +393,10 @@ export const BuyingGuideFaqSection: React.FC<BuyingGuideFaqSectionProps> = ({
               <Truck className="w-4 h-4" />
             </div>
             <h4 className="text-xs font-bold uppercase tracking-wider text-white font-mono">
-              4. Standardized Actives
+              4. Check Active Standardization
             </h4>
             <p className="text-xs text-slate-400 leading-relaxed">
-              We benchmark active therapeutic compounds: 85%+ Fulvic Acid in Shilajit, 5% withanolides in Ashwagandha, and 95% standardized curcuminoids with BioPerine in Turmeric.
+              Review supplement facts panels for clear active standardization—such as fulvic acid in Shilajit, root-only KSM-66 Ashwagandha, or curcuminoids with black pepper.
             </p>
           </motion.div>
         </motion.div>

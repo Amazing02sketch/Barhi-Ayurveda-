@@ -1,5 +1,6 @@
 import { AyurvedicCategory, DoshaType, Product, WellnessGoal } from '../types';
 import { getIherbLink } from '../../lib/affiliate.js';
+import { getHerbImageForCategory } from '../data/herbImages';
 
 export const AYURVEDIC_DOSHA_DEFAULTS: Record<
   AyurvedicCategory,
@@ -138,8 +139,12 @@ export function getProductIherbUrl(product: Product): string {
 
 export function normalizeProductMetadata(product: Product): Product {
   const defaults = AYURVEDIC_DOSHA_DEFAULTS[product.category];
+  const hasLegacyUnsplash =
+    !product.imageUrl || product.imageUrl.includes('images.unsplash.com');
+
   return {
     ...product,
+    imageUrl: hasLegacyUnsplash ? getHerbImageForCategory(product.category) : product.imageUrl,
     doshaBadge: product.doshaBadge || defaults?.doshaBadge || 'Tridoshic – All Doshas',
     traditionalUse:
       product.traditionalUse ||
