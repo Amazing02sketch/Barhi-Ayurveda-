@@ -625,4 +625,1486 @@
         <div class="brand-mark" aria-label="Barhi Select Peacock Logo">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="10 4 100 98" fill="none" role="img" aria-hidden="true">
             <defs>
-              <linearGradient id="barhiPeacockGradHeader" x1="8%" y1="
+              <linearGradient id="barhiPeacockGradHeader" x1="8%" y1="68%" x2="96%" y2="30%">
+                <stop offset="0%" stop-color="#1E5AA8" />
+                <stop offset="50%" stop-color="#14969E" />
+                <stop offset="100%" stop-color="#3BB273" />
+              </linearGradient>
+            </defs>
+            <g stroke="url(#barhiPeacockGradHeader)" stroke-width="3.9" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <path d="M32 23 C28 19 27 16 28 14" />
+              <path d="M34 22 C35 17 36 14 35 11" />
+              <path d="M36 23 C40 19 43 17 44 15" />
+              <path d="M24 33 C25 26 30 23 36 24 C43 25 47 32 45 41 C43 49 38 56 39 66" />
+              <path d="M25 35 C29 37 33 36 35 34 C38 38 37 44 31 51 C22 61 19 73 25 84 C32 95 49 98 62 91" />
+              <path d="M33 67 C28 73 29 84 39 90 C50 96 67 96 81 86" />
+              <path d="M36 65 C43 58 55 60 64 70 C72 79 84 84 96 76" />
+              <path d="M39 71 C46 66 55 68 63 76 C71 84 82 87 93 83" />
+              <path d="M55 62 C47 45 48 22 60 8 C72 20 74 43 58 63" />
+              <path d="M58 62 C59 42 68 23 83 16 C88 33 81 51 60 64" />
+              <path d="M60 65 C69 47 82 36 98 35 C97 50 86 62 62 68" />
+              <path d="M62 68 C75 56 89 52 103 58 C97 71 84 78 63 72" />
+              <path d="M61 73 C77 70 91 73 100 84 C88 95 70 97 54 91" />
+            </g>
+            <g fill="url(#barhiPeacockGradHeader)">
+              <path d="M25 30 L16 36 L26 36 Z" />
+              <path d="M27 30 Q31 28 35 30 Q31 33 27 30 Z" />
+              <circle cx="28" cy="14" r="2.3" />
+              <circle cx="35" cy="11" r="2.4" />
+              <circle cx="44" cy="15" r="2.3" />
+              <path fill-rule="evenodd" d="M60 19 C65 25 65 34 60 36 C55 34 55 25 60 19 Z M60 27 C62 30 62 34 60 36 C58 34 58 30 60 27 Z" />
+              <path fill-rule="evenodd" d="M76 28 C79 34 77 42 72 43 C68 40 70 32 76 28 Z M73 35 C74 38 73 41 71 43 C69 41 70 37 73 35 Z" />
+              <path fill-rule="evenodd" d="M88 44 C88 51 83 57 78 56 C76 52 81 45 88 44 Z M82 50 C82 53 80 56 77 56 C76 54 79 50 82 50 Z" />
+              <path fill-rule="evenodd" d="M91 63 C89 69 83 73 79 71 C78 67 84 62 91 63 Z M84 67 C83 69 81 71 78 71 C78 69 81 66 84 67 Z" />
+              <path fill-rule="evenodd" d="M88 80 C84 86 78 88 74 85 C75 81 82 78 88 80 Z M81 82 C79 84 77 86 74 85 C75 83 78 81 81 82 Z" />
+            </g>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <h1>Barhi Social Studio</h1>
+          <p>7-Platform AI Generator • 1-Tap Share to Your Accounts</p>
+        </div>
+      </div>
+
+      <div class="api-bar">
+        <div class="api-input-wrap">
+          <input type="password" id="geminiApiKey" placeholder="Paste Gemini API Key..." autocomplete="off" />
+          <button type="button" class="icon-btn-inline" id="toggleApiKeyVis" title="Show/Hide API Key">👁</button>
+        </div>
+        <select id="geminiModelSelect" aria-label="Select Gemini Model" title="Select Gemini Model">
+          <option value="gemini-3.5-flash-lite" selected>gemini-3.5-flash-lite</option>
+          <option value="gemini-3.5-flash">gemini-3.5-flash</option>
+          <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+        </select>
+        <span id="apiStatusPill" class="status-pill missing">● Key Required</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="studio-grid">
+
+      <!-- LEFT COLUMN: Step 1 Setup + Step 2 Active Platform Editor -->
+      <div style="display:flex; flex-direction:column; gap:20px;">
+
+        <!-- Step 1: Herb, Link & 1-Click All-Platform AI Writer -->
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <div class="step-badge">1</div>
+              <div>
+                <h2>Product, Link &amp; AI Writer</h2>
+                <div class="card-subtitle">Pick a Barhi Select herb once → generate all 7 social posts together</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="herbPreset">Barhi Select Herb / Offer</label>
+              <select id="herbPreset">
+                <option value="Ashwagandha">Ashwagandha</option>
+                <option value="Shilajit">Shilajit</option>
+                <option value="Triphala">Triphala</option>
+                <option value="Brahmi">Brahmi</option>
+                <option value="Neem">Neem</option>
+                <option value="Shatavari">Shatavari</option>
+                <option value="Tulsi">Tulsi</option>
+                <option value="Moringa">Moringa</option>
+                <option value="Turmeric">Turmeric</option>
+                <option value="Giloy">Giloy</option>
+                <option value="Chyawanprash">Chyawanprash</option>
+                <option value="Find Your Dosha Quiz">Find Your Dosha Quiz</option>
+                <option value="Custom Product">Custom Product</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="productName">Product Name</label>
+              <input type="text" id="productName" value="Ashwagandha" placeholder="Enter product name" />
+            </div>
+
+            <div class="field full">
+              <div class="field-label-row">
+                <label for="destinationLink">Destination Link (Barhi Site URL or Full Uncloaked Affiliate Link)</label>
+                <div style="display:flex; gap:6px;">
+                  <button type="button" id="useBarhiSiteBtn" class="chip-btn">Use Barhi URL</button>
+                  <button type="button" id="copyLinkBtn" class="chip-btn">📋 Copy Link</button>
+                </div>
+              </div>
+              <input type="url" id="destinationLink" value="https://barhi-ayurveda.canvaslinenstudio.workers.dev/" placeholder="https://barhi-ayurveda.canvaslinenstudio.workers.dev/" />
+              <div id="shortenerWarning" class="alert danger hidden">
+                <span>⚠️</span>
+                <span id="shortenerWarningText"></span>
+              </div>
+            </div>
+
+            <div class="field full">
+              <label>Content Angle</label>
+              <div class="angle-pills" id="anglePills">
+                <button type="button" class="angle-pill active" data-angle="Buying Guide">Buying Guide</button>
+                <button type="button" class="angle-pill" data-angle="Key Benefits">Key Benefits</button>
+                <button type="button" class="angle-pill" data-angle="Traditional Use">Traditional Use</button>
+                <button type="button" class="angle-pill" data-angle="Comparison">Comparison</button>
+                <button type="button" class="angle-pill" data-angle="Quick Checklist">Quick Checklist</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="ai-cta-wrap">
+            <button type="button" id="autoWriteBtn" class="btn btn-gold btn-block" style="min-height:52px; font-size:15.5px;">
+              <span id="autoWriteBtnIcon">✨</span>
+              <span id="autoWriteBtnText">Auto-Write All 7 Platforms</span>
+            </button>
+            <div class="helper-text" style="text-align:center;">
+              Powered by <strong id="activeModelLabel">gemini-3.5-flash-lite</strong> • Writes tailored, compliant captions for Pinterest, Instagram Post, Instagram Story, Facebook, X, LinkedIn &amp; Threads in 1 click.
+            </div>
+          </div>
+        </section>
+
+        <!-- Step 2: Graphic Overlay & Selected Platform Caption Editor -->
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <div class="step-badge">2</div>
+              <div>
+                <h2>Graphic Text &amp; Caption Editor</h2>
+                <div class="card-subtitle">Edit graphic overlay &amp; fine-tune each platform's caption</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid" style="margin-bottom:16px;">
+            <div class="field">
+              <label for="overlayHeadline">Graphic Headline (4–7 bold words, zero prices)</label>
+              <input type="text" id="overlayHeadline" value="Calm Stress Naturally With Ashwagandha" />
+            </div>
+            <div class="field">
+              <label for="overlaySubtext">Graphic Subtext (5–8 words on main benefit)</label>
+              <input type="text" id="overlaySubtext" value="Traditional Ayurvedic adaptogen for restful daily balance" />
+            </div>
+          </div>
+
+          <!-- Platform Switcher Tabs -->
+          <div class="platform-tabs" id="editorPlatformTabs"></div>
+
+          <!-- Pinterest-only SEO Title & Keywords -->
+          <div id="pinterestExtraFields" class="form-grid" style="margin-bottom:12px;">
+            <div class="field full">
+              <div class="field-label-row">
+                <label for="pinterestTitle">Pinterest SEO Title (100 max)</label>
+                <span id="pinTitleCounter" class="char-counter">0 / 100</span>
+              </div>
+              <input type="text" id="pinterestTitle" placeholder="SEO Pinterest title under 100 characters" />
+            </div>
+            <div class="field full">
+              <label for="pinterestKeywords">Pinterest Search Keywords (5 comma-separated)</label>
+              <input type="text" id="pinterestKeywords" placeholder="ashwagandha benefits, ayurvedic herbs, stress support, buying guide, wellness" />
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label-row">
+              <label id="activeCaptionLabel" for="activePlatformCaption">Pinterest Caption</label>
+              <span id="activeCaptionCounter" class="char-counter">0 / 500</span>
+            </div>
+            <textarea id="activePlatformCaption" placeholder="Tap 'Auto-Write All 7 Platforms' above or type your caption here..."></textarea>
+            <div id="platformTipBox" class="alert info" style="margin-top:6px;">
+              <span>💡</span>
+              <span id="platformTipText">Tip will appear here.</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: Step 3 Live Adaptive Graphic Preview -->
+      <aside class="preview-sticky">
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <div class="step-badge">3</div>
+              <div>
+                <h2>Live Graphic Preview</h2>
+                <div class="card-subtitle">
+                  <span id="previewPlatformBadge" style="color:var(--teal-300); font-weight:700;">Pinterest (1000×1500)</span>
+                  • <span id="templateLabel" style="color:var(--gold-300); font-weight:600;">Style 1: Luxe Editorial</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="canvas-stage">
+            <canvas id="socialCanvas" width="1000" height="1500"></canvas>
+          </div>
+
+          <div class="local-photo-bar">
+            <span>📸 Photo: <strong id="photoSourceLabel" style="color:var(--teal-300);">Barhi Gold Botanical</strong></span>
+            <div style="display:flex; gap:6px;">
+              <label for="localImageInput" class="btn btn-ghost btn-sm" style="margin:0; cursor:pointer;">Choose Photo</label>
+              <button type="button" id="clearLocalPhotoBtn" class="btn btn-ghost btn-sm hidden">Clear</button>
+              <input type="file" id="localImageInput" accept="image/jpeg,image/png,image/webp" class="hidden" />
+            </div>
+          </div>
+
+          <div class="preview-actions">
+            <button type="button" id="switchStyleBtn" class="btn btn-outline">
+              🎨 Switch Style (3)
+            </button>
+            <button type="button" id="shareCurrentBtn" class="btn btn-gold">
+              📤 Share &amp; Copy Now
+            </button>
+          </div>
+
+          <div class="helper-text" style="text-align:center; margin-top:10px;">
+            Tapping <strong>Share &amp; Copy</strong> copies the caption &amp; opens your phone/iPad Share menu with the exact-sized PNG attached.
+          </div>
+        </section>
+      </aside>
+
+    </div>
+
+    <!-- Step 4: One-by-One 7-Platform Publishing Hub -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title-group">
+          <div class="step-badge">4</div>
+          <div>
+            <h2>Publish One-by-One Hub (All 7 Accounts)</h2>
+            <div class="card-subtitle">Tap <strong>Share &amp; Copy</strong> on each card → pick the app → Paste caption → Post!</div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span id="postedProgressPill" class="status-pill">0 / 7 Posted</span>
+          <button type="button" id="resetChecklistBtn" class="btn btn-ghost btn-sm">Reset Checklist</button>
+        </div>
+      </div>
+
+      <div id="publishGrid" class="publish-grid"></div>
+    </section>
+  </main>
+
+  <footer class="studio-footer">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="10 4 100 98" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="barhiPeacockGradFooter" x1="8%" y1="68%" x2="96%" y2="30%">
+          <stop offset="0%" stop-color="#1E5AA8" />
+          <stop offset="50%" stop-color="#14969E" />
+          <stop offset="100%" stop-color="#3BB273" />
+        </linearGradient>
+      </defs>
+      <g stroke="url(#barhiPeacockGradFooter)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <path d="M32 23 C28 19 27 16 28 14" />
+        <path d="M34 22 C35 17 36 14 35 11" />
+        <path d="M36 23 C40 19 43 17 44 15" />
+        <path d="M24 33 C25 26 30 23 36 24 C43 25 47 32 45 41 C43 49 38 56 39 66" />
+        <path d="M25 35 C29 37 33 36 35 34 C38 38 37 44 31 51 C22 61 19 73 25 84 C32 95 49 98 62 91" />
+        <path d="M33 67 C28 73 29 84 39 90 C50 96 67 96 81 86" />
+        <path d="M36 65 C43 58 55 60 64 70 C72 79 84 84 96 76" />
+        <path d="M39 71 C46 66 55 68 63 76 C71 84 82 87 93 83" />
+        <path d="M55 62 C47 45 48 22 60 8 C72 20 74 43 58 63" />
+        <path d="M58 62 C59 42 68 23 83 16 C88 33 81 51 60 64" />
+        <path d="M60 65 C69 47 82 36 98 35 C97 50 86 62 62 68" />
+        <path d="M62 68 C75 56 89 52 103 58 C97 71 84 78 63 72" />
+        <path d="M61 73 C77 70 91 73 100 84 C88 95 70 97 54 91" />
+      </g>
+      <g fill="url(#barhiPeacockGradFooter)">
+        <path d="M25 30 L16 36 L26 36 Z" />
+        <path d="M27 30 Q31 28 35 30 Q31 33 27 30 Z" />
+        <circle cx="28" cy="14" r="2.3" />
+        <circle cx="35" cy="11" r="2.4" />
+        <circle cx="44" cy="15" r="2.3" />
+        <path fill-rule="evenodd" d="M60 19 C65 25 65 34 60 36 C55 34 55 25 60 19 Z M60 27 C62 30 62 34 60 36 C58 34 58 30 60 27 Z" />
+        <path fill-rule="evenodd" d="M76 28 C79 34 77 42 72 43 C68 40 70 32 76 28 Z M73 35 C74 38 73 41 71 43 C69 41 70 37 73 35 Z" />
+        <path fill-rule="evenodd" d="M88 44 C88 51 83 57 78 56 C76 52 81 45 88 44 Z M82 50 C82 53 80 56 77 56 C76 54 79 50 82 50 Z" />
+        <path fill-rule="evenodd" d="M91 63 C89 69 83 73 79 71 C78 67 84 62 91 63 Z M84 67 C83 69 81 71 78 71 C78 69 81 66 84 67 Z" />
+        <path fill-rule="evenodd" d="M88 80 C84 86 78 88 74 85 C75 81 82 78 88 80 Z M81 82 C79 84 77 86 74 85 C75 83 78 81 81 82 Z" />
+      </g>
+    </svg>
+    <span>Barhi Select • Barhi Social Studio (100% Free)</span>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    import { GoogleGenAI, Type } from "https://esm.sh/@google/genai";
+
+    const SITE_BASE_URL = "https://barhi-ayurveda.canvaslinenstudio.workers.dev";
+    const DEFAULT_MODEL = "gemini-3.5-flash-lite";
+    const ALLOWED_MODELS = [
+      "gemini-3.5-flash-lite",
+      "gemini-3.5-flash",
+      "gemini-2.5-pro"
+    ];
+
+    const KEYS = {
+      API: "barhi_pin_studio_api_key_v1",
+      MODEL: "barhi_pin_studio_model_v1",
+      SESSION: "barhi_social_studio_session_v1"
+    };
+
+    const BLOCKED_SHORTENERS = ["bit.ly", "tinyurl.com", "a.co", "amzn.to"];
+
+    const PLATFORMS = [
+      { id: "pinterest", name: "Pinterest", icon: "📌", w: 1000, h: 1500, ratioLabel: "2:3 • 1000×1500", maxChars: 500, appendLink: false, tip: "Tap Share & Copy → pick Pinterest → paste the SEO description & paste your Barhi link in the Destination Link field." },
+      { id: "instagram_post", name: "Instagram Post", icon: "📸", w: 1080, h: 1350, ratioLabel: "4:5 • 1080×1350", maxChars: 2200, appendLink: false, tip: "Tap Share & Copy → pick Instagram (Feed) → tap Paste for the full caption & hashtags → Share." },
+      { id: "instagram_story", name: "Instagram Story", icon: "✨", w: 1080, h: 1920, ratioLabel: "9:16 • 1080×1920", maxChars: 280, appendLink: false, tip: "Tap Share & Copy → pick Instagram (Stories) → tap Sticker → Link → paste your Barhi URL." },
+      { id: "facebook", name: "Facebook", icon: "📘", w: 1080, h: 1350, ratioLabel: "4:5 • 1080×1350", maxChars: 2000, appendLink: true, tip: "Caption + your Barhi link are copied together → pick Facebook → Paste → Post." },
+      { id: "x", name: "X (Twitter)", icon: "𝕏", w: 1200, h: 675, ratioLabel: "16:9 • 1200×675", maxChars: 280, appendLink: true, tip: "Widescreen 16:9 card + concise post (under 280 chars) copied → pick X → Paste → Post." },
+      { id: "linkedin", name: "LinkedIn", icon: "💼", w: 1200, h: 1200, ratioLabel: "1:1 • 1200×1200", maxChars: 3000, appendLink: true, tip: "Square 1:1 editorial graphic + professional wellness post copied → pick LinkedIn → Paste → Post." },
+      { id: "threads", name: "Threads", icon: "🧵", w: 1080, h: 1350, ratioLabel: "4:5 • 1080×1350", maxChars: 500, appendLink: true, tip: "Conversational caption (under 500 chars) + Barhi link copied → pick Threads → Paste → Post." }
+    ];
+
+    const PEACOCK_CANVAS_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="156" viewBox="10 4 100 98" fill="none">
+      <defs>
+        <linearGradient id="cGrad" x1="8%" y1="68%" x2="96%" y2="30%">
+          <stop offset="0%" stop-color="#1E5AA8"/>
+          <stop offset="50%" stop-color="#14969E"/>
+          <stop offset="100%" stop-color="#3BB273"/>
+        </linearGradient>
+      </defs>
+      <g stroke="url(#cGrad)" stroke-width="3.9" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <path d="M32 23 C28 19 27 16 28 14"/>
+        <path d="M34 22 C35 17 36 14 35 11"/>
+        <path d="M36 23 C40 19 43 17 44 15"/>
+        <path d="M24 33 C25 26 30 23 36 24 C43 25 47 32 45 41 C43 49 38 56 39 66"/>
+        <path d="M25 35 C29 37 33 36 35 34 C38 38 37 44 31 51 C22 61 19 73 25 84 C32 95 49 98 62 91"/>
+        <path d="M33 67 C28 73 29 84 39 90 C50 96 67 96 81 86"/>
+        <path d="M36 65 C43 58 55 60 64 70 C72 79 84 84 96 76"/>
+        <path d="M39 71 C46 66 55 68 63 76 C71 84 82 87 93 83"/>
+        <path d="M55 62 C47 45 48 22 60 8 C72 20 74 43 58 63"/>
+        <path d="M58 62 C59 42 68 23 83 16 C88 33 81 51 60 64"/>
+        <path d="M60 65 C69 47 82 36 98 35 C97 50 86 62 62 68"/>
+        <path d="M62 68 C75 56 89 52 103 58 C97 71 84 78 63 72"/>
+        <path d="M61 73 C77 70 91 73 100 84 C88 95 70 97 54 91"/>
+      </g>
+      <g fill="url(#cGrad)">
+        <path d="M25 30 L16 36 L26 36 Z"/>
+        <path d="M27 30 Q31 28 35 30 Q31 33 27 30 Z"/>
+        <circle cx="28" cy="14" r="2.3"/>
+        <circle cx="35" cy="11" r="2.4"/>
+        <circle cx="44" cy="15" r="2.3"/>
+        <path fill-rule="evenodd" d="M60 19 C65 25 65 34 60 36 C55 34 55 25 60 19 Z M60 27 C62 30 62 34 60 36 C58 34 58 30 60 27 Z"/>
+        <path fill-rule="evenodd" d="M76 28 C79 34 77 42 72 43 C68 40 70 32 76 28 Z M73 35 C74 38 73 41 71 43 C69 41 70 37 73 35 Z"/>
+        <path fill-rule="evenodd" d="M88 44 C88 51 83 57 78 56 C76 52 81 45 88 44 Z M82 50 C82 53 80 56 77 56 C76 54 79 50 82 50 Z"/>
+        <path fill-rule="evenodd" d="M91 63 C89 69 83 73 79 71 C78 67 84 62 91 63 Z M84 67 C83 69 81 71 78 71 C78 69 81 66 84 67 Z"/>
+        <path fill-rule="evenodd" d="M88 80 C84 86 78 88 74 85 C75 81 82 78 88 80 Z M81 82 C79 84 77 86 74 85 C75 83 78 81 81 82 Z"/>
+      </g>
+    </svg>`;
+
+    const peacockCanvasImg = new Image();
+    let peacockCanvasReady = false;
+    peacockCanvasImg.onload = () => {
+      peacockCanvasReady = true;
+      renderCanvas();
+    };
+    peacockCanvasImg.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(PEACOCK_CANVAS_SVG)}`;
+
+    const HERB_DEFAULTS = {
+      "Ashwagandha": { headline: "Calm Stress Naturally With Ashwagandha", subtext: "Traditional Ayurvedic adaptogen for restful daily balance" },
+      "Shilajit": { headline: "Pure Himalayan Shilajit Buying Guide", subtext: "Mineral-rich resin supporting daily energy and stamina" },
+      "Triphala": { headline: "Gentle Daily Balance With Triphala", subtext: "Three classic superfruits for mindful everyday digestion" },
+      "Brahmi": { headline: "Sharpen Daily Clarity With Brahmi", subtext: "Time-honored Ayurvedic herb for calm mental focus" },
+      "Neem": { headline: "Traditional Neem Cleansing Essentials Guide", subtext: "Revered botanical for natural everyday inner balance" },
+      "Shatavari": { headline: "Nourishing Ayurvedic Support With Shatavari", subtext: "Gentle adaptogenic root crafted for holistic wellness" },
+      "Tulsi": { headline: "Unwind Daily With Sacred Tulsi", subtext: "Aromatic holy basil essentials for peaceful evenings" },
+      "Moringa": { headline: "Plant-Powered Vitality With Moringa Leaf", subtext: "Nutrient-dense green superfood for busy modern days" },
+      "Turmeric": { headline: "How To Choose Quality Turmeric", subtext: "Golden Ayurvedic root for daily kitchen wellness" },
+      "Giloy": { headline: "Seasonal Wellness With Traditional Giloy", subtext: "Classic Ayurvedic herb for year-round vitality" },
+      "Chyawanprash": { headline: "Ancient Ayurvedic Tonic Chyawanprash Guide", subtext: "Traditional herbal jam for nourishing daily rituals" },
+      "Find Your Dosha Quiz": { headline: "Discover Your Unique Ayurvedic Dosha", subtext: "Take the quick quiz for personalized herb picks" },
+      "Custom Product": { headline: "Pure Ayurvedic Herbal Buying Guide", subtext: "Thoughtfully sourced botanicals for everyday wellness" }
+    };
+
+    const TEMPLATE_NAMES = [
+      "Style 1: Luxe Editorial",
+      "Style 2: Full-Bleed Dramatic",
+      "Style 3: Gold Arch Botanical"
+    ];
+
+    const state = {
+      templateIndex: 0,
+      pinAngle: "Buying Guide",
+      activePlatformId: "pinterest",
+      localImg: null,
+      localImgName: "",
+      pinterestTitle: "",
+      pinterestKeywords: "",
+      captions: {
+        pinterest: "",
+        instagram_post: "",
+        instagram_story: "",
+        facebook: "",
+        x: "",
+        linkedin: "",
+        threads: ""
+      },
+      posted: {
+        pinterest: false,
+        instagram_post: false,
+        instagram_story: false,
+        facebook: false,
+        x: false,
+        linkedin: false,
+        threads: false
+      }
+    };
+
+    const els = {
+      apiKey: document.getElementById("geminiApiKey"),
+      toggleApiKeyVis: document.getElementById("toggleApiKeyVis"),
+      modelSelect: document.getElementById("geminiModelSelect"),
+      activeModelLabel: document.getElementById("activeModelLabel"),
+      apiStatusPill: document.getElementById("apiStatusPill"),
+
+      herbPreset: document.getElementById("herbPreset"),
+      productName: document.getElementById("productName"),
+      destinationLink: document.getElementById("destinationLink"),
+      useBarhiSiteBtn: document.getElementById("useBarhiSiteBtn"),
+      copyLinkBtn: document.getElementById("copyLinkBtn"),
+      shortenerWarning: document.getElementById("shortenerWarning"),
+      shortenerWarningText: document.getElementById("shortenerWarningText"),
+      anglePills: document.getElementById("anglePills"),
+
+      autoWriteBtn: document.getElementById("autoWriteBtn"),
+      autoWriteBtnIcon: document.getElementById("autoWriteBtnIcon"),
+      autoWriteBtnText: document.getElementById("autoWriteBtnText"),
+
+      overlayHeadline: document.getElementById("overlayHeadline"),
+      overlaySubtext: document.getElementById("overlaySubtext"),
+      editorPlatformTabs: document.getElementById("editorPlatformTabs"),
+      pinterestExtraFields: document.getElementById("pinterestExtraFields"),
+      pinterestTitle: document.getElementById("pinterestTitle"),
+      pinTitleCounter: document.getElementById("pinTitleCounter"),
+      pinterestKeywords: document.getElementById("pinterestKeywords"),
+      activeCaptionLabel: document.getElementById("activeCaptionLabel"),
+      activeCaptionCounter: document.getElementById("activeCaptionCounter"),
+      activePlatformCaption: document.getElementById("activePlatformCaption"),
+      platformTipText: document.getElementById("platformTipText"),
+
+      socialCanvas: document.getElementById("socialCanvas"),
+      previewPlatformBadge: document.getElementById("previewPlatformBadge"),
+      templateLabel: document.getElementById("templateLabel"),
+      localImageInput: document.getElementById("localImageInput"),
+      clearLocalPhotoBtn: document.getElementById("clearLocalPhotoBtn"),
+      photoSourceLabel: document.getElementById("photoSourceLabel"),
+      switchStyleBtn: document.getElementById("switchStyleBtn"),
+      shareCurrentBtn: document.getElementById("shareCurrentBtn"),
+
+      postedProgressPill: document.getElementById("postedProgressPill"),
+      resetChecklistBtn: document.getElementById("resetChecklistBtn"),
+      publishGrid: document.getElementById("publishGrid"),
+      toast: document.getElementById("toast")
+    };
+
+    const ctx = els.socialCanvas.getContext("2d");
+
+    // ===== Helpers =====
+    let toastTimer = null;
+    function showToast(msg, isError = false) {
+      els.toast.textContent = msg;
+      els.toast.className = "toast show" + (isError ? " error" : "");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => els.toast.classList.remove("show"), 3600);
+    }
+
+    function getPlatform(id) {
+      return PLATFORMS.find((p) => p.id === id) || PLATFORMS[0];
+    }
+
+    function getSelectedModel() {
+      const val = els.modelSelect.value;
+      return ALLOWED_MODELS.includes(val) ? val : DEFAULT_MODEL;
+    }
+
+    function syncSelectedModel() {
+      const model = getSelectedModel();
+      localStorage.setItem(KEYS.MODEL, model);
+      els.activeModelLabel.textContent = model;
+    }
+
+    function slugify(str) {
+      return (str || "barhi-post").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 42) || "barhi-post";
+    }
+
+    function detectBlockedShortener(rawUrl) {
+      const val = (rawUrl || "").trim();
+      if (!val) return null;
+      let host = "";
+      try {
+        const u = new URL(/^https?:\/\//i.test(val) ? val : `https://${val}`);
+        host = u.hostname.toLowerCase().replace(/^www\./, "");
+      } catch {
+        host = val.toLowerCase();
+      }
+      for (const domain of BLOCKED_SHORTENERS) {
+        if (host === domain || host.endsWith("." + domain)) return domain;
+      }
+      return null;
+    }
+
+    function escapeHtml(str) {
+      return (str || "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function copyTextSilent(text) {
+      if (!text) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch {}
+      ta.remove();
+    }
+
+    function getShareableCaption(platformId) {
+      const plat = getPlatform(platformId);
+      const raw = (state.captions[platformId] || "").trim();
+      const link = els.destinationLink.value.trim();
+      if (!raw) return link && plat.appendLink ? link : "";
+      if (plat.appendLink && link && !raw.includes(link)) {
+        const combined = `${raw}\n\n${link}`;
+        if (platformId === "x" && combined.length > 280) {
+          const budget = Math.max(40, 280 - link.length - 3);
+          return `${raw.slice(0, budget).trim()}…\n${link}`;
+        }
+        return combined;
+      }
+      return raw;
+    }
+
+    function saveSession() {
+      localStorage.setItem(KEYS.SESSION, JSON.stringify({
+        herbPreset: els.herbPreset.value,
+        productName: els.productName.value,
+        destinationLink: els.destinationLink.value,
+        pinAngle: state.pinAngle,
+        templateIndex: state.templateIndex,
+        activePlatformId: state.activePlatformId,
+        overlayHeadline: els.overlayHeadline.value,
+        overlaySubtext: els.overlaySubtext.value,
+        pinterestTitle: state.pinterestTitle,
+        pinterestKeywords: state.pinterestKeywords,
+        captions: state.captions,
+        posted: state.posted
+      }));
+    }
+
+    // ===== UI Sync =====
+    function updateApiStatus() {
+      const key = els.apiKey.value.trim();
+      localStorage.setItem(KEYS.API, key);
+      if (key.length > 10) {
+        els.apiStatusPill.textContent = "● Gemini Ready";
+        els.apiStatusPill.classList.remove("missing");
+      } else {
+        els.apiStatusPill.textContent = "● Key Required";
+        els.apiStatusPill.classList.add("missing");
+      }
+    }
+
+    function validateDestinationLink() {
+      const blocked = detectBlockedShortener(els.destinationLink.value);
+      if (blocked) {
+        els.destinationLink.classList.add("is-invalid");
+        els.shortenerWarning.classList.remove("hidden");
+        els.shortenerWarningText.textContent = `Blocked URL shortener detected (${blocked}). Paste your full uncloaked Barhi Ayurveda, Amazon, or iHerb link instead.`;
+        return false;
+      }
+      els.destinationLink.classList.remove("is-invalid");
+      els.shortenerWarning.classList.add("hidden");
+      return true;
+    }
+
+    function renderEditorTabs() {
+      els.editorPlatformTabs.innerHTML = PLATFORMS.map((p) => {
+        const isActive = p.id === state.activePlatformId;
+        const isPosted = Boolean(state.posted[p.id]);
+        return `
+          <button type="button" class="plat-tab ${isActive ? "active" : ""} ${isPosted ? "posted-tab" : ""}" data-plat="${p.id}">
+            <span class="plat-dot"></span>
+            <span>${p.icon} ${p.name}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function syncActiveEditorFields() {
+      const plat = getPlatform(state.activePlatformId);
+      els.pinterestExtraFields.classList.toggle("hidden", plat.id !== "pinterest");
+      els.pinterestTitle.value = state.pinterestTitle;
+      els.pinterestKeywords.value = state.pinterestKeywords;
+      els.activeCaptionLabel.textContent = `${plat.icon} ${plat.name} Caption (${plat.maxChars} max)`;
+      els.activePlatformCaption.value = state.captions[plat.id] || "";
+      els.platformTipText.textContent = plat.tip;
+      els.previewPlatformBadge.textContent = `${plat.name} (${plat.w}×${plat.h})`;
+      updateCharCounters();
+      renderEditorTabs();
+      renderCanvas(plat);
+    }
+
+    function updateCharCounters() {
+      const plat = getPlatform(state.activePlatformId);
+      const tLen = (state.pinterestTitle || "").length;
+      els.pinTitleCounter.textContent = `${tLen} / 100`;
+      els.pinTitleCounter.className = "char-counter" + (tLen > 100 ? " over" : tLen >= 88 ? " near" : "");
+
+      const textVal = state.captions[plat.id] || "";
+      const cLen = textVal.length;
+      els.activeCaptionCounter.textContent = `${cLen} / ${plat.maxChars}`;
+      els.activeCaptionCounter.className = "char-counter" + (cLen > plat.maxChars ? " over" : cLen >= plat.maxChars * 0.9 ? " near" : "");
+      els.activePlatformCaption.classList.toggle("is-invalid", cLen > plat.maxChars);
+    }
+
+    function renderPublishHub() {
+      const postedCount = PLATFORMS.filter((p) => state.posted[p.id]).length;
+      els.postedProgressPill.textContent = `${postedCount} / ${PLATFORMS.length} Posted`;
+      els.postedProgressPill.className = "status-pill" + (postedCount === PLATFORMS.length ? " done" : postedCount === 0 ? " missing" : "");
+
+      els.publishGrid.innerHTML = PLATFORMS.map((p) => {
+        const isPosted = Boolean(state.posted[p.id]);
+        const isSelected = p.id === state.activePlatformId;
+        const caption = getShareableCaption(p.id);
+        return `
+          <div class="publish-card ${isSelected ? "is-active-preview" : ""} ${isPosted ? "is-posted" : ""}" data-plat="${p.id}">
+            <div class="publish-card-top">
+              <div class="publish-title">
+                <span>${p.icon}</span>
+                <span>${p.name}</span>
+              </div>
+              <span class="ratio-badge">${p.ratioLabel}</span>
+            </div>
+
+            <div class="publish-caption-preview">${caption ? escapeHtml(caption) : '<span style="color:var(--text-muted); font-style:italic;">Tap "Auto-Write All 7 Platforms" above to generate caption...</span>'}</div>
+
+            <div class="publish-card-actions">
+              <button type="button" class="btn btn-gold btn-sm share-plat-btn" data-plat="${p.id}">
+                📤 Share &amp; Copy
+              </button>
+              <button type="button" class="btn btn-sm ${isPosted ? "btn-posted" : "btn-ghost"} toggle-posted-btn" data-plat="${p.id}">
+                ${isPosted ? "✓ Posted" : "Mark Posted"}
+              </button>
+            </div>
+
+            <div class="publish-card-subactions">
+              <button type="button" class="btn btn-ghost btn-sm preview-plat-btn" data-plat="${p.id}">👁 Preview</button>
+              <button type="button" class="btn btn-ghost btn-sm copy-plat-btn" data-plat="${p.id}">📋 Copy</button>
+              <button type="button" class="btn btn-ghost btn-sm save-plat-btn" data-plat="${p.id}">⬇ PNG</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ===== Gemini Multi-Platform Auto-Write =====
+    function enforceDisclosure(text, tag, maxLen) {
+      let clean = (text || "").trim();
+      clean = clean.replace(/#ad\b/gi, "").replace(/#affiliate\b/gi, "").replace(/[ \t]{2,}/g, " ").trim();
+      const budget = maxLen - tag.length - 1;
+      if (clean.length > budget) {
+        clean = clean.slice(0, budget).replace(/\s+\S*$/, "").replace(/[,;:\-]+$/, "").trim();
+      }
+      return `${clean} ${tag}`.trim();
+    }
+
+    async function handleAutoWriteAll() {
+      const apiKey = els.apiKey.value.trim();
+      if (!apiKey) {
+        showToast("Please paste your Gemini API Key in the top bar first.", true);
+        els.apiKey.focus();
+        return;
+      }
+
+      const selectedModel = getSelectedModel();
+      const product = els.productName.value.trim() || els.herbPreset.value;
+      const angle = state.pinAngle;
+
+      els.autoWriteBtn.disabled = true;
+      els.autoWriteBtnIcon.innerHTML = '<span class="spinner"></span>';
+      els.autoWriteBtnText.textContent = `Writing all 7 platforms (${selectedModel})...`;
+
+      try {
+        const ai = new GoogleGenAI({ apiKey });
+        const prompt = `You are a professional Ayurvedic wellness social media strategist for Barhi Select (Barhi Ayurveda).
+Create compliant, engaging, platform-native content for ALL 7 platforms for:
+- Product / Topic: ${product}
+- Content Angle: ${angle}
+
+STRICT COMPLIANCE RULES FOR EVERY FIELD:
+- ZERO medical cure, treat, prevent, or disease claims. Use gentle traditional wellness phrasing ("traditionally used to support", "classic Ayurvedic herb for daily balance").
+- ZERO prices, dollar signs, or star ratings on the graphic text.
+- Include affiliate disclosure (#ad #affiliate or #ad where specified).
+
+RETURN STRICT JSON with these exact keys:
+1. overlay_headline: 4 to 7 bold, punchy words for the graphic. Zero prices.
+2. overlay_subtext: 5 to 8 concise words explaining the traditional benefit. Zero prices.
+3. pinterest_title: SEO Pinterest title strictly under 95 characters.
+4. pinterest_description: Helpful, keyword-rich 2-3 sentence Pinterest caption under 480 characters, ending with "#ad #affiliate".
+5. pinterest_keywords: Exactly 5 comma-separated Pinterest search keywords.
+6. instagram_post: Engaging Instagram Feed caption (strong opening hook, 2-3 helpful lines/bullets, warm CTA to check the link in bio, 6 relevant Ayurvedic hashtags, ending with "#ad #affiliate").
+7. instagram_story: Ultra-short 1-2 sentence Story teaser inviting viewers to tap the Link Sticker, under 180 characters, ending with "#ad".
+8. facebook_post: Warm, relatable 2-3 sentence Facebook caption inviting readers to explore the guide/product, ending with "#ad #affiliate". (Do not include URL; it is appended automatically.)
+9. x_post: Punchy, scroll-stopping X (Twitter) post strictly under 210 characters (so a link fits cleanly under 280 chars), 1-2 hashtags, ending with "#ad".
+10. linkedin_post: Thoughtful, professional holistic wellness insight post (3-4 short paragraphs with line breaks, educational tone, 3 hashtags, ending with "#ad #affiliate").
+11. threads_post: Authentic, conversational Threads post (sounds human, sparks gentle curiosity, under 390 characters, ending with "#ad #affiliate").`;
+
+        const response = await ai.models.generateContent({
+          model: selectedModel,
+          contents: prompt,
+          config: {
+            responseMimeType: "application/json",
+            responseSchema: {
+              type: Type.OBJECT,
+              properties: {
+                overlay_headline: { type: Type.STRING },
+                overlay_subtext: { type: Type.STRING },
+                pinterest_title: { type: Type.STRING },
+                pinterest_description: { type: Type.STRING },
+                pinterest_keywords: { type: Type.STRING },
+                instagram_post: { type: Type.STRING },
+                instagram_story: { type: Type.STRING },
+                facebook_post: { type: Type.STRING },
+                x_post: { type: Type.STRING },
+                linkedin_post: { type: Type.STRING },
+                threads_post: { type: Type.STRING }
+              },
+              required: [
+                "overlay_headline", "overlay_subtext", "pinterest_title", "pinterest_description",
+                "pinterest_keywords", "instagram_post", "instagram_story", "facebook_post",
+                "x_post", "linkedin_post", "threads_post"
+              ]
+            }
+          }
+        });
+
+        const raw = (response.text || "").replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
+        const data = JSON.parse(raw);
+
+        els.overlayHeadline.value = (data.overlay_headline || "").replace(/\$\d+[\d.,]*/g, "").trim();
+        els.overlaySubtext.value = (data.overlay_subtext || "").replace(/\$\d+[\d.,]*/g, "").trim();
+        state.pinterestTitle = (data.pinterest_title || "").replace(/[\r\n]+/g, " ").trim().slice(0, 99);
+        state.pinterestKeywords = (data.pinterest_keywords || "").replace(/[\r\n]+/g, " ").trim();
+
+        state.captions.pinterest = enforceDisclosure((data.pinterest_description || "").replace(/[\r\n]+/g, " "), "#ad #affiliate", 495);
+        state.captions.instagram_post = enforceDisclosure(data.instagram_post, "#ad #affiliate", 2150);
+        state.captions.instagram_story = enforceDisclosure(data.instagram_story, "#ad", 240);
+        state.captions.facebook = enforceDisclosure(data.facebook_post, "#ad #affiliate", 1850);
+        state.captions.x = enforceDisclosure((data.x_post || "").replace(/[\r\n]+/g, " "), "#ad", 220);
+        state.captions.linkedin = enforceDisclosure(data.linkedin_post, "#ad #affiliate", 2850);
+        state.captions.threads = enforceDisclosure(data.threads_post, "#ad #affiliate", 430);
+
+        // Reset posted checkmarks for fresh batch
+        PLATFORMS.forEach((p) => { state.posted[p.id] = false; });
+
+        saveSession();
+        syncActiveEditorFields();
+        renderPublishHub();
+        showToast(`✨ Wrote tailored posts for all 7 platforms with ${selectedModel}!`);
+      } catch (err) {
+        console.error(err);
+        showToast(`Gemini (${selectedModel}) error: ${err?.message || "Check API key & connection."}`, true);
+      } finally {
+        els.autoWriteBtn.disabled = false;
+        els.autoWriteBtnIcon.textContent = "✨";
+        els.autoWriteBtnText.textContent = "Auto-Write All 7 Platforms";
+      }
+    }
+
+    // ===== Adaptive Multi-Aspect-Ratio HTML5 Canvas Renderer (All 7 Platforms × 3 Styles) =====
+    function drawImageCover(img, x, y, w, h) {
+      const imgRatio = img.width / img.height;
+      const boxRatio = w / h;
+      let sx = 0, sy = 0, sw = img.width, sh = img.height;
+      if (imgRatio > boxRatio) {
+        sw = img.height * boxRatio;
+        sx = (img.width - sw) / 2;
+      } else {
+        sh = img.width / boxRatio;
+        sy = (img.height - sh) / 2;
+      }
+      ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+    }
+
+    function drawBotanicalBackdrop(x, y, w, h) {
+      const grad = ctx.createLinearGradient(x, y, x + w, y + h);
+      grad.addColorStop(0, "#0b2239");
+      grad.addColorStop(0.55, "#0d3846");
+      grad.addColorStop(1, "#071426");
+      ctx.fillStyle = grad;
+      ctx.fillRect(x, y, w, h);
+
+      const g1 = ctx.createRadialGradient(x + w * 0.72, y + h * 0.28, 15, x + w * 0.72, y + h * 0.28, Math.max(w, h) * 0.55);
+      g1.addColorStop(0, "rgba(212, 175, 55, 0.24)");
+      g1.addColorStop(1, "rgba(212, 175, 55, 0)");
+      ctx.fillStyle = g1;
+      ctx.fillRect(x, y, w, h);
+
+      const g2 = ctx.createRadialGradient(x + w * 0.22, y + h * 0.75, 15, x + w * 0.22, y + h * 0.75, Math.max(w, h) * 0.52);
+      g2.addColorStop(0, "rgba(45, 212, 191, 0.20)");
+      g2.addColorStop(1, "rgba(45, 212, 191, 0)");
+      ctx.fillStyle = g2;
+      ctx.fillRect(x, y, w, h);
+
+      ctx.save();
+      ctx.strokeStyle = "rgba(243, 220, 153, 0.22)";
+      ctx.lineWidth = 2.5;
+      const cx = x + w / 2, cy = y + h / 2;
+      const r = Math.min(w, h) * 0.22;
+      for (let i = 0; i < 6; i++) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate((i * Math.PI) / 3);
+        ctx.beginPath();
+        ctx.ellipse(0, -r * 0.6, r * 0.28, r * 0.68, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    function drawRoundedRectPath(x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function drawWrappedText(text, x, startY, maxWidth, lineHeight, maxLines, align = "center") {
+      const words = (text || "").trim().split(/\s+/).filter(Boolean);
+      const lines = [];
+      let line = "";
+      for (const word of words) {
+        const test = line ? `${line} ${word}` : word;
+        if (ctx.measureText(test).width > maxWidth && line) {
+          lines.push(line);
+          line = word;
+          if (lines.length === maxLines - 1) break;
+        } else {
+          line = test;
+        }
+      }
+      if (line && lines.length < maxLines) lines.push(line);
+      ctx.textAlign = align;
+      lines.forEach((l, idx) => ctx.fillText(l, x, startY + idx * lineHeight));
+      return startY + lines.length * lineHeight;
+    }
+
+    function drawBrandLockup(cx, cy, fontSize, iconSize, alignLeftX = null) {
+      const label = "BARHI SELECT";
+      ctx.save();
+      ctx.font = `700 ${fontSize}px "Plus Jakarta Sans", sans-serif`;
+      const textWidth = ctx.measureText(label).width;
+      const gap = Math.round(fontSize * 0.5);
+      const iconW = iconSize * 1.03;
+      const totalW = (peacockCanvasReady ? iconW + gap : 0) + textWidth;
+      const startX = alignLeftX !== null ? alignLeftX : cx - totalW / 2;
+
+      if (peacockCanvasReady) {
+        ctx.save();
+        ctx.shadowColor = "rgba(20, 184, 166, 0.45)";
+        ctx.shadowBlur = 10;
+        ctx.drawImage(peacockCanvasImg, startX, cy - iconSize / 2 - 2, iconW, iconSize);
+        ctx.restore();
+      }
+
+      ctx.fillStyle = "#f3dc99";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText(label, startX + (peacockCanvasReady ? iconW + gap : 0), cy);
+      ctx.restore();
+    }
+
+    function renderCanvas(targetPlatform = getPlatform(state.activePlatformId)) {
+      const W = targetPlatform.w;
+      const H = targetPlatform.h;
+      els.socialCanvas.width = W;
+      els.socialCanvas.height = H;
+
+      const img = state.localImg;
+      const headline = (els.overlayHeadline.value || "Calm Stress Naturally With Ashwagandha").trim();
+      const subtext = (els.overlaySubtext.value || "Traditional Ayurvedic adaptogen for daily balance").trim();
+      const badgeText = (state.pinAngle || "BUYING GUIDE").toUpperCase();
+      const isLandscape = W > H; // X (1200×675)
+      const isStory = H / W > 1.65; // IG Story (1080×1920)
+      const isSquare = W === H; // LinkedIn (1200×1200)
+
+      ctx.clearRect(0, 0, W, H);
+
+      if (isLandscape) {
+        // ===== LANDSCAPE 16:9 RENDERER (X / Twitter) =====
+        if (state.templateIndex === 1) {
+          // Style 2: Full-Bleed Dramatic Landscape
+          if (img) drawImageCover(img, 0, 0, W, H);
+          else drawBotanicalBackdrop(0, 0, W, H);
+
+          const scrim = ctx.createLinearGradient(0, 0, W, 0);
+          scrim.addColorStop(0, "rgba(6, 13, 25, 0.94)");
+          scrim.addColorStop(0.62, "rgba(6, 13, 25, 0.78)");
+          scrim.addColorStop(1, "rgba(6, 13, 25, 0.25)");
+          ctx.fillStyle = scrim;
+          ctx.fillRect(0, 0, W, H);
+
+          ctx.strokeStyle = "rgba(212, 175, 55, 0.55)";
+          ctx.lineWidth = 3;
+          ctx.strokeRect(26, 26, W - 52, H - 52);
+
+          drawBrandLockup(0, 82, 22, 36, 68);
+          ctx.fillStyle = "#2dd4bf";
+          ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';
+          ctx.textAlign = "left";
+          ctx.textBaseline = "top";
+          ctx.fillText(`✦  ${badgeText}`, 68, 152);
+
+          ctx.fillStyle = "#ffffff";
+          ctx.font = '700 66px "Cormorant Garamond", Georgia, serif';
+          const afterH = drawWrappedText(headline, 68, 198, W * 0.56, 72, 3, "left");
+
+          ctx.fillStyle = "#d4af37";
+          ctx.fillRect(68, Math.min(afterH + 18, 435), 130, 4);
+
+          ctx.fillStyle = "#e2e8f0";
+          ctx.font = '500 27px "Plus Jakarta Sans", sans-serif';
+          drawWrappedText(subtext, 68, Math.min(afterH + 42, 460), W * 0.55, 38, 3, "left");
+        } else {
+          // Style 1 (Editorial Split) & Style 3 (Gold Arch Split)
+          const bg = ctx.createLinearGradient(0, 0, W, H);
+          bg.addColorStop(0, "#071224");
+          bg.addColorStop(1, "#0d223d");
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, W, H);
+
+          ctx.strokeStyle = "rgba(212, 175, 55, 0.5)";
+          ctx.lineWidth = 3;
+          ctx.strokeRect(24, 24, W - 48, H - 48);
+
+          const imgX = 52, imgY = 52, imgW = 470, imgH = H - 104;
+          ctx.save();
+          if (state.templateIndex === 2) {
+            const ar = imgW / 2;
+            ctx.beginPath();
+            ctx.arc(imgX + ar, imgY + ar, ar, Math.PI, 0, false);
+            ctx.lineTo(imgX + imgW, imgY + imgH);
+            ctx.lineTo(imgX, imgY + imgH);
+            ctx.closePath();
+          } else {
+            drawRoundedRectPath(imgX, imgY, imgW, imgH, 22);
+          }
+          ctx.clip();
+          if (img) drawImageCover(img, imgX, imgY, imgW, imgH);
+          else drawBotanicalBackdrop(imgX, imgY, imgW, imgH);
+          ctx.restore();
+
+          ctx.strokeStyle = "#d4af37";
+          ctx.lineWidth = 4;
+          if (state.templateIndex === 2) {
+            const ar = imgW / 2;
+            ctx.beginPath();
+            ctx.arc(imgX + ar, imgY + ar, ar, Math.PI, 0, false);
+            ctx.lineTo(imgX + imgW, imgY + imgH);
+            ctx.lineTo(imgX, imgY + imgH);
+            ctx.closePath();
+            ctx.stroke();
+          } else {
+            drawRoundedRectPath(imgX, imgY, imgW, imgH, 22);
+            ctx.stroke();
+          }
+
+          const tx = 572, tw = W - tx - 64;
+          ctx.fillStyle = "#14b8a6";
+          ctx.font = '700 19px "Plus Jakarta Sans", sans-serif';
+          const pillW = Math.min(tw, ctx.measureText(badgeText).width + 46);
+          drawRoundedRectPath(tx, 74, pillW, 42, 21);
+          ctx.fill();
+          ctx.fillStyle = "#06101e";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(badgeText, tx + pillW / 2, 96);
+
+          ctx.fillStyle = state.templateIndex === 2 ? "#f3dc99" : "#f8fafc";
+          ctx.font = '700 62px "Cormorant Garamond", Georgia, serif';
+          ctx.textBaseline = "top";
+          const afterH = drawWrappedText(headline, tx, 146, tw, 68, 3, "left");
+
+          const divY = Math.min(afterH + 18, 385);
+          ctx.fillStyle = "#d4af37";
+          ctx.fillRect(tx, divY, 120, 4);
+
+          ctx.fillStyle = "#cbd5e1";
+          ctx.font = '500 26px "Plus Jakarta Sans", sans-serif';
+          drawWrappedText(subtext, tx, divY + 26, tw, 37, 3, "left");
+
+          drawBrandLockup(0, H - 82, 23, 38, tx);
+        }
+      } else {
+        // ===== PORTRAIT / STORY / SQUARE RENDERER (Pinterest, IG Post, Story, FB, LinkedIn, Threads) =====
+        const topSafe = isStory ? 170 : 54;
+        const bottomSafe = isStory ? 175 : 54;
+
+        if (state.templateIndex === 0) {
+          // STYLE 1: LUXE EDITORIAL
+          const bg = ctx.createLinearGradient(0, 0, 0, H);
+          bg.addColorStop(0, "#071224");
+          bg.addColorStop(1, "#0d1f3a");
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, W, H);
+
+          ctx.strokeStyle = "rgba(212, 175, 55, 0.55)";
+          ctx.lineWidth = 3;
+          ctx.strokeRect(32, 32, W - 64, H - 64);
+
+          const imgH = isSquare ? H * 0.45 : isStory ? H * 0.41 : H * 0.48;
+          const imgX = 64, imgW = W - 128;
+
+          ctx.save();
+          drawRoundedRectPath(imgX, topSafe, imgW, imgH, 26);
+          ctx.clip();
+          if (img) drawImageCover(img, imgX, topSafe, imgW, imgH);
+          else drawBotanicalBackdrop(imgX, topSafe, imgW, imgH);
+          ctx.restore();
+
+          ctx.strokeStyle = "#d4af37";
+          ctx.lineWidth = 4;
+          drawRoundedRectPath(imgX, topSafe, imgW, imgH, 26);
+          ctx.stroke();
+
+          const pillY = topSafe + imgH - 28;
+          ctx.font = '700 23px "Plus Jakarta Sans", sans-serif';
+          const pillW = Math.min(460, ctx.measureText(badgeText).width + 68);
+          ctx.fillStyle = "#14b8a6";
+          drawRoundedRectPath((W - pillW) / 2, pillY, pillW, 54, 27);
+          ctx.fill();
+          ctx.fillStyle = "#06101e";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(badgeText, W / 2, pillY + 28);
+
+          const hSize = isSquare ? 68 : 78;
+          ctx.fillStyle = "#f8fafc";
+          ctx.font = `700 ${hSize}px "Cormorant Garamond", Georgia, serif`;
+          ctx.textBaseline = "top";
+          const afterH = drawWrappedText(headline, W / 2, pillY + 84, W - 150, hSize * 1.1, 3);
+
+          const divY = Math.min(afterH + 20, H - bottomSafe - 185);
+          ctx.fillStyle = "#d4af37";
+          ctx.fillRect(W / 2 - 70, divY, 140, 4);
+
+          ctx.fillStyle = "#cbd5e1";
+          ctx.font = `500 ${isSquare ? 30 : 34}px "Plus Jakarta Sans", sans-serif`;
+          drawWrappedText(subtext, W / 2, divY + 28, W - 170, isSquare ? 42 : 48, 2);
+
+          drawBrandLockup(W / 2, H - bottomSafe - 36, 26, 44);
+
+        } else if (state.templateIndex === 1) {
+          // STYLE 2: FULL-BLEED DRAMATIC
+          if (img) drawImageCover(img, 0, 0, W, H);
+          else drawBotanicalBackdrop(0, 0, W, H);
+
+          const scrim = ctx.createLinearGradient(0, 0, 0, H);
+          scrim.addColorStop(0, "rgba(6, 13, 25, 0.72)");
+          scrim.addColorStop(0.32, "rgba(6, 13, 25, 0.16)");
+          scrim.addColorStop(0.56, "rgba(6, 13, 25, 0.76)");
+          scrim.addColorStop(1, "rgba(6, 13, 25, 0.96)");
+          ctx.fillStyle = scrim;
+          ctx.fillRect(0, 0, W, H);
+
+          // Top Brand Crest
+          const crestY = isStory ? 165 : 54;
+          ctx.fillStyle = "rgba(6, 13, 25, 0.8)";
+          ctx.strokeStyle = "#d4af37";
+          ctx.lineWidth = 3;
+          drawRoundedRectPath(W / 2 - 210, crestY, 420, 74, 37);
+          ctx.fill();
+          ctx.stroke();
+          drawBrandLockup(W / 2, crestY + 38, 25, 42);
+
+          // Bottom Frosted Card
+          const panelH = isSquare ? 470 : 540;
+          const panelY = H - bottomSafe - panelH - 18;
+          ctx.fillStyle = "rgba(11, 22, 40, 0.85)";
+          ctx.strokeStyle = "rgba(212, 175, 55, 0.72)";
+          ctx.lineWidth = 3;
+          drawRoundedRectPath(60, panelY, W - 120, panelH, 28);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#2dd4bf";
+          ctx.font = '700 23px "Plus Jakarta Sans", sans-serif';
+          ctx.textBaseline = "top";
+          ctx.fillText(`✦  ${badgeText}  ✦`, W / 2, panelY + 42);
+
+          const hSize = isSquare ? 68 : 76;
+          ctx.fillStyle = "#ffffff";
+          ctx.font = `700 ${hSize}px "Cormorant Garamond", Georgia, serif`;
+          const afterH = drawWrappedText(headline, W / 2, panelY + 94, W - 200, hSize * 1.1, 3);
+
+          const lineY = Math.min(afterH + 20, panelY + panelH - 145);
+          ctx.fillStyle = "#d4af37";
+          ctx.fillRect(W / 2 - 90, lineY, 180, 4);
+
+          ctx.fillStyle = "#e2e8f0";
+          ctx.font = `500 ${isSquare ? 30 : 33}px "Plus Jakarta Sans", sans-serif`;
+          drawWrappedText(subtext, W / 2, lineY + 28, W - 210, 44, 3);
+
+        } else {
+          // STYLE 3: GOLD ARCH BOTANICAL
+          const bg = ctx.createLinearGradient(0, 0, W, H);
+          bg.addColorStop(0, "#081426");
+          bg.addColorStop(0.5, "#0d243b");
+          bg.addColorStop(1, "#06101e");
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, W, H);
+
+          ctx.strokeStyle = "rgba(212, 175, 55, 0.45)";
+          ctx.lineWidth = 3;
+          ctx.strokeRect(36, 36, W - 72, H - 72);
+
+          ctx.textAlign = "center";
+          ctx.textBaseline = "top";
+          ctx.fillStyle = "#2dd4bf";
+          ctx.font = '700 23px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText(`AYURVEDIC ${badgeText}`, W / 2, topSafe + 16);
+
+          const hSize = isSquare ? 62 : 72;
+          ctx.fillStyle = "#f3dc99";
+          ctx.font = `700 ${hSize}px "Cormorant Garamond", Georgia, serif`;
+          const afterH = drawWrappedText(headline, W / 2, topSafe + 60, W - 140, hSize * 1.08, 3);
+
+          const ax = isSquare ? 220 : 130;
+          const aw = W - ax * 2;
+          const ay = Math.max(afterH + 26, topSafe + 235);
+          const ah = Math.max(300, H - bottomSafe - ay - 220);
+          const ar = aw / 2;
+
+          function archPath() {
+            ctx.beginPath();
+            ctx.arc(W / 2, ay + ar, ar, Math.PI, 0, false);
+            ctx.lineTo(ax + aw, ay + ah);
+            ctx.lineTo(ax, ay + ah);
+            ctx.closePath();
+          }
+
+          ctx.save();
+          archPath();
+          ctx.clip();
+          if (img) drawImageCover(img, ax, ay, aw, ah);
+          else drawBotanicalBackdrop(ax, ay, aw, ah);
+          ctx.restore();
+
+          ctx.strokeStyle = "#d4af37";
+          ctx.lineWidth = 6;
+          archPath();
+          ctx.stroke();
+
+          ctx.fillStyle = "#f1f5f9";
+          ctx.font = `500 ${isSquare ? 30 : 33}px "Plus Jakarta Sans", sans-serif`;
+          drawWrappedText(subtext, W / 2, ay + ah + 30, W - 180, 44, 2);
+
+          ctx.fillStyle = "#14b8a6";
+          ctx.fillRect(W / 2 - 55, H - bottomSafe - 86, 110, 4);
+
+          drawBrandLockup(W / 2, H - bottomSafe - 34, 26, 44);
+        }
+      }
+
+      els.templateLabel.textContent = TEMPLATE_NAMES[state.templateIndex];
+    }
+
+    // ===== Native Share & PNG Export (Synchronous File Creation for iPad/Android Web Share!) =====
+    function canvasToPngFile(filename) {
+      const dataUrl = els.socialCanvas.toDataURL("image/png");
+      const base64 = dataUrl.split(",")[1];
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      return new File([bytes], filename, { type: "image/png" });
+    }
+
+    function downloadPngForPlatform(platformId) {
+      const plat = getPlatform(platformId);
+      const prevPlat = state.activePlatformId;
+      renderCanvas(plat);
+      const filename = `barhi-${slugify(els.productName.value || els.herbPreset.value)}-${plat.id}.png`;
+      const a = document.createElement("a");
+      a.href = els.socialCanvas.toDataURL("image/png");
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      if (prevPlat !== platformId) renderCanvas(getPlatform(prevPlat));
+      showToast(`⬇ Saved ${plat.name} PNG (${plat.w}×${plat.h})`);
+    }
+
+    async function sharePlatform(platformId) {
+      if (!validateDestinationLink()) {
+        showToast("Please fix the blocked shortener link first.", true);
+        return;
+      }
+
+      const plat = getPlatform(platformId);
+      state.activePlatformId = platformId;
+      syncActiveEditorFields();
+      renderPublishHub();
+
+      const caption = getShareableCaption(platformId);
+      const filename = `barhi-${slugify(els.productName.value || els.herbPreset.value)}-${plat.id}.png`;
+
+      // Copy caption immediately without delaying user gesture activation
+      if (caption) copyTextSilent(caption);
+
+      const file = canvasToPngFile(filename);
+
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            files: [file],
+            title: plat.id === "pinterest" && state.pinterestTitle ? state.pinterestTitle : `${els.productName.value || "Barhi Select"} — ${plat.name}`,
+            text: caption
+          });
+          showToast(`✅ Shared to ${plat.name}! Caption is also on your clipboard (just Paste).`);
+        } catch (err) {
+          if (err?.name !== "AbortError") {
+            downloadPngForPlatform(platformId);
+            showToast(`📋 Caption copied & ${plat.name} PNG downloaded! Open ${plat.name} to post.`);
+          }
+        }
+      } else {
+        // Desktop browser fallback: download PNG + copy caption
+        downloadPngForPlatform(platformId);
+        showToast(`📋 ${plat.name} caption copied & PNG saved! Upload directly in ${plat.name}.`);
+      }
+    }
+
+    // ===== Event Listeners =====
+    els.apiKey.addEventListener("input", updateApiStatus);
+    els.toggleApiKeyVis.addEventListener("click", () => {
+      els.apiKey.type = els.apiKey.type === "password" ? "text" : "password";
+    });
+
+    els.modelSelect.addEventListener("change", () => {
+      syncSelectedModel();
+      showToast(`Model set to ${getSelectedModel()}`);
+    });
+
+    els.herbPreset.addEventListener("change", () => {
+      const val = els.herbPreset.value;
+      const preset = HERB_DEFAULTS[val] || HERB_DEFAULTS["Custom Product"];
+      els.productName.value = val === "Custom Product" ? "" : val;
+      if (val === "Custom Product") els.productName.focus();
+      els.overlayHeadline.value = preset.headline;
+      els.overlaySubtext.value = preset.subtext;
+      saveSession();
+      renderCanvas();
+    });
+
+    els.productName.addEventListener("input", saveSession);
+    els.destinationLink.addEventListener("input", () => {
+      validateDestinationLink();
+      saveSession();
+      renderPublishHub();
+    });
+
+    els.useBarhiSiteBtn.addEventListener("click", () => {
+      els.destinationLink.value = `${SITE_BASE_URL}/`;
+      validateDestinationLink();
+      saveSession();
+      renderPublishHub();
+      showToast("Reset to your Barhi Ayurveda URL.");
+    });
+
+    els.copyLinkBtn.addEventListener("click", () => {
+      copyTextSilent(els.destinationLink.value.trim());
+      showToast("📋 Barhi link copied! Ready for Pinterest or Instagram Story Link Sticker.");
+    });
+
+    els.anglePills.addEventListener("click", (e) => {
+      const btn = e.target.closest(".angle-pill");
+      if (!btn) return;
+      els.anglePills.querySelectorAll(".angle-pill").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.pinAngle = btn.dataset.angle;
+      saveSession();
+      renderCanvas();
+    });
+
+    els.overlayHeadline.addEventListener("input", () => { saveSession(); renderCanvas(); });
+    els.overlaySubtext.addEventListener("input", () => { saveSession(); renderCanvas(); });
+
+    els.pinterestTitle.addEventListener("input", () => {
+      state.pinterestTitle = els.pinterestTitle.value;
+      updateCharCounters();
+      saveSession();
+    });
+
+    els.pinterestKeywords.addEventListener("input", () => {
+      state.pinterestKeywords = els.pinterestKeywords.value;
+      saveSession();
+    });
+
+    els.activePlatformCaption.addEventListener("input", () => {
+      state.captions[state.activePlatformId] = els.activePlatformCaption.value;
+      updateCharCounters();
+      saveSession();
+      renderPublishHub();
+    });
+
+    els.editorPlatformTabs.addEventListener("click", (e) => {
+      const tab = e.target.closest(".plat-tab");
+      if (!tab) return;
+      state.activePlatformId = tab.dataset.plat;
+      saveSession();
+      syncActiveEditorFields();
+      renderPublishHub();
+    });
+
+    els.autoWriteBtn.addEventListener("click", handleAutoWriteAll);
+
+    els.switchStyleBtn.addEventListener("click", () => {
+      state.templateIndex = (state.templateIndex + 1) % TEMPLATE_NAMES.length;
+      saveSession();
+      renderCanvas();
+    });
+
+    els.shareCurrentBtn.addEventListener("click", () => sharePlatform(state.activePlatformId));
+
+    els.localImageInput.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          state.localImg = img;
+          state.localImgName = file.name;
+          els.photoSourceLabel.textContent = file.name;
+          els.clearLocalPhotoBtn.classList.remove("hidden");
+          renderCanvas();
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    els.clearLocalPhotoBtn.addEventListener("click", () => {
+      state.localImg = null;
+      state.localImgName = "";
+      els.localImageInput.value = "";
+      els.photoSourceLabel.textContent = "Barhi Gold Botanical";
+      els.clearLocalPhotoBtn.classList.add("hidden");
+      renderCanvas();
+    });
+
+    els.resetChecklistBtn.addEventListener("click", () => {
+      PLATFORMS.forEach((p) => { state.posted[p.id] = false; });
+      saveSession();
+      renderEditorTabs();
+      renderPublishHub();
+      showToast("Posting checklist reset to 0 / 7.");
+    });
+
+    els.publishGrid.addEventListener("click", (e) => {
+      const shareBtn = e.target.closest(".share-plat-btn");
+      if (shareBtn) {
+        sharePlatform(shareBtn.dataset.plat);
+        return;
+      }
+
+      const toggleBtn = e.target.closest(".toggle-posted-btn");
+      if (toggleBtn) {
+        const id = toggleBtn.dataset.plat;
+        state.posted[id] = !state.posted[id];
+        saveSession();
+        renderEditorTabs();
+        renderPublishHub();
+        showToast(state.posted[id] ? `✓ Marked ${getPlatform(id).name} as Posted!` : `Unmarked ${getPlatform(id).name}`);
+        return;
+      }
+
+      const previewBtn = e.target.closest(".preview-plat-btn");
+      if (previewBtn) {
+        state.activePlatformId = previewBtn.dataset.plat;
+        saveSession();
+        syncActiveEditorFields();
+        renderPublishHub();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      const copyBtn = e.target.closest(".copy-plat-btn");
+      if (copyBtn) {
+        const id = copyBtn.dataset.plat;
+        const txt = getShareableCaption(id);
+        if (!txt) { showToast("No caption to copy yet. Tap Auto-Write first!", true); return; }
+        copyTextSilent(txt);
+        showToast(`📋 Copied ${getPlatform(id).name} caption!`);
+        return;
+      }
+
+      const saveBtn = e.target.closest(".save-plat-btn");
+      if (saveBtn) {
+        downloadPngForPlatform(saveBtn.dataset.plat);
+      }
+    });
+
+    // ===== Init =====
+    function init() {
+      const savedKey = localStorage.getItem(KEYS.API);
+      if (savedKey) els.apiKey.value = savedKey;
+      updateApiStatus();
+
+      const savedModel = localStorage.getItem(KEYS.MODEL);
+      els.modelSelect.value = ALLOWED_MODELS.includes(savedModel) ? savedModel : DEFAULT_MODEL;
+      syncSelectedModel();
+
+      try {
+        const s = JSON.parse(localStorage.getItem(KEYS.SESSION) || "null");
+        if (s) {
+          if (s.herbPreset && HERB_DEFAULTS[s.herbPreset]) els.herbPreset.value = s.herbPreset;
+          if (typeof s.productName === "string") els.productName.value = s.productName;
+          if (typeof s.destinationLink === "string" && s.destinationLink) els.destinationLink.value = s.destinationLink;
+          if (s.pinAngle) {
+            state.pinAngle = s.pinAngle;
+            els.anglePills.querySelectorAll(".angle-pill").forEach((b) => b.classList.toggle("active", b.dataset.angle === state.pinAngle));
+          }
+          if (typeof s.templateIndex === "number") state.templateIndex = s.templateIndex % TEMPLATE_NAMES.length;
+          if (s.activePlatformId && PLATFORMS.some((p) => p.id === s.activePlatformId)) state.activePlatformId = s.activePlatformId;
+          if (typeof s.overlayHeadline === "string") els.overlayHeadline.value = s.overlayHeadline;
+          if (typeof s.overlaySubtext === "string") els.overlaySubtext.value = s.overlaySubtext;
+          if (typeof s.pinterestTitle === "string") state.pinterestTitle = s.pinterestTitle;
+          if (typeof s.pinterestKeywords === "string") state.pinterestKeywords = s.pinterestKeywords;
+          if (s.captions) state.captions = { ...state.captions, ...s.captions };
+          if (s.posted) state.posted = { ...state.posted, ...s.posted };
+        }
+      } catch {}
+
+      validateDestinationLink();
+      syncActiveEditorFields();
+      renderPublishHub();
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => renderCanvas());
+      } else {
+        renderCanvas();
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
